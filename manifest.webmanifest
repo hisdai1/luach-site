@@ -1,0 +1,33 @@
+{
+  "id": "luach-site",
+  "name": "לוּחַ — לוח שנה עברי ולועזי",
+  "short_name": "לוּחַ",
+  "description": "לוח שנה עברי ולועזי: חגים, זמני היום, ימי הילולא של צדיקים — גם בלי אינטרנט",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5e6c8",
+  "theme_color": "#f5e6c8",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
