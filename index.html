@@ -1862,6 +1862,128 @@
   }
   .dz-tz-head { font-size: 13px; font-weight: 600; color: var(--ink-red); margin-bottom: 2px; }
   .dz-tz .sage-name { padding: 8px 0; font-size: 15px; color: rgba(94, 22, 96, 0.9); }
+
+  /* =========================================================
+     SUNRISE, SUNSET AND NIGHTFALL — in every cell when switched on
+     (a computer), and always in the large day on a phone. The cell is a
+     column: the day's content takes what is left above the times, so a
+     busy day clips its last line, never the times.
+     ========================================================= */
+  .day-cell { display: flex; flex-direction: column; }
+  .day-body { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .day-zoom .day-body { overflow: visible; }
+  .day-sun {
+    flex: none; display: flex; flex-wrap: wrap; justify-content: space-between;
+    gap: 0 2px; margin-top: 2px; padding-top: 2px;
+    border-top: 1px dashed var(--glass-border);
+    font-size: 10.5px; line-height: 1.25; font-weight: 600;
+    color: var(--ink-light); font-variant-numeric: tabular-nums;
+    container-type: inline-size;
+  }
+  .day-sun .ds { display: inline-flex; align-items: center; gap: 1px; white-space: nowrap; }
+  .day-sun svg, .dz-sun svg {
+    flex: none; fill: none; stroke: currentColor; stroke-width: 1.6;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .day-sun svg { width: 11px; height: 11px; }
+  .day-sun .ds-sunrise svg { color: var(--gold-deep); }
+  .day-sun .ds-sunset svg  { color: var(--ink-red); }
+  /* The saints' dot sits in the corner the times take. Beside the times the
+     cell's own line already names the saint, so the dot steps aside; a phone
+     shows no times in the cell and keeps it. */
+  @media (min-width: 601px) {
+    .day-cell:not(.day-zoom):has(.day-sun) .day-tzaddikim-mark { display: none; }
+  }
+  .day-sun .fill, .dz-sun .fill { fill: currentColor; stroke: none; }
+  /* A narrower cell (a 1280px screen) takes them smaller, still on one line;
+     narrower still (a tablet standing up, whose cells are tall) they wrap. */
+  @container (max-width: 128px) {
+    .day-sun .ds { font-size: 9.5px; }
+    .day-sun svg { width: 9.5px; height: 9.5px; }
+  }
+  .day-cell.past .day-sun { opacity: 0.45; }
+  .dz-sun {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    margin-top: 12px; padding-top: 10px;
+    border-top: 1px dashed rgba(101,67,33,0.25);
+    text-align: center;
+  }
+  .dzs { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .dzs svg { width: 22px; height: 22px; color: var(--ink-red); margin-bottom: 2px; }
+  .dzs-l { font-size: 12.5px; color: var(--ink-light); font-weight: 600; }
+  .dzs-t { font-size: 19px; color: var(--ink-dark); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* =========================================================
+     HOLIDAYS OF OTHER CALENDARS — one colour per group
+     ========================================================= */
+  :root { --g-christian: #2f5d9e; --g-muslim: #23774a; --g-usa: #9a5b13; --g-intl: #5a6878; }
+  body[data-theme="midnight"] { --g-christian: #9dbcf0; --g-muslim: #8fd6a8; --g-usa: #f2bd6b; --g-intl: #c3cdd8; }
+  .g-christian { --g-color: var(--g-christian); }
+  .g-muslim    { --g-color: var(--g-muslim); }
+  .g-usa       { --g-color: var(--g-usa); }
+  .g-intl      { --g-color: var(--g-intl); }
+  .day-event.other {
+    font-size: 12.5px; line-height: 1.3; margin-top: 2px;
+    color: var(--g-color);
+  }
+  .day-event.other .hol::before {
+    content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: currentColor; margin-inline-end: 4px; vertical-align: 1px;
+  }
+  .oh-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--g-color); }
+  .modal-body .oh-list { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 12px; }
+  .modal-body label.oh-row {
+    display: flex; align-items: center; gap: 10px; margin: 0;
+    padding: 10px 12px; border: 1px solid var(--glass-border); border-radius: 10px;
+    background: var(--glass-fill); cursor: pointer;
+    color: var(--ink-dark); font-weight: 400; font-size: 14px;
+  }
+  .oh-row input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--ink-red); }
+  .oh-row .oh-dot { flex: none; }
+  .oh-text { display: flex; flex-direction: column; line-height: 1.35; }
+  .oh-text strong { font-size: 15px; color: var(--ink-mid); }
+  .oh-text small { font-size: 12.5px; color: var(--ink-light); }
+  .modal-body .oh-note { font-size: 12.5px; color: var(--ink-light); margin: 0; }
+
+  /* =========================================================
+     ⓘ — beside every holiday: what the day is
+     ========================================================= */
+  .hol-info {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 13px; height: 13px; padding: 0; margin-inline-start: 3px;
+    border: 1.2px solid currentColor; border-radius: 50%;
+    background: transparent; color: inherit; opacity: 0.55;
+    font: italic 700 9px/1 Georgia, 'Times New Roman', serif;
+    vertical-align: 1px; cursor: pointer; position: relative;
+  }
+  .hol-info::after { content: ''; position: absolute; inset: -5px; }
+  .hol-info:hover, .hol-info:focus-visible { opacity: 1; background: var(--cream-tint); outline: none; }
+  .glass-card .item .hol-info { width: 15px; height: 15px; font-size: 10px; }
+  .day-zoom .hol-info {
+    width: 22px; height: 22px; font-size: 14px; margin-inline-start: 6px;
+    vertical-align: 2px; opacity: 0.75;
+  }
+  .day-zoom .hol-info::after { inset: -10px; }
+  .day-zoom .day-event.other { font-size: 15px; }
+  .hol-modal .hm-date { font-size: 13px; color: var(--ink-light); margin-bottom: 8px; }
+  .hol-modal .hm-group {
+    display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px;
+    padding: 2px 10px; border: 1px solid var(--g-color); border-radius: 999px;
+    font-size: 12.5px; font-weight: 600; color: var(--g-color);
+  }
+  .modal-body .hol-modal p { font-size: 15px; line-height: 1.65; }
+  .hol-modal .hm-more a { color: var(--ink-red); font-size: 13.5px; }
+  @media print { .hol-info { display: none; } }
+
+  /* On a phone the cell is 48px wide: no ⓘ and no times there — a tap opens
+     the day large, with both; another calendar's holiday is one short line. */
+  @media (max-width: 600px) {
+    .day-cell:not(.day-zoom) .hol-info,
+    .day-cell:not(.day-zoom) .day-sun { display: none; }
+    .day-cell:not(.day-zoom) .day-event.other { font-size: 9px; margin-top: 1px; }
+    .day-cell:not(.day-zoom) .day-event.other .hol::before { width: 4px; height: 4px; margin-inline-end: 2px; }
+    .options-menu .om-item.om-desktop { display: none; }
+  }
 </style>
 <!-- Google Identity Services — for Google Calendar OAuth (browser implicit token flow) -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -1950,6 +2072,15 @@
     <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#8b3a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="10" width="6" height="11" rx="1" fill="#f5e1d0"/><path d="M12 2.8c1.7 1.9 1.7 3.8 0 4.9c-1.7-1.1-1.7-3 0-4.9z" fill="#ef9a2b" stroke="none"/></svg>
     <span data-i18n="dayIcons">סמלים לימים</span>
     <span class="om-check" aria-hidden="true">✓</span>
+  </button>
+  <button class="om-item om-desktop" id="sunTimesItem" data-action="toggleSunTimes" role="menuitemcheckbox" aria-checked="false">
+    <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#b5701a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 0 1 10 0z" fill="#fde3b0"/><path d="M3 18h18"/><path d="M12 4.5v3.5M5.6 9l1.8 1.8M18.4 9l-1.8 1.8"/></svg>
+    <span data-i18n="sunTimesToggle">זריחה ושקיעה בכל יום</span>
+    <span class="om-check" aria-hidden="true">✓</span>
+  </button>
+  <button class="om-item" data-action="otherHolidays" role="menuitem">
+    <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#2f5d9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e3ebf7"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
+    <span data-i18n="otherHolidays">מועדים נוספים</span>
   </button>
   <!-- On a phone the toolbar's language switch moves here -->
   <button class="om-item om-lang" id="langMenuItem" role="menuitem">
@@ -2300,6 +2431,14 @@ const i18n = {
     none:'—',
     errLibs:'שגיאה בטעינת הספריות. נדרש חיבור לאינטרנט בטעינה ראשונה.',
     googleCal:'יומן גוגל', dayIcons:'סמלים לימים',
+    sunTimesToggle:'זריחה ושקיעה בכל יום', sunrise:'זריחה', sunset:'שקיעה', tzais:'צאת הכוכבים',
+    otherHolidays:'מועדים נוספים', otherHolidaysTitle:'מועדים נוספים בלוח',
+    otherHolidaysIntro:'סמן אילו מועדים יוצגו בלוח, בנוסף למועדי ישראל. השינוי חל מיד.',
+    otherHolidaysNote:'ליד כל מועד בלוח יש ⓘ, ולחיצה עליו מסבירה מהו. מועדי האסלאם נקבעים בראיית הירח, ולכן עשויים לזוז ביום.',
+    holInfo:'מה זה', holMore:'לקריאה נוספת בוויקיפדיה',
+    helpFeat5:'לחיצה על ⓘ ליד מועד מסבירה מהו',
+    helpFeat6:'מועדים של נוצרים, מוסלמים, ארצות הברית וימים בינלאומיים — באפשרויות, "מועדים נוספים"',
+    helpFeat7:'זריחה, שקיעה וצאת הכוכבים: בטלפון בלחיצה על יום, במחשב בכל יום — באפשרויות',
     googleCalTitle:'חיבור ליומן גוגל',
     googleCalIntro:'התחבר עם חשבון הגוגל שלך כדי לשאוב את האירועים מיומני גוגל ולהציגם בלוח. האירועים נשמרים מקומית בדפדפן ונשארים גם ללא חיבור.',
     googleConnect:'התחבר ליומן גוגל',
@@ -2478,6 +2617,14 @@ const i18n = {
     none:'—',
     errLibs:'Failed to load libraries. An internet connection is required on first load.',
     googleCal:'Google Calendar', dayIcons:'Day icons',
+    sunTimesToggle:'Sunrise & sunset in each day', sunrise:'Sunrise', sunset:'Sunset', tzais:'Tzeit Hakochavim',
+    otherHolidays:'More holidays', otherHolidaysTitle:'More holidays in the calendar',
+    otherHolidaysIntro:'Choose which holidays to show besides the Jewish and Israeli ones. Changes apply at once.',
+    otherHolidaysNote:'Every holiday in the calendar has an ⓘ: tap it to learn what the day is. Islamic dates follow moon sighting and may shift by a day.',
+    holInfo:'About this day', holMore:'Read more on Wikipedia',
+    helpFeat5:'Tap the ⓘ beside a holiday to learn what it is',
+    helpFeat6:'Christian, Muslim, US and international holidays: Options, "More holidays"',
+    helpFeat7:'Sunrise, sunset and nightfall: tap a day on a phone; on a computer, in every day from Options',
     googleCalTitle:'Connect Google Calendar',
     googleCalIntro:'Sign in with your Google account to import events from your Google calendars. Events are stored locally in this browser and remain available offline.',
     googleConnect:'Connect Google Calendar',
@@ -3047,6 +3194,766 @@ function toggleDayIcons() {
   setDayIconsEnabled(!isDayIconsEnabled());
   applyDayIconsState();
   renderAll();
+}
+
+// ---------- Sunrise, sunset and nightfall for one day ----------
+// The three times a day shows in its large view on a phone, and in every
+// cell on a computer when "זריחה ושקיעה בכל יום" is on. The same library
+// and the same opinions as the day's zmanim card (sunrise, sunset, and
+// nightfall at 8.5°), so the cell and the card never disagree.
+const SUN_TIMES_KEY = 'luach.sunTimes.show';
+function isSunTimesEnabled() { return safeGet(SUN_TIMES_KEY) === '1'; }
+function setSunTimesEnabled(v) { safeSet(SUN_TIMES_KEY, v ? '1' : '0'); }
+
+const _sunCache = new Map();
+function sunTimes(date) {
+  const key = dateKey(date) + '|' + LOC.lat + ',' + LOC.lon + ',' + LOC.elevation + '|' + LOC.tz;
+  if (_sunCache.has(key)) return _sunCache.get(key);
+  let out = null;
+  try {
+    const KZ = KosherZmanim;
+    const Luxon = KZ.Luxon || (KZ.DateTime ? { DateTime: KZ.DateTime } : null);
+    const DateTime = Luxon ? Luxon.DateTime : null;
+    const cal = new KZ.ComplexZmanimCalendar(
+      new KZ.GeoLocation(LOC.name, LOC.lat, LOC.lon, LOC.elevation, LOC.tz));
+    cal.setDate(DateTime
+      ? DateTime.fromObject({ year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() },
+                            { zone: LOC.tz })
+      : date);
+    const fmt = (dt) => {
+      if (!dt) return '—';
+      try {
+        const z = (typeof dt.setZone === 'function') ? dt.setZone(LOC.tz) : dt;
+        if (typeof z.toFormat === 'function') return z.toFormat('HH:mm');
+      } catch (e) {}
+      const d = new Date(dt);
+      return isNaN(d) ? '—' : String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    };
+    const tz = cal.getTzaisGeonim8Point5Degrees ? cal.getTzaisGeonim8Point5Degrees() : cal.getTzais();
+    out = { sunrise: fmt(cal.getSunrise()), sunset: fmt(cal.getSunset()), tzais: fmt(tz) };
+  } catch (e) { out = null; }
+  if (_sunCache.size > 500) _sunCache.clear();
+  _sunCache.set(key, out);
+  return out;
+}
+
+// A sun on the horizon with an arrow (up for sunrise, down for sunset), and a star.
+const SUN_ICONS = {
+  sunrise: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 13h13M4.2 13a3.8 3.8 0 0 1 7.6 0"/><path d="M8 7.2V1.8M6 3.8l2-2 2 2"/></svg>',
+  sunset:  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 13h13M4.2 13a3.8 3.8 0 0 1 7.6 0"/><path d="M8 1.8v5.4M6 5.2l2 2 2-2"/></svg>',
+  tzais:   '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="fill" d="M8 1.6l1.75 3.85 4.2.45-3.15 2.85.9 4.15L8 10.75 4.3 12.9l.9-4.15L2.05 5.9l4.2-.45z"/></svg>'
+};
+const SUN_ORDER = ['sunrise', 'sunset', 'tzais'];
+
+// The compact line at the foot of a cell: icon and hour, the words in the tooltip.
+function daySunHtml(date) {
+  const s = sunTimes(date);
+  if (!s) return '';
+  const t = i18n[state.lang];
+  const words = SUN_ORDER.map(k => t[k] + ' ' + s[k]).join(' · ');
+  return `<div class="day-sun" title="${escapeHtml(words)}">` +
+    SUN_ORDER.map(k => `<span class="ds ds-${k}">${SUN_ICONS[k]}<span class="ds-t">${escapeHtml(s[k])}</span></span>`).join('') +
+    `</div>`;
+}
+
+// The large day on a phone: the same three, with their names.
+function dayZoomSunHtml(date) {
+  const s = sunTimes(date);
+  if (!s) return '';
+  const t = i18n[state.lang];
+  return `<div class="dz-sun">` + SUN_ORDER.map(k =>
+    `<div class="dzs dzs-${k}">${SUN_ICONS[k]}<span class="dzs-l">${escapeHtml(t[k])}</span>` +
+    `<span class="dzs-t">${escapeHtml(s[k])}</span></div>`).join('') + `</div>`;
+}
+
+function applySunTimesState() {
+  const item = document.getElementById('sunTimesItem');
+  if (item) item.setAttribute('aria-checked', isSunTimesEnabled() ? 'true' : 'false');
+}
+
+function toggleSunTimes() {
+  setSunTimesEnabled(!isSunTimesEnabled());
+  applySunTimesState();
+  renderAll();
+}
+
+// ---------- Holidays of other calendars ----------
+// Shown only for the groups switched on in "מועדים נוספים" (none by default).
+// A day that belongs to two groups (Christmas: Christian and American) is
+// shown once, under the first group that is on.
+const OTHER_GROUPS_KEY = 'luach.otherHolidays';
+const OTHER_GROUPS = [
+  { id: 'christian', he: 'נוצרים', en: 'Christian',
+    tagHe: 'מועד נוצרי', tagEn: 'Christian',
+    sampleHe: 'חג המולד, פסחא, יום שישי הטוב', sampleEn: 'Christmas, Easter, Good Friday' },
+  { id: 'muslim', he: 'מוסלמים', en: 'Muslim',
+    tagHe: 'מועד מוסלמי', tagEn: 'Muslim',
+    sampleHe: 'רמדאן, עיד אל־פיטר, עיד אל־אדחא', sampleEn: 'Ramadan, Eid al-Fitr, Eid al-Adha' },
+  { id: 'usa', he: 'ארצות הברית', en: 'United States',
+    tagHe: 'ארצות הברית', tagEn: 'United States',
+    sampleHe: 'חג ההודיה, יום העצמאות, יום הזיכרון', sampleEn: 'Thanksgiving, Independence Day, Memorial Day' },
+  { id: 'intl', he: 'ימים בינלאומיים', en: 'International days',
+    tagHe: 'יום בינלאומי', tagEn: 'International',
+    sampleHe: 'יום האישה, ראש השנה הסיני, סילבסטר', sampleEn: "Women's Day, Chinese New Year, New Year's Eve" }
+];
+
+const OTHER_HOLIDAYS = {
+  // Christian
+  ashWednesday:      { g: ['christian'], he: 'יום רביעי של האפר', en: 'Ash Wednesday' },
+  palmSunday:        { g: ['christian'], he: 'יום ראשון של הדקלים', en: 'Palm Sunday' },
+  goodFriday:        { g: ['christian'], he: 'יום שישי הטוב', en: 'Good Friday' },
+  easter:            { g: ['christian'], he: 'פסחא', en: 'Easter' },
+  easterTogether:    { g: ['christian'], he: 'פסחא', en: 'Easter' },
+  orthodoxEaster:    { g: ['christian'], he: 'פסחא האורתודוקסי', en: 'Orthodox Easter' },
+  ascension:         { g: ['christian'], he: 'חג העלייה', en: 'Ascension Day' },
+  pentecost:         { g: ['christian'], he: 'פנטקוסט', en: 'Pentecost' },
+  christmasEve:      { g: ['christian'], he: 'ערב חג המולד', en: 'Christmas Eve' },
+  christmas:         { g: ['christian', 'usa'], he: 'חג המולד', en: 'Christmas' },
+  orthodoxChristmas: { g: ['christian'], he: 'חג המולד האורתודוקסי', en: 'Orthodox Christmas' },
+  // Muslim
+  islamicNewYear:    { g: ['muslim'], he: 'ראש השנה ההיג׳רי', en: 'Islamic New Year' },
+  ashura:            { g: ['muslim'], he: 'עאשוראא', en: 'Ashura' },
+  mawlid:            { g: ['muslim'], he: 'מולד הנביא', en: "Mawlid (the Prophet's birthday)" },
+  isra:              { g: ['muslim'], he: 'אל־אסראא ואל־מעראג׳', en: "Isra and Mi'raj" },
+  ramadanStart:      { g: ['muslim'], he: 'תחילת הרמדאן', en: 'Ramadan begins' },
+  laylatAlQadr:      { g: ['muslim'], he: 'ליילת אל־קדר', en: 'Laylat al-Qadr' },
+  eidAlFitr:         { g: ['muslim'], he: 'עיד אל־פיטר', en: 'Eid al-Fitr' },
+  arafah:            { g: ['muslim'], he: 'יום ערפה', en: 'Day of Arafah' },
+  eidAlAdha:         { g: ['muslim'], he: 'עיד אל־אדחא', en: 'Eid al-Adha' },
+  // United States
+  newYear:           { g: ['usa', 'intl'], he: 'ראש השנה האזרחי', en: "New Year's Day" },
+  mlkDay:            { g: ['usa'], he: 'יום מרטין לותר קינג', en: 'Martin Luther King Jr. Day' },
+  presidentsDay:     { g: ['usa'], he: 'יום הנשיאים', en: "Presidents' Day" },
+  mothersDay:        { g: ['usa'], he: 'יום האם', en: "Mother's Day" },
+  memorialDay:       { g: ['usa'], he: 'יום הזיכרון האמריקאי', en: 'Memorial Day' },
+  fathersDay:        { g: ['usa'], he: 'יום האב', en: "Father's Day" },
+  juneteenth:        { g: ['usa'], he: 'ג׳ונטינת׳', en: 'Juneteenth' },
+  independenceDayUS: { g: ['usa'], he: 'יום העצמאות האמריקאי', en: 'Independence Day' },
+  laborDay:          { g: ['usa'], he: 'יום העבודה האמריקאי', en: 'Labor Day' },
+  columbusDay:       { g: ['usa'], he: 'יום קולומבוס', en: 'Columbus Day' },
+  halloween:         { g: ['usa'], he: 'האלווין', en: 'Halloween' },
+  veteransDay:       { g: ['usa'], he: 'יום הוותיקים', en: 'Veterans Day' },
+  thanksgiving:      { g: ['usa'], he: 'חג ההודיה', en: 'Thanksgiving' },
+  // International
+  holocaustIntl:     { g: ['intl'], he: 'יום הזיכרון הבינלאומי לשואה', en: 'International Holocaust Remembrance Day' },
+  valentines:        { g: ['intl'], he: 'יום האהבה (ולנטיין)', en: "Valentine's Day" },
+  chineseNewYear:    { g: ['intl'], he: 'ראש השנה הסיני', en: 'Chinese New Year' },
+  womensDay:         { g: ['intl'], he: 'יום האישה הבינלאומי', en: "International Women's Day" },
+  earthDay:          { g: ['intl'], he: 'יום כדור הארץ', en: 'Earth Day' },
+  workersDay:        { g: ['intl'], he: 'יום הפועלים', en: "International Workers' Day" },
+  victoryDay:        { g: ['intl'], he: 'יום הניצחון על גרמניה הנאצית', en: 'Victory Day over Nazi Germany' },
+  newYearsEve:       { g: ['intl'], he: 'סילבסטר', en: "New Year's Eve" }
+};
+
+function enabledOtherGroups() {
+  try {
+    const arr = JSON.parse(safeGet(OTHER_GROUPS_KEY) || '[]');
+    return new Set(Array.isArray(arr) ? arr.filter(id => OTHER_GROUPS.some(g => g.id === id)) : []);
+  } catch (e) { return new Set(); }
+}
+function setOtherGroupEnabled(id, on) {
+  const s = enabledOtherGroups();
+  if (on) s.add(id); else s.delete(id);
+  safeSet(OTHER_GROUPS_KEY, JSON.stringify(OTHER_GROUPS.map(g => g.id).filter(x => s.has(x))));
+}
+
+// Easter Sunday, Gregorian (the anonymous Gregorian algorithm).
+function westernEaster(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+  const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(y, month - 1, day);
+}
+// Days the Julian calendar is behind the Gregorian one in year y (13 in 1900-2099).
+function julianLag(y) { return Math.floor(y / 100) - Math.floor(y / 400) - 2; }
+// Orthodox Easter: the Julian computus (Meeus), moved onto the Gregorian calendar.
+function orthodoxEaster(y) {
+  const a = y % 4, b = y % 7, c = y % 19;
+  const d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7;
+  const month = Math.floor((d + e + 114) / 31), day = ((d + e + 114) % 31) + 1;
+  return new Date(y, month - 1, day + julianLag(y));
+}
+// The n-th given weekday (0 = Sunday) of a month (0-based); n = -1 for the last one.
+function nthWeekday(y, m, weekday, n) {
+  if (n > 0) {
+    const first = new Date(y, m, 1);
+    return new Date(y, m, 1 + ((weekday - first.getDay() + 7) % 7) + 7 * (n - 1));
+  }
+  const last = new Date(y, m + 1, 0);
+  return new Date(y, m, last.getDate() - ((last.getDay() - weekday + 7) % 7));
+}
+function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+
+// Islamic date (Umm al-Qura, the calendar of Saudi Arabia) of a day, from the
+// browser's own calendars; the arithmetic (civil) calendar when it has none.
+// Months from moon sighting can fall a day off either way: the information
+// window says so.
+let _islamicFmt;
+function islamicDateOf(d) {
+  if (_islamicFmt === undefined) {
+    _islamicFmt = null;
+    for (const cal of ['islamic-umalqura', 'islamic-civil']) {
+      try {
+        const f = new Intl.DateTimeFormat('en-u-ca-' + cal,
+          { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' });
+        if (f.resolvedOptions().calendar === cal) { _islamicFmt = f; break; }
+      } catch (e) {}
+    }
+  }
+  if (_islamicFmt) {
+    const parts = _islamicFmt.formatToParts(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 12)));
+    const get = type => parseInt((parts.find(p => p.type === type) || {}).value, 10);
+    return { month: get('month'), day: get('day') };
+  }
+  // Tabular Islamic calendar from the Julian day number.
+  const jd = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000) + 2440588;
+  let l = jd - 1948440 + 10632;
+  const n = Math.floor((l - 1) / 10631);
+  l = l - 10631 * n + 354;
+  const j = Math.floor((10985 - l) / 5316) * Math.floor(50 * l / 17719) + Math.floor(l / 5670) * Math.floor(43 * l / 15238);
+  l = l - Math.floor((30 - j) / 15) * Math.floor(17719 * j / 50) - Math.floor(j / 16) * Math.floor(15238 * j / 43) + 29;
+  const month = Math.floor(24 * l / 709);
+  return { month, day: l - Math.floor(709 * month / 24) };
+}
+const ISLAMIC_DAYS = {
+  '1-1': 'islamicNewYear', '1-10': 'ashura', '3-12': 'mawlid', '7-27': 'isra',
+  '9-1': 'ramadanStart', '9-27': 'laylatAlQadr', '10-1': 'eidAlFitr',
+  '12-9': 'arafah', '12-10': 'eidAlAdha'
+};
+
+// The first day of the Chinese year (between 21 January and 20 February).
+// 2000-2050 from a table: the browsers' Chinese calendar (ICU) puts 2027 and
+// 2030 a day off, years whose new moon falls just before midnight in Beijing.
+// Outside the table, the browser's calendar, or null when it has none.
+const CHINESE_NEW_YEAR = [
+  '2-5', '1-24', '2-12', '2-1', '1-22', '2-9', '1-29', '2-18', '2-7', '1-26',    // 2000-2009
+  '2-14', '2-3', '1-23', '2-10', '1-31', '2-19', '2-8', '1-28', '2-16', '2-5',   // 2010-2019
+  '1-25', '2-12', '2-1', '1-22', '2-10', '1-29', '2-17', '2-6', '1-26', '2-13',  // 2020-2029
+  '2-3', '1-23', '2-11', '1-31', '2-19', '2-8', '1-28', '2-15', '2-4', '1-24',   // 2030-2039
+  '2-12', '2-1', '1-22', '2-10', '1-30', '2-17', '2-6', '1-26', '2-14', '2-2',   // 2040-2049
+  '1-23'                                                                         // 2050
+];
+function chineseNewYear(y) {
+  const known = CHINESE_NEW_YEAR[y - 2000];
+  if (known) { const [m, d] = known.split('-').map(Number); return new Date(y, m - 1, d); }
+  let f;
+  try {
+    f = new Intl.DateTimeFormat('en-u-ca-chinese', { month: 'numeric', day: 'numeric', timeZone: 'UTC' });
+    if (f.resolvedOptions().calendar !== 'chinese') return null;
+  } catch (e) { return null; }
+  for (let d = new Date(y, 0, 21); d <= new Date(y, 1, 21); d = addDays(d, 1)) {
+    const parts = f.formatToParts(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 12)));
+    const month = (parts.find(p => p.type === 'month') || {}).value;
+    const day = (parts.find(p => p.type === 'day') || {}).value;
+    if (month === '1' && day === '1') return d;
+  }
+  return null;
+}
+
+// Every holiday of every group in a Gregorian year: dateKey → [id, …].
+const _otherYearCache = {};
+function otherHolidaysOfYear(y) {
+  if (_otherYearCache[y]) return _otherYearCache[y];
+  const byDay = {};
+  const put = (d, id) => { const k = dateKey(d); (byDay[k] = byDay[k] || []).push(id); };
+  const fixed = (m, day, id) => put(new Date(y, m, day), id);
+
+  // Christian
+  const easter = westernEaster(y), orth = orthodoxEaster(y);
+  put(addDays(easter, -46), 'ashWednesday');
+  put(addDays(easter, -7), 'palmSunday');
+  put(addDays(easter, -2), 'goodFriday');
+  if (dateKey(easter) === dateKey(orth)) put(easter, 'easterTogether');
+  else { put(easter, 'easter'); put(orth, 'orthodoxEaster'); }
+  put(addDays(easter, 39), 'ascension');
+  put(addDays(easter, 49), 'pentecost');
+  fixed(11, 24, 'christmasEve');
+  fixed(11, 25, 'christmas');
+  put(new Date(y - 1, 11, 25 + julianLag(y - 1)), 'orthodoxChristmas');   // 7 January
+
+  // Muslim: walk the year once (the Islamic year is shorter, so a holiday can come twice)
+  for (let d = new Date(y, 0, 1); d.getFullYear() === y; d = addDays(d, 1)) {
+    const h = islamicDateOf(d);
+    const id = ISLAMIC_DAYS[h.month + '-' + h.day];
+    if (id) put(d, id);
+  }
+
+  // United States
+  fixed(0, 1, 'newYear');
+  put(nthWeekday(y, 0, 1, 3), 'mlkDay');
+  put(nthWeekday(y, 1, 1, 3), 'presidentsDay');
+  put(nthWeekday(y, 4, 0, 2), 'mothersDay');
+  put(nthWeekday(y, 4, 1, -1), 'memorialDay');
+  put(nthWeekday(y, 5, 0, 3), 'fathersDay');
+  if (y >= 2021) fixed(5, 19, 'juneteenth');
+  fixed(6, 4, 'independenceDayUS');
+  put(nthWeekday(y, 8, 1, 1), 'laborDay');
+  put(nthWeekday(y, 9, 1, 2), 'columbusDay');
+  fixed(9, 31, 'halloween');
+  fixed(10, 11, 'veteransDay');
+  put(nthWeekday(y, 10, 4, 4), 'thanksgiving');
+
+  // International
+  fixed(0, 27, 'holocaustIntl');
+  fixed(1, 14, 'valentines');
+  const cny = chineseNewYear(y);
+  if (cny) put(cny, 'chineseNewYear');
+  fixed(2, 8, 'womensDay');
+  fixed(3, 22, 'earthDay');
+  fixed(4, 1, 'workersDay');
+  fixed(4, 9, 'victoryDay');
+  fixed(11, 31, 'newYearsEve');
+
+  _otherYearCache[y] = byDay;
+  return byDay;
+}
+
+// The holidays of the groups that are on, for one day: [{id, group, name}].
+function otherHolidaysOn(date, groups) {
+  const on = groups || enabledOtherGroups();
+  if (!on.size) return [];
+  const ids = otherHolidaysOfYear(date.getFullYear())[dateKey(date)] || [];
+  const out = [];
+  ids.forEach(id => {
+    const h = OTHER_HOLIDAYS[id];
+    const group = h && OTHER_GROUPS.map(g => g.id).find(g => h.g.includes(g) && on.has(g));
+    if (group) out.push({ id, group, name: state.lang === 'he' ? h.he : h.en });
+  });
+  return out;
+}
+
+function otherGroupOf(id) { return OTHER_GROUPS.find(g => g.id === id) || null; }
+
+// The window "מועדים נוספים": one switch per group, applied at once.
+function openOtherHolidays() {
+  const t = i18n[state.lang];
+  const on = enabledOtherGroups();
+  const he = state.lang === 'he';
+  const rows = OTHER_GROUPS.map(g =>
+    `<label class="oh-row">` +
+      `<input type="checkbox" data-group="${g.id}"${on.has(g.id) ? ' checked' : ''}>` +
+      `<span class="oh-dot g-${g.id}" aria-hidden="true"></span>` +
+      `<span class="oh-text"><strong>${escapeHtml(he ? g.he : g.en)}</strong>` +
+      `<small>${escapeHtml(he ? g.sampleHe : g.sampleEn)}</small></span>` +
+    `</label>`).join('');
+  openModal(t.otherHolidaysTitle,
+    `<p>${escapeHtml(t.otherHolidaysIntro)}</p><div class="oh-list">${rows}</div>` +
+    `<p class="oh-note">${escapeHtml(t.otherHolidaysNote)}</p>`);
+  document.querySelectorAll('#modalBody .oh-row input').forEach(box => {
+    box.addEventListener('change', () => {
+      setOtherGroupEnabled(box.getAttribute('data-group'), box.checked);
+      renderAll();
+    });
+  });
+}
+
+// ---------- What a holiday is: the ⓘ beside every holiday ----------
+// One entry per holiday: a few sentences in each language and the term to
+// search on Wikipedia (w: [Hebrew, English]). The holidays of hebcal reach an
+// entry through hebcalInfoKey; the other calendars' by their own id.
+const HOLIDAY_INFO = {
+  // ----- Tishrei -----
+  erevRoshHashana: { w: ['ערב ראש השנה', 'Rosh Hashanah'],
+    he: 'כ״ט באלול, היום האחרון של השנה. בבוקר אומרים סליחות ארוכות ו"התרת נדרים", ויש הנוהגים לעלות לקברי צדיקים. בערב מדליקים נרות, ונכנס ראש השנה.',
+    en: 'The last day of the year (29 Elul). Long Selichot and the annulment of vows are said in the morning; Rosh Hashana begins at candle lighting in the evening.' },
+  roshHashana: { w: ['ראש השנה', 'Rosh Hashanah'],
+    he: 'א׳–ב׳ בתשרי. ראש השנה פותח את השנה העברית ואת עשרת ימי התשובה, ולפי המסורת נידון בו העולם. תוקעים בשופר בתפילות, ובליל החג אוכלים תפוח בדבש ו"סימנים" לשנה טובה ומתוקה. שני הימים נחוגים גם בארץ ישראל, כ"יום אחד ארוך".',
+    en: 'Rosh Hashana (1–2 Tishrei) opens the Jewish year and the Ten Days of Repentance; by tradition the world is judged on it. The shofar is blown, and apples dipped in honey are eaten for a sweet year. Both days are kept even in Israel.' },
+  tzomGedaliah: { w: ['צום גדליה', 'Fast of Gedaliah'],
+    he: 'ג׳ בתשרי, למחרת ראש השנה. צום לזכר רצח גדליה בן אחיקם, מושל יהודה אחרי חורבן הבית הראשון — ועימו קץ השלטון היהודי בארץ באותה תקופה. הצום מעלות השחר ועד צאת הכוכבים, וכשהוא חל בשבת הוא נדחה ליום ראשון.',
+    en: 'The fast of 3 Tishrei mourns the murder of Gedaliah, governor of Judea after the destruction of the First Temple. It runs from dawn to nightfall and moves to Sunday when it falls on Shabbat.' },
+  shabbatShuva: { w: ['שבת שובה', 'Shabbat Shuvah'],
+    he: 'השבת שבין ראש השנה ליום הכיפורים. נקראת על שם ההפטרה "שׁוּבָה יִשְׂרָאֵל" (הושע י״ד), ונהוג שהרב דורש בה על התשובה.',
+    en: "The Shabbat between Rosh Hashana and Yom Kippur, named for its haftarah, 'Return, O Israel' (Hosea 14). The rabbi traditionally preaches on repentance." },
+  erevYomKippur: { w: ['ערב יום הכיפורים', 'Yom Kippur'],
+    he: 'ט׳ בתשרי. מצווה לאכול ולשתות ביום הזה, ונוהגים בו לבקש מחילה מחברים ומבני משפחה, ויש הנוהגים בכפרות ובטבילה. אחר הצהריים אוכלים "סעודה מפסקת", מדליקים נרות, ועם השקיעה מתחיל הצום.',
+    en: '9 Tishrei. It is a mitzvah to eat, and people ask one another for forgiveness. After the final meal and candle lighting, the fast begins at sunset.' },
+  yomKippur: { w: ['יום הכיפורים', 'Yom Kippur'],
+    he: 'י׳ בתשרי, היום הקדוש בשנה — יום של כפרה ותשובה. צמים כעשרים וחמש שעות, מהשקיעה ועד צאת הכוכבים, ונמנעים גם מרחיצה ומנעילת נעלי עור. היום עובר בתפילה, ונחתם בתפילת נעילה ובתקיעת שופר.',
+    en: '10 Tishrei, the holiest day of the year: a day of atonement. About 25 hours of fasting and prayer from sunset to nightfall, closing with Neilah and a blast of the shofar.' },
+  erevSukkot: { w: ['סוכות', 'Sukkot'],
+    he: 'י״ד בתשרי. מסיימים לבנות ולקשט את הסוכה ומכינים את ארבעת המינים. בערב מדליקים נרות, ונכנסים לסוכה לסעודת החג.',
+    en: '14 Tishrei: the sukkah is finished and decorated and the Four Species are prepared. The festival begins at candle lighting, with the first meal in the sukkah.' },
+  sukkot: { w: ['סוכות', 'Sukkot'],
+    he: 'ט״ו בתשרי. חג הסוכות זוכר את הסוכות שבהן ישבו בני ישראל במדבר, והוא גם "חג האסיף" בסוף הקציר. שבעה ימים יושבים בסוכה ומברכים על ארבעת המינים: אתרוג, לולב, הדס וערבה. בארץ ישראל היום הראשון הוא יום טוב, ואחריו חול המועד.',
+    en: 'Sukkot (15 Tishrei) recalls the booths of the desert and is also the harvest festival. For seven days meals are eaten in the sukkah and a blessing is said over the Four Species. In Israel the first day is a full festival day.' },
+  cholHamoedSukkot: { w: ['חול המועד', 'Chol HaMoed'],
+    he: 'חול המועד סוכות — הימים שבין היום הראשון של סוכות להושענא רבה. ממשיכים לשבת בסוכה ולברך על ארבעת המינים, מותר במלאכה שנחוצה ליום, ונהוג לטייל ולבקר ב"שמחות בית השואבה".',
+    en: 'The intermediate days of Sukkot. Meals in the sukkah and the Four Species continue; necessary work is allowed, and families travel and celebrate.' },
+  hoshanaRaba: { w: ['הושענא רבה', 'Hoshana Rabbah'],
+    he: 'כ״א בתשרי, היום השביעי והאחרון של סוכות. מקיפים את הבימה שבע פעמים עם ארבעת המינים וחובטים ערבה. לפי המסורת, ביום הזה נחתם סופית הדין שנפתח בראש השנה, ויש הנוהגים ללמוד כל הלילה שלפניו.',
+    en: '21 Tishrei, the last day of Sukkot: seven circuits with the Four Species and the beating of willows. By tradition the judgment of Rosh Hashana is finally sealed on it.' },
+  shminiAtzeret: { w: ['שמיני עצרת', 'Shemini Atzeret'],
+    he: 'כ״ב בתשרי, יום טוב שבא מיד אחרי סוכות. בארץ ישראל הוא גם שמחת תורה: מסיימים את קריאת התורה ומתחילים אותה מבראשית, ורוקדים עם ספרי התורה ב"הקפות". בתפילת מוסף מתחילים להזכיר את הגשם.',
+    en: '22 Tishrei, the festival right after Sukkot. In Israel it is also Simchat Torah: the yearly Torah reading ends and begins again, with dancing (hakafot). The mention of rain begins in the prayers.' },
+  simchatTorah: { w: ['שמחת תורה', 'Simchat Torah'],
+    he: 'כ״ג בתשרי בחוץ לארץ (בארץ ישראל הוא חל יחד עם שמיני עצרת). מסיימים את קריאת התורה השנתית ומתחילים אותה שוב מבראשית, ורוקדים עם ספרי התורה ב"הקפות".',
+    en: '23 Tishrei outside Israel (in Israel, together with Shemini Atzeret). The yearly Torah reading ends and starts again, with dancing (hakafot).' },
+  // ----- Winter -----
+  chanukah: { w: ['חנוכה', 'Hanukkah'],
+    he: 'שמונה ימים מכ״ה בכסלו, לזכר ניצחון החשמונאים על היוונים, טיהור המקדש ונס פך השמן שדלק שמונה ימים. בכל ערב מדליקים בחנוכייה נר נוסף, אומרים הלל ו"על הניסים", ואוכלים מאכלים מטוגנים בשמן — לביבות וסופגניות.',
+    en: 'Eight days from 25 Kislev, for the Maccabees\' victory, the rededication of the Temple and the oil that burned eight days. One more candle is lit each night, Hallel is said, and foods fried in oil are eaten.' },
+  chagHaBanot: { w: ['חג הבנות', 'Eid al-Banat'],
+    he: 'ראש חודש טבת, שחל בימי חנוכה. חג של יהודי צפון אפריקה, ובעיקר תוניסיה, לכבוד הבנות והנשים — זכר ליהודית, שלפי המסורת הצילה את העם. נוהגים לתת לבנות מתנות ולערוך להן סעודה.',
+    en: 'Rosh Chodesh Tevet, during Chanukah: a North African (mainly Tunisian) Jewish festival honouring girls and women, in memory of Judith. Girls receive gifts and a festive meal.' },
+  asaraBTevet: { w: ['עשרה בטבת', 'Tenth of Tevet'],
+    he: 'י׳ בטבת, היום שבו החל נבוכדנצר מלך בבל במצור על ירושלים, שהסתיים בחורבן הבית הראשון. הצום מעלות השחר ועד צאת הכוכבים. בישראל הוא גם "יום הקדיש הכללי" לנספי השואה שיום מותם אינו ידוע.',
+    en: 'The fast of 10 Tevet, when Nebuchadnezzar began the siege of Jerusalem that ended with the First Temple\'s destruction. Dawn to nightfall. In Israel it is also the general Kaddish day for Holocaust victims whose day of death is unknown.' },
+  hebrewLanguageDay: { w: ['יום השפה העברית', 'Hebrew Language Day'],
+    he: 'כ״א בטבת, יום הולדתו של אליעזר בן־יהודה, מחיה הדיבור העברי. נקבע בכנסת כיום שמוקדש לשפה העברית, ומציינים אותו בבתי הספר ובפעילויות על השפה.',
+    en: '21 Tevet, the birthday of Eliezer Ben-Yehuda, reviver of spoken Hebrew. Set by the Knesset as a day devoted to the Hebrew language.' },
+  tuBiShvat: { w: ['ט"ו בשבט', 'Tu BiShvat'],
+    he: 'ט״ו בשבט, ראש השנה לאילנות — מועד שקובע את שנת הפירות לעניין מעשרות. בישראל הוא גם חג הנטיעות. נוהגים לאכול מפירות הארץ, ובמיוחד משבעת המינים, ויש העורכים "סדר ט״ו בשבט".',
+    en: 'Tu BiShvat (15 Shevat), the New Year for Trees. In Israel it is a day of tree planting; fruits of the Land, especially the Seven Species, are eaten, and some hold a Tu BiShvat seder.' },
+  familyDay: { w: ['יום המשפחה', 'Family Day (Israel)'],
+    he: 'ל׳ בשבט, יום ישראלי להוקרת המשפחה (לפני כן "יום האם"). נבחר כיום פטירתה של הנרייטה סאלד, מייסדת עליית הנוער, שלא היו לה ילדים משלה אך נחשבה ל"אם" לאלפי ילדים שהצילה.',
+    en: '30 Shevat, an Israeli day honouring the family (formerly Mother\'s Day). It marks the death of Henrietta Szold, founder of Youth Aliyah, called the mother of the children she rescued.' },
+  // ----- The four parashiot and Purim -----
+  shabbatShirah: { w: ['שבת שירה', 'Shabbat Shirah'],
+    he: 'שבת פרשת בשלח, שבה קוראים את שירת הים. נוהגים להאריך בה בשירה, ויש הנוהגים לתת מזון לציפורים.',
+    en: 'The Shabbat of parashat Beshalach, when the Song of the Sea is read. Some feed the birds on it.' },
+  shabbatShekalim: { w: ['שבת שקלים', 'Shabbat Shekalim'],
+    he: 'השבת שלפני ראש חודש אדר (או שחלה בו). מוסיפים לקריאה את "כי תשא" על מחצית השקל, זכר למס שנאסף לקורבנות המקדש. הראשונה מארבע הפרשיות.',
+    en: 'The Shabbat before Rosh Chodesh Adar. An added reading on the half-shekel, the Temple tax. The first of the four special Shabbatot.' },
+  shabbatZachor: { w: ['שבת זכור', 'Shabbat Zachor'],
+    he: 'השבת שלפני פורים. מוסיפים לקריאה את "זכור את אשר עשה לך עמלק" — מצווה לשמוע אותה. השנייה מארבע הפרשיות.',
+    en: 'The Shabbat before Purim, with the added reading "Remember what Amalek did to you". The second of the four special Shabbatot.' },
+  taanitEsther: { w: ['תענית אסתר', 'Fast of Esther'],
+    he: 'י״ג באדר, ערב פורים. צום לזכר הצום של אסתר והעם לפני שנכנסה אל המלך אחשוורוש. הצום מעלות השחר ועד צאת הכוכבים, וכשפורים חל ביום ראשון הצום מוקדם ליום חמישי.',
+    en: 'The fast of 13 Adar, the eve of Purim, recalling Esther\'s fast before she went to the king. Dawn to nightfall; moved to Thursday when Purim falls on Sunday.' },
+  erevPurim: { w: ['פורים', 'Purim'],
+    he: 'י״ג באדר. עם צאת הכוכבים נכנס פורים, וקוראים את מגילת אסתר בבית הכנסת. רבים מתחפשים כבר בערב.',
+    en: '13 Adar. Purim begins at nightfall with the reading of the Scroll of Esther in the synagogue.' },
+  purim: { w: ['פורים', 'Purim'],
+    he: 'י״ד באדר, לזכר הצלת היהודים בממלכת פרס מגזירת המן, כמסופר במגילת אסתר. מצוות היום: קריאת המגילה בערב ובבוקר, משלוח מנות, מתנות לאביונים וסעודת פורים — ונהוג להתחפש. בירושלים חוגגים למחרת, בשושן פורים.',
+    en: 'Purim (14 Adar) celebrates the rescue of the Jews of Persia from Haman, as told in the Scroll of Esther: the Scroll is read, gifts of food are sent, the poor are given gifts, and there is a festive meal and costumes. Jerusalem celebrates a day later.' },
+  shushanPurim: { w: ['שושן פורים', 'Shushan Purim'],
+    he: 'ט״ו באדר — פורים בירושלים ובערים שהיו מוקפות חומה מימות יהושע בן נון, כמו שושן הבירה, שבה נמשכה המלחמה יום נוסף. שם קוראים בו את המגילה וחוגגים; בשאר המקומות הוא יום של שמחה.',
+    en: '15 Adar: Purim in Jerusalem and in cities walled since Joshua\'s time, like Shushan, where the fighting lasted another day.' },
+  purimMeshulash: { w: ['פורים המשולש', 'Purim Meshulash'],
+    he: 'כשט״ו באדר חל בשבת, הפורים של ירושלים מתחלק על שלושה ימים: המגילה ומתנות לאביונים ביום שישי, "על הניסים" בשבת, וסעודה ומשלוח מנות ביום ראשון.',
+    en: 'When 15 Adar falls on Shabbat, Jerusalem\'s Purim is spread over three days: the Scroll on Friday, the Purim prayers on Shabbat, the meal and gifts on Sunday.' },
+  purimKatan: { w: ['פורים קטן', 'Purim Katan'],
+    he: 'י״ד וט״ו באדר א׳, בשנה מעוברת. אין בו קריאת מגילה ומצוות פורים — הן נעשות באדר ב׳ — אבל נוהגים להרבות בו מעט בשמחה ואין אומרים תחנון.',
+    en: '14–15 Adar I in a leap year. Purim itself is kept in Adar II; this day is marked with a little joy and no penitential prayers.' },
+  shabbatParah: { w: ['שבת פרה', 'Shabbat Parah'],
+    he: 'השבת שאחרי פורים. מוסיפים לקריאה את פרשת פרה אדומה, שבאפרה טיהרו את טמאי המת לפני העלייה לרגל בפסח. השלישית מארבע הפרשיות.',
+    en: 'The Shabbat after Purim, with the added reading of the red heifer, whose ashes purified people before the Pesach pilgrimage. The third of the four special Shabbatot.' },
+  shabbatHaChodesh: { w: ['שבת החודש', 'Shabbat HaChodesh'],
+    he: 'השבת שלפני ראש חודש ניסן (או שחלה בו). מוסיפים לקריאה את "הַחֹדֶשׁ הַזֶּה לָכֶם רֹאשׁ חֳדָשִׁים" — המצווה הראשונה שניתנה לישראל — ואת הכנת קורבן הפסח. הרביעית מארבע הפרשיות.',
+    en: 'The Shabbat before Rosh Chodesh Nisan, with the added reading "This month shall be to you the first of months" and the Pesach offering. The last of the four special Shabbatot.' },
+  // ----- Nisan to Sivan -----
+  yomHaAliyah: { w: ['יום העלייה', 'Yom HaAliyah'],
+    he: 'י׳ בניסן, היום שבו חצו בני ישראל את הירדן ונכנסו לארץ עם יהושע. נקבע בחוק בשנת 2016 להוקרת העלייה לארץ ותרומתה. בבתי הספר מציינים אותו בז׳ בחשוון, בזמן הלימודים.',
+    en: '10 Nisan, when the Israelites crossed the Jordan with Joshua. Set by law in 2016 to honour immigration to Israel; schools mark it on 7 Cheshvan.' },
+  shabbatHaGadol: { w: ['שבת הגדול', 'Shabbat HaGadol'],
+    he: 'השבת שלפני פסח, זכר לנס שאירע לפני יציאת מצרים. נהוג שהרב דורש בה בהלכות החג, ויש הקוראים בה חלק מן ההגדה.',
+    en: 'The Shabbat before Pesach, recalling a miracle before the Exodus. The rabbi traditionally teaches the laws of the festival.' },
+  taanitBechorot: { w: ['תענית בכורות', 'Fast of the Firstborn'],
+    he: 'י״ד בניסן, ערב פסח. הבכורות צמים, זכר להצלתם במכת בכורות במצרים. נהוג לפטור את הצום בהשתתפות ב"סיום" של מסכת בבית הכנסת. כשערב פסח חל בשבת, התענית מוקדמת ליום חמישי.',
+    en: '14 Nisan, the eve of Pesach: firstborn sons fast, recalling their rescue in Egypt. Most are released by joining the celebration of a finished tractate in the synagogue.' },
+  erevPesach: { w: ['ערב פסח', 'Passover'],
+    he: 'י״ד בניסן. בלילה שלפניו בודקים חמץ לאור נר, ובבוקר שורפים אותו — עד שעה קבועה, שמופיעה בלוח. בערב מדליקים נרות ויושבים לליל הסדר.',
+    en: '14 Nisan. Chametz is searched for the night before and burnt in the morning, by a set hour shown in the calendar. In the evening, candle lighting and the Seder.' },
+  pesach: { w: ['פסח', 'Passover'],
+    he: 'ט״ו בניסן, חג החירות, לזכר יציאת מצרים. בליל הסדר קוראים את ההגדה, אוכלים מצה ומרור ושותים ארבע כוסות. שבעה ימים אסור לאכול חמץ. בארץ ישראל הראשון והשביעי ימים טובים, וביניהם חול המועד; בערב השני מתחילים לספור את העומר.',
+    en: 'Pesach (15 Nisan), the festival of freedom, recalls the Exodus. At the Seder the Haggadah is read, matzah and bitter herbs are eaten and four cups of wine drunk. For seven days no chametz is eaten.' },
+  cholHamoedPesach: { w: ['חול המועד', 'Chol HaMoed'],
+    he: 'חול המועד פסח — הימים שבין הראשון לשביעי של פסח. איסור החמץ נמשך, ומותר במלאכה שנחוצה ליום. ימים של טיולים ובילוי במשפחה.',
+    en: 'The intermediate days of Pesach. Chametz is still forbidden; necessary work is allowed, and families travel together.' },
+  shviiShelPesach: { w: ['שביעי של פסח', 'Passover'],
+    he: 'כ״א בניסן, היום האחרון של פסח ויום טוב, לזכר קריעת ים סוף. קוראים בו את שירת הים. במוצאי החג חוגגים יהודי צפון אפריקה את המימונה.',
+    en: 'The seventh and last day of Pesach (21 Nisan), a full festival day recalling the splitting of the Red Sea; the Song of the Sea is read. Moroccan Jews celebrate the Mimouna when it ends.' },
+  yomHaShoah: { w: ['יום הזיכרון לשואה ולגבורה', 'Yom HaShoah'],
+    he: 'יום הזיכרון לשואה ולגבורה, כ״ז בניסן, סמוך ליום פרוץ מרד גטו ורשה; נקבע בחוק בשנת 1959. בערב ובעשר בבוקר נשמעת בכל הארץ צפירה של שתי דקות, ומקומות הבילוי סגורים. כשהתאריך סמוך לשבת, הוא מוזז.',
+    en: 'Holocaust and Heroism Remembrance Day, 27 Nisan, near the date of the Warsaw Ghetto uprising. A two-minute siren sounds across Israel at 10 in the morning.' },
+  yomHaZikaron: { w: ['יום הזיכרון לחללי מערכות ישראל', 'Yom HaZikaron'],
+    he: 'יום הזיכרון לחללי מערכות ישראל ולנפגעי פעולות האיבה, ד׳ באייר — יום לפני יום העצמאות. צפירה של דקה בערב וצפירה של שתי דקות בבוקר, וטקסים בבתי העלמין הצבאיים. כשהתאריך סמוך לשבת, הוא מוזז יחד עם יום העצמאות.',
+    en: "Israel's Memorial Day for fallen soldiers and victims of terror, 4 Iyar, the day before Independence Day, with sirens in the evening and the morning." },
+  yomHaAtzmaut: { w: ['יום העצמאות', "Yom Ha'atzmaut"],
+    he: 'ה׳ באייר, יום הכרזת המדינה — 14 במאי 1948. נפתח במוצאי יום הזיכרון בטקס הדלקת המשואות בהר הרצל, ונחוג בטיולים, במנגלים ובמופעים; רבים אומרים בו הלל. כשהתאריך חל ביום שישי או בשבת הוא מוקדם, וכשהוא חל ביום שני — נדחה ליום שלישי.',
+    en: "Israel's Independence Day, 5 Iyar: the state was declared on 14 May 1948. It opens with the torch-lighting ceremony on Mount Herzl and is celebrated with trips, barbecues and Hallel." },
+  herzlDay: { w: ['יום הרצל', 'Herzl Day'],
+    he: 'י׳ באייר, יום הולדתו של בנימין זאב הרצל, חוזה המדינה ומייסד התנועה הציונית. נקבע בחוק בשנת 2004, ומציינים אותו בכנסת ובבתי הספר.',
+    en: "10 Iyar, the birthday of Theodor Herzl, founder of political Zionism. Set by law in 2004 and marked in the Knesset and in schools." },
+  pesachSheni: { w: ['פסח שני', 'Pesach Sheni'],
+    he: 'י״ד באייר. בימי המקדש, מי שהיה טמא או בדרך רחוקה ולא הקריב את קורבן הפסח בזמנו — הקריב אותו בתאריך הזה: "הזדמנות שנייה". נוהגים לאכול בו מצה.',
+    en: '14 Iyar. In Temple times, whoever could not bring the Pesach offering in its time brought it now: a second chance. Some eat matzah on it.' },
+  lagBaOmer: { w: ['ל"ג בעומר', 'Lag BaOmer'],
+    he: 'ל״ג בעומר, י״ח באייר — היום ה־33 לספירת העומר. לפי המסורת פסקה בו המגפה בין תלמידי רבי עקיבא, ובו נפטר רבי שמעון בר יוחאי; לכן עולים למירון ומדליקים מדורות. מנהגי האבלות של ימי הספירה אינם נוהגים בו.',
+    en: 'Lag BaOmer (18 Iyar), the 33rd day of the Omer. By tradition the plague among Rabbi Akiva\'s students ended, and Rabbi Shimon bar Yochai died, on it: bonfires are lit and many go to Meron.' },
+  yomYerushalayim: { w: ['יום ירושלים', 'Jerusalem Day'],
+    he: 'כ״ח באייר, לזכר איחוד ירושלים במלחמת ששת הימים (1967) ושחרור העיר העתיקה והכותל המערבי. נחוג בטקסים, ב"ריקוד הדגלים" ובאמירת הלל בבתי כנסת רבים.',
+    en: '28 Iyar, marking the reunification of Jerusalem in the Six-Day War (1967), with ceremonies, the flag march and Hallel in many synagogues.' },
+  erevShavuot: { w: ['שבועות', 'Shavuot'],
+    he: 'ה׳ בסיוון, היום האחרון של ספירת העומר. בערב מדליקים נרות ונכנס חג השבועות, ורבים נשארים ערים כל הלילה ללימוד — "תיקון ליל שבועות".',
+    en: '5 Sivan, the last day of the Omer. Shavuot begins at candle lighting, and many study all night.' },
+  shavuot: { w: ['שבועות', 'Shavuot'],
+    he: 'ו׳ בסיוון, חמישים יום אחרי פסח: זמן מתן תורה, וגם חג הקציר והביכורים. קוראים את עשרת הדיברות ואת מגילת רות, ונוהגים לאכול מאכלי חלב ולקשט בירק ובפרחים.',
+    en: 'Shavuot (6 Sivan), fifty days after Pesach: the giving of the Torah, and the festival of the harvest and first fruits. The Ten Commandments and the Book of Ruth are read; dairy foods are eaten.' },
+  // ----- Summer -----
+  tzomTammuz: { w: ['שבעה עשר בתמוז', 'Seventeenth of Tammuz'],
+    he: 'י״ז בתמוז, היום שבו נפרצו חומות ירושלים לפני חורבן הבית השני. פותח את "בין המצרים" — שלושה שבועות של אבלות עד תשעה באב. הצום מעלות השחר ועד צאת הכוכבים.',
+    en: 'The fast of 17 Tammuz, when the walls of Jerusalem were breached before the Second Temple fell. It opens the Three Weeks of mourning before Tisha B\'Av. Dawn to nightfall.' },
+  jabotinskyDay: { w: ['יום ז\'בוטינסקי', 'Jabotinsky Day'],
+    he: 'כ״ט בתמוז, יום פטירתו של זאב ז׳בוטינסקי (1940), מנהיג הציונות הרוויזיוניסטית. נקבע בחוק בשנת 2005.',
+    en: '29 Tammuz, the day Ze\'ev Jabotinsky, leader of Revisionist Zionism, died (1940). Set by law in 2005.' },
+  shabbatChazon: { w: ['שבת חזון', 'Shabbat Chazon'],
+    he: 'השבת שלפני תשעה באב, על שם ההפטרה "חֲזוֹן יְשַׁעְיָהוּ" (ישעיה א׳), שמוכיחה את העם לפני החורבן. נהוג לקרוא אותה בניגון של מגילת איכה.',
+    en: 'The Shabbat before Tisha B\'Av, named for its haftarah, the Vision of Isaiah (Isaiah 1), chanted in the melody of Lamentations.' },
+  erevTishaBav: { w: ['תשעה באב', "Tisha B'Av"],
+    he: 'ח׳ באב. אחר הצהריים אוכלים סעודה מפסקת צנועה, ועם השקיעה מתחיל הצום. בערב קוראים בבית הכנסת את מגילת איכה, ויושבים על הארץ או על כיסא נמוך.',
+    en: '8 Av. After a plain final meal the fast begins at sunset; Lamentations is read in the synagogue, sitting on the floor.' },
+  tishaBav: { w: ['תשעה באב', "Tisha B'Av"],
+    he: 'ט׳ באב, יום האבל על חורבן שני בתי המקדש ועל צרות נוספות שאירעו בו. צמים מהשקיעה ועד צאת הכוכבים, כמו ביום הכיפורים, ואומרים קינות. כשט׳ באב חל בשבת, הצום נדחה ליום ראשון.',
+    en: "Tisha B'Av (9 Av) mourns the destruction of both Temples and other calamities. A full fast from sunset to nightfall, with laments; postponed to Sunday when it falls on Shabbat." },
+  shabbatNachamu: { w: ['שבת נחמו', 'Shabbat Nachamu'],
+    he: 'השבת שאחרי תשעה באב, על שם ההפטרה "נַחֲמוּ נַחֲמוּ עַמִּי" (ישעיה מ׳). הראשונה משבע שבתות הנחמה שעד ראש השנה.',
+    en: 'The Shabbat after Tisha B\'Av, named for its haftarah, "Comfort, comfort My people" (Isaiah 40): the first of seven Shabbatot of consolation.' },
+  tuBav: { w: ['ט"ו באב', "Tu B'Av"],
+    he: 'ט״ו באב — לפי המשנה אחד משני הימים השמחים בשנה, שבו יצאו בנות ירושלים לחולל בכרמים. בימינו הוא "חג האהבה" בישראל ויום אהוב לחתונות.',
+    en: "Tu B'Av (15 Av): by the Mishnah one of the two happiest days of the year, when the maidens of Jerusalem danced in the vineyards. Today Israel's day of love and a favourite wedding date." },
+  roshHashanaLaBehemot: { w: ['ראש השנה למעשר בהמה', 'Rosh Hashanah LaBehemot'],
+    he: 'א׳ באלול — לפי המשנה, ראש השנה למעשר בהמה: ממנו מונים את השנה לעניין המעשר מן הבהמות שנולדו בה.',
+    en: '1 Elul: by the Mishnah, the new year for the tithe of animals.' },
+  leilSelichot: { w: ['סליחות', 'Selichot'],
+    he: 'מוצאי השבת שלפני ראש השנה (ואם ראש השנה בא פחות מארבעה ימים אחריה — שבוע קודם). בלילה הזה מתחילים יוצאי אשכנז לומר סליחות; יוצאי ספרד אומרים אותן מתחילת חודש אלול.',
+    en: 'The night after the last Shabbat before Rosh Hashana, when Ashkenazi Jews begin saying Selichot (Sephardi Jews say them all of Elul).' },
+  // ----- Through the year -----
+  roshChodesh: { w: ['ראש חודש', 'Rosh Chodesh'],
+    he: 'היום הראשון של חודש עברי — וכשהחודש הקודם בן שלושים יום, גם היום השלושים שלו. חג קטן: אומרים הלל בדילוג, מוסיפים "יעלה ויבוא" ותפילת מוסף, ונשים נוהגות להימנע בו ממלאכות.',
+    en: 'The first day of a Hebrew month (and the 30th of the month before, when it has thirty days): a minor festival with half Hallel and an additional prayer.' },
+  birkatHachamah: { w: ['ברכת החמה', 'Birkat Hachama'],
+    he: 'פעם ב־28 שנה, ביום רביעי בבוקר, כשלפי חשבון חז״ל השמש חוזרת לנקודה שבה נבראה. מברכים "עושה מעשה בראשית" לאור השמש העולה. הפעם הבאה: 2037.',
+    en: 'Once every 28 years, on a Wednesday morning, when by the Talmud\'s reckoning the sun returns to where it was created; a blessing is said over the rising sun. Next in 2037.' },
+  sigd: { w: ['סיגד', 'Sigd'],
+    he: 'כ״ט בחשוון, חמישים יום אחרי יום הכיפורים — חג של יהודי אתיופיה (ביתא ישראל). מתכנסים על הר, צמים ומתפללים לשיבה לירושלים, ובסיום חוגגים. מאז 2008 הוא חג רשמי בישראל.',
+    en: '29 Cheshvan, fifty days after Yom Kippur: the festival of Ethiopian Jews, who gather on a hill to fast and pray for the return to Jerusalem, then celebrate. An official Israeli holiday since 2008.' },
+  rabinMemorial: { w: ['יום הזיכרון ליצחק רבין', 'Yitzhak Rabin Memorial Day'],
+    he: 'י״ב בחשוון, יום הזיכרון ליצחק רבין, ראש הממשלה שנרצח ב־4 בנובמבר 1995. מציינים אותו בטקסים, בכנסת ובבתי הספר.',
+    en: '12 Cheshvan, memorial day for Prime Minister Yitzhak Rabin, assassinated on 4 November 1995.' },
+  benGurionDay: { w: ['יום בן-גוריון', 'Ben-Gurion Day'],
+    he: 'ו׳ בכסלו, יום פטירתו של דוד בן־גוריון (1973), ראש הממשלה הראשון ומכריז העצמאות. נקבע בחוק, ומציינים אותו בטקס בשדה בוקר ובבתי הספר.',
+    en: "6 Kislev, the day David Ben-Gurion, Israel's first prime minister, died (1973), marked by a ceremony at Sde Boker." },
+
+  // ----- Christian -----
+  ashWednesday: { w: ['יום רביעי של האפר', 'Ash Wednesday'],
+    he: 'פותח את הצום הגדול (התענית) — ארבעים ימי צום ותשובה לפני פסחא, בכנסיות המערביות. המתפללים מסומנים במצח בצלב של אפר. חל 46 ימים לפני פסחא.',
+    en: 'The start of Lent, forty days of fasting and penitence before Easter in the Western churches; foreheads are marked with an ash cross. 46 days before Easter.' },
+  palmSunday: { w: ['יום ראשון של הדקלים', 'Palm Sunday'],
+    he: 'יום ראשון שלפני פסחא, לזכר כניסתו של ישו לירושלים, שבה קיבלו אותו בענפי דקל. פותח את "השבוע הקדוש", ובירושלים יוצאת תהלוכה מהר הזיתים אל העיר העתיקה.',
+    en: "The Sunday before Easter, recalling Jesus' entry into Jerusalem, greeted with palm branches. In Jerusalem a procession descends the Mount of Olives." },
+  goodFriday: { w: ['יום שישי הטוב', 'Good Friday'],
+    he: 'יום שישי שלפני פסחא, לזכר צליבתו של ישו. יום של אבל ותענית בכנסייה, ובירושלים צועדים המאמינים בוויה דולורוזה.',
+    en: 'The Friday before Easter, commemorating the crucifixion of Jesus: a day of mourning and fasting. In Jerusalem pilgrims walk the Via Dolorosa.' },
+  easter: { w: ['פסחא', 'Easter'],
+    he: 'החג החשוב בנצרות, לזכר תחייתו של ישו ביום השלישי אחרי הצליבה. חל ביום ראשון שאחרי הירח המלא הראשון של האביב, ולכן נע בין 22 במרץ ל־25 באפריל. השנה הכנסיות האורתודוקסיות חוגגות אותו במועד אחר. בירושלים מרכז החגיגות הוא כנסיית הקבר.',
+    en: 'The chief Christian festival, celebrating the resurrection of Jesus on the third day. It falls on the Sunday after the first spring full moon, between 22 March and 25 April. This year the Orthodox churches keep it on another date.' },
+  easterTogether: { w: ['פסחא', 'Easter'],
+    he: 'החג החשוב בנצרות, לזכר תחייתו של ישו ביום השלישי אחרי הצליבה. חל ביום ראשון שאחרי הירח המלא הראשון של האביב. השנה הכנסיות המערביות והאורתודוקסיות חוגגות אותו באותו יום. בירושלים מרכז החגיגות הוא כנסיית הקבר.',
+    en: 'The chief Christian festival, celebrating the resurrection of Jesus. This year the Western and Orthodox churches keep it on the same day.' },
+  orthodoxEaster: { w: ['פסחא', 'Eastern Orthodox Easter'],
+    he: 'פסחא של הכנסיות האורתודוקסיות, שמחשבות אותו לפי הלוח היוליאני — ולכן הוא חל לרוב שבוע עד חמישה שבועות אחרי פסחא המערבי, ובחלק מהשנים באותו יום. בשבת שלפניו נערך בכנסיית הקבר בירושלים טקס "האש הקדושה".',
+    en: 'Easter of the Orthodox churches, reckoned by the Julian calendar: usually one to five weeks after Western Easter, sometimes the same day. The Holy Fire ceremony is held in Jerusalem the day before.' },
+  ascension: { w: ['חג העלייה', 'Feast of the Ascension'],
+    he: 'היום הארבעים אחרי פסחא — תמיד ביום חמישי — לזכר עלייתו של ישו לשמיים. לפי המסורת הוא עלה מהר הזיתים.',
+    en: 'The fortieth day after Easter, always a Thursday, commemorating the ascension of Jesus into heaven, by tradition from the Mount of Olives.' },
+  pentecost: { w: ['פנטקוסט', 'Pentecost'],
+    he: 'היום החמישים אחרי פסחא, לזכר ירידת רוח הקודש על שליחי ישו בירושלים ביום חג השבועות. נחשב ליום ייסוד הכנסייה, ונקרא גם "שבועות הנוצרי".',
+    en: 'The fiftieth day after Easter, recalling the descent of the Holy Spirit on the apostles in Jerusalem on Shavuot; the birthday of the Church.' },
+  christmasEve: { w: ['ערב חג המולד', 'Christmas Eve'],
+    he: '24 בדצמבר. בלילה נערכת "מיסת חצות", ובבית לחם יוצאת תהלוכה לכנסיית המולד. במשפחות רבות זה ערב החג העיקרי, עם ארוחה ומתנות.',
+    en: '24 December: midnight mass, and in Bethlehem a procession to the Church of the Nativity. For many families the main evening of the festival.' },
+  christmas: { w: ['חג המולד', 'Christmas'],
+    he: '25 בדצמבר, לזכר הולדתו של ישו בבית לחם. מקשטים עץ אשוח, נותנים מתנות ומתכנסים לארוחה משפחתית. יום חופש ברוב העולם, ובארצות הברית — חג רשמי של הממשל.',
+    en: '25 December, celebrating the birth of Jesus in Bethlehem: a decorated tree, gifts and a family meal. A public holiday in most of the world, and a federal holiday in the United States.' },
+  orthodoxChristmas: { w: ['חג המולד', 'Christmas in the Eastern Orthodox Church'],
+    he: 'חג המולד של הכנסיות שנוהגות עדיין לפי הלוח היוליאני — 25 בדצמבר בלוח ההוא, שהוא 7 בינואר בלוח שלנו. כך חוגגים בין השאר ברוסיה, בסרביה ובגאורגיה, ובישראל — רבים מהנוצרים האורתודוקסים ומעולי חבר המדינות.',
+    en: 'Christmas of the churches that keep the Julian calendar: 25 December there is 7 January here. Kept in Russia, Serbia and Georgia, among others.' },
+
+  // ----- Muslim -----
+  islamicNewYear: { w: ['ראש השנה המוסלמי', 'Islamic New Year'],
+    he: '1 במוחרם, תחילת השנה בלוח המוסלמי. הלוח נמנה מן ההיג׳רה — הגירת הנביא מוחמד ממכה למדינה בשנת 622. זה לוח ירחי בן 354 ימים בערך, ולכן כל החגים המוסלמיים מקדימים בכ־11 ימים בכל שנה בלוח שלנו. התאריך נקבע בראיית הירח ועשוי לזוז ביום.',
+    en: '1 Muharram, the Islamic new year, counted from the Hijra, the Prophet Muhammad\'s migration from Mecca to Medina in 622. The calendar is lunar, about 354 days, so every Muslim holiday comes some 11 days earlier each year. Dates depend on moon sighting and may shift a day.' },
+  ashura: { w: ['עאשוראא', 'Ashura'],
+    he: '10 במוחרם. אצל הסונים — יום צום רשות, לזכר הצלתו של משה מפרעה. אצל השיעים — יום אבל על מותו של חוסיין, נכד הנביא, בקרב כרבלאא בשנת 680. התאריך נקבע בראיית הירח ועשוי לזוז ביום.',
+    en: '10 Muharram. For Sunnis a voluntary fast recalling the rescue of Moses from Pharaoh; for Shia a day of mourning for Husayn, the Prophet\'s grandson, killed at Karbala in 680.' },
+  mawlid: { w: ['מולד הנביא', 'Mawlid'],
+    he: '12 ברביע אל־אוול, לזכר הולדתו של הנביא מוחמד. רבים חוגגים בתפילות, בשירה ובממתקים; יש זרמים באסלאם שאינם מציינים אותו. התאריך נקבע בראיית הירח ועשוי לזוז ביום.',
+    en: "12 Rabi' al-Awwal, the birthday of the Prophet Muhammad, celebrated by many with prayers, songs and sweets; some currents in Islam do not mark it." },
+  isra: { w: ['אל-אסראא ואל-מעראג\'', "Isra and Mi'raj"],
+    he: '27 ברג׳ב, לזכר מסע הלילה של הנביא מוחמד ממכה אל "המסגד הרחוק ביותר", שהמסורת מזהה עם הר הבית בירושלים, ועלייתו משם לשמיים. התאריך נקבע בראיית הירח ועשוי לזוז ביום.',
+    en: "27 Rajab, the Night Journey of the Prophet Muhammad from Mecca to 'the farthest mosque', identified by tradition with the Temple Mount in Jerusalem, and his ascent to heaven." },
+  ramadanStart: { w: ['רמדאן', 'Ramadan'],
+    he: 'תחילת חודש רמדאן, שבו צמים המוסלמים בכל יום מעלות השחר ועד השקיעה. לפי המסורת בחודש הזה החלה התגלות הקוראן. בכל ערב שוברים את הצום בארוחת האיפטאר. התחלת החודש נקבעת בראיית הירח, ולכן התאריך עשוי לזוז ביום.',
+    en: 'The start of Ramadan, the month in which Muslims fast every day from dawn to sunset; by tradition the revelation of the Quran began in it. Each evening the fast is broken with the iftar meal. The start depends on moon sighting and may shift a day.' },
+  laylatAlQadr: { w: ['ליילת אל-קדר', 'Laylat al-Qadr'],
+    he: 'ליל הגורל — הלילה שבו, לפי המסורת, ירד הקוראן לראשונה; הקדוש בלילות השנה, ומבלים אותו בתפילה. נהוג לציין אותו בליל 27 ברמדאן — הערב שלפני היום הזה. התאריך נקבע בראיית הירח ועשוי לזוז ביום.',
+    en: 'The Night of Power, when by tradition the Quran was first revealed: the holiest night of the year, spent in prayer. Usually kept on the night of 27 Ramadan, the evening before this day.' },
+  eidAlFitr: { w: ['עיד אל-פיטר', 'Eid al-Fitr'],
+    he: 'חג שבירת הצום, 1 בשוואל, בסוף הרמדאן. נמשך שלושה ימים: תפילת חג בבוקר, בגדים חדשים, ביקורי משפחה, ממתקים ומתנות לילדים, וצדקה לעניים לפני החג. התאריך נקבע בראיית הירח ועשוי לזוז ביום.',
+    en: "The festival of breaking the fast, 1 Shawwal, at the end of Ramadan: three days of festive prayer, new clothes, family visits, sweets and charity. The date depends on moon sighting." },
+  arafah: { w: ['יום ערפה', 'Day of Arafah'],
+    he: '9 בד׳ו אל־חיג׳ה, שיא העלייה לרגל למכה (החאג׳): עולי הרגל עומדים בתפילה על הר ערפאת. מי שאינו בחאג׳ נוהג לצום ביום הזה. התאריך נקבע בראיית הירח ועשוי לזוז ביום.',
+    en: "9 Dhu al-Hijjah, the high point of the Hajj, when the pilgrims stand in prayer on Mount Arafat; others fast on it." },
+  eidAlAdha: { w: ['עיד אל-אדחא', 'Eid al-Adha'],
+    he: 'חג הקורבן, 10 בד׳ו אל־חיג׳ה — החשוב בחגי האסלאם. לזכר נכונותו של אברהם להקריב את בנו (במסורת המוסלמית — ישמעאל). שוחטים בהמה ומחלקים מבשרה למשפחה ולעניים. נמשך ארבעה ימים. התאריך נקבע בראיית הירח ועשוי לזוז ביום.',
+    en: "The Feast of the Sacrifice, 10 Dhu al-Hijjah, the greatest Muslim festival, recalling Abraham's readiness to sacrifice his son. An animal is slaughtered and the meat shared with family and the poor. Four days." },
+
+  // ----- United States -----
+  newYear: { w: ['ראש השנה האזרחי', "New Year's Day"],
+    he: '1 בינואר, תחילת השנה בלוח הגרגוריאני, שנהוג ברוב העולם. חוגגים בלילה שלפניו — בישראל "סילבסטר" — בספירה לאחור ובזיקוקים. יום חופש בארצות הברית ובמדינות רבות.',
+    en: "1 January, the first day of the Gregorian year, celebrated the night before with countdowns and fireworks. A public holiday in the US and many countries." },
+  mlkDay: { w: ['יום מרטין לותר קינג', 'Martin Luther King Jr. Day'],
+    he: 'יום שני השלישי בינואר, לכבוד מרטין לותר קינג, מנהיג המאבק לזכויות האזרח בארצות הברית, שנולד ב־15 בינואר 1929. חג רשמי של הממשל מאז 1986.',
+    en: 'The third Monday of January, honouring Martin Luther King Jr., leader of the civil rights movement, born 15 January 1929. A federal holiday since 1986.' },
+  presidentsDay: { w: ['יום הנשיאים', "Presidents' Day"],
+    he: 'יום שני השלישי בפברואר. רשמית — יום הולדתו של ג׳ורג׳ וושינגטון, הנשיא הראשון; בפועל מכבדים בו את כל נשיאי ארצות הברית. חג רשמי של הממשל.',
+    en: "The third Monday of February: officially Washington's Birthday, in practice honouring all US presidents. A federal holiday." },
+  mothersDay: { w: ['יום האם', "Mother's Day (United States)"],
+    he: 'יום ראשון השני במאי בארצות הברית ובמדינות רבות נוספות — יום להוקרת האמהות, בפרחים, במתנות ובארוחה משפחתית. בישראל יש במקומו את יום המשפחה, ל׳ בשבט.',
+    en: 'The second Sunday of May in the US and many countries: a day honouring mothers with flowers, gifts and a family meal.' },
+  memorialDay: { w: ['יום הזיכרון (ארצות הברית)', 'Memorial Day'],
+    he: 'יום שני האחרון של מאי, לזכר החיילים שנפלו במלחמות ארצות הברית. חג רשמי של הממשל, ובו נפתחת באופן לא רשמי עונת הקיץ.',
+    en: 'The last Monday of May, honouring US military personnel who died in service. A federal holiday and the unofficial start of summer.' },
+  fathersDay: { w: ['יום האב', "Father's Day"],
+    he: 'יום ראשון השלישי ביוני בארצות הברית ובמדינות רבות נוספות — יום להוקרת האבות.',
+    en: 'The third Sunday of June in the US and many countries: a day honouring fathers.' },
+  juneteenth: { w: ["ג'ונטינת'", 'Juneteenth'],
+    he: '19 ביוני, לזכר היום שבו נודע לאחרוני העבדים בטקסס על שחרורם, בשנת 1865, בסוף מלחמת האזרחים. חג רשמי של הממשל מאז 2021.',
+    en: 'June 19, marking the day in 1865 when the last enslaved people in Texas learned of their freedom. A federal holiday since 2021.' },
+  independenceDayUS: { w: ['יום העצמאות (ארצות הברית)', 'Independence Day (United States)'],
+    he: '4 ביולי, לזכר הכרזת העצמאות של ארצות הברית מבריטניה בשנת 1776. חוגגים בזיקוקים, במצעדים ובמנגלים. חג רשמי של הממשל.',
+    en: 'July 4, marking the Declaration of Independence in 1776, celebrated with fireworks, parades and barbecues. A federal holiday.' },
+  laborDay: { w: ['יום העבודה (ארצות הברית)', 'Labor Day'],
+    he: 'יום שני הראשון בספטמבר, להוקרת העובדים ותנועת העבודה. חג רשמי של הממשל, ובו מסתיים הקיץ באופן לא רשמי.',
+    en: 'The first Monday of September, honouring workers and the labour movement. A federal holiday and the unofficial end of summer.' },
+  columbusDay: { w: ['יום קולומבוס', 'Columbus Day'],
+    he: 'יום שני השני באוקטובר, לזכר הגעתו של כריסטופר קולומבוס לאמריקה בשנת 1492. חג רשמי של הממשל; מדינות וערים רבות מציינות בו במקום זאת את "יום העמים הילידים".',
+    en: "The second Monday of October, marking Columbus's arrival in the Americas in 1492. A federal holiday; many states and cities keep Indigenous Peoples' Day instead." },
+  halloween: { w: ['האלווין', 'Halloween'],
+    he: '31 באוקטובר, ערב "כל הקדושים" הנוצרי. ילדים מתחפשים ועוברים בין הבתים לאסוף ממתקים ("ממתק או תעלול"), ומקשטים בדלעות מגולפות. אינו יום חופש.',
+    en: "October 31, the eve of All Saints' Day: costumes, trick-or-treating and carved pumpkins. Not a day off." },
+  veteransDay: { w: ['יום הוותיקים', 'Veterans Day'],
+    he: '11 בנובמבר, להוקרת כל מי ששירת בצבא ארצות הברית. התאריך הוא יום שביתת הנשק שסיימה את מלחמת העולם הראשונה, בשנת 1918. חג רשמי של הממשל.',
+    en: 'November 11, honouring all who served in the US armed forces, on the anniversary of the 1918 armistice. A federal holiday.' },
+  thanksgiving: { w: ['חג ההודיה', 'Thanksgiving (United States)'],
+    he: 'יום חמישי הרביעי בנובמבר, לזכר ארוחת הקציר של המתיישבים הראשונים בפלימות׳ בשנת 1621. משפחות מתכנסות לארוחה גדולה עם הודו צלוי ופאי דלעת. חג רשמי של הממשל; למחרת — "יום שישי השחור" של המבצעים.',
+    en: 'The fourth Thursday of November, recalling the Plymouth harvest feast of 1621: families gather for turkey and pumpkin pie. A federal holiday, followed by Black Friday.' },
+
+  // ----- International -----
+  holocaustIntl: { w: ['יום הזיכרון הבינלאומי לשואה', 'International Holocaust Remembrance Day'],
+    he: '27 בינואר, יום שחרור מחנה אושוויץ בשנת 1945. נקבע בעצרת הכללית של האומות המאוחדות בשנת 2005. בישראל יום הזיכרון לשואה ולגבורה הוא כ״ז בניסן.',
+    en: 'January 27, the day Auschwitz was liberated in 1945, set by the UN General Assembly in 2005.' },
+  valentines: { w: ['יום האהבה', "Valentine's Day"],
+    he: '14 בפברואר, יום של אהבה וזוגיות, על שם ולנטינוס הקדוש. נותנים פרחים, שוקולד וכרטיסי ברכה. לישראל יש גם חג אהבה עברי — ט״ו באב.',
+    en: 'February 14, a day of love named after Saint Valentine: flowers, chocolate and cards.' },
+  chineseNewYear: { w: ['ראש השנה הסיני', 'Chinese New Year'],
+    he: 'תחילת השנה בלוח הסיני, שהוא ירחי־שמשי — ולכן חלה בין 21 בינואר ל־20 בפברואר. נקרא גם "חג האביב", והוא החג החשוב בסין ובמזרח אסיה: נוסעים הביתה למשפחה, יש זיקוקים, מעטפות אדומות עם כסף וריקודי דרקון. כל שנה נקראת על שם אחת משתים־עשרה חיות.',
+    en: 'The first day of the lunisolar Chinese year, between 21 January and 20 February: the Spring Festival, the main holiday of China and East Asia, with family reunions, fireworks, red envelopes and dragon dances.' },
+  womensDay: { w: ['יום האישה הבינלאומי', "International Women's Day"],
+    he: '8 במרץ, יום להוקרת נשים ולמאבק לשוויון זכויות. צוין לראשונה בתחילת המאה העשרים, ומאז 1977 הוא מוכר באומות המאוחדות.',
+    en: "March 8, a day honouring women and the struggle for equal rights, recognised by the UN since 1977." },
+  earthDay: { w: ['יום כדור הארץ', 'Earth Day'],
+    he: '22 באפריל, יום לשמירה על הסביבה. צוין לראשונה בארצות הברית בשנת 1970, וכיום מציינים אותו ברוב מדינות העולם.',
+    en: 'April 22, a day for protecting the environment, first held in the US in 1970 and now marked worldwide.' },
+  workersDay: { w: ['אחד במאי', "International Workers' Day"],
+    he: '1 במאי, יום העבודה הבינלאומי, לזכר מאבק הפועלים ליום עבודה של שמונה שעות. יום חופש ברוב מדינות העולם — אך לא בארצות הברית, שבה יום העבודה חל בספטמבר.',
+    en: "May 1, International Workers' Day, recalling the struggle for the eight-hour day. A holiday in most countries, though not in the US." },
+  victoryDay: { w: ['יום הניצחון על גרמניה הנאצית', 'Victory Day (9 May)'],
+    he: '9 במאי, יום כניעת גרמניה הנאצית בשנת 1945 לפי שעון מוסקבה (במערב אירופה — 8 במאי). בישראל נקבע בחוק כיום זיכרון רשמי, ומציינים אותו בטקסים ובמצעדים של ותיקי מלחמת העולם השנייה.',
+    en: 'May 9, the surrender of Nazi Germany in 1945 by Moscow time (8 May in Western Europe). In Israel an official day by law, marked by ceremonies and parades of World War II veterans.' },
+  newYearsEve: { w: ['סילבסטר', "New Year's Eve"],
+    he: '31 בדצמבר, הלילה האחרון של השנה האזרחית: מסיבות וספירה לאחור עד חצות. בישראל הוא נקרא על שם האפיפיור סילבסטר הראשון, שיום זכרו חל בו.',
+    en: "December 31, the last night of the civil year: parties and a countdown to midnight." }
+};
+
+// hebcal's English description → the entry above. Exact names first, then
+// the families that carry a number or a month.
+const HEBCAL_INFO_EXACT = {
+  'Erev Rosh Hashana': 'erevRoshHashana', 'Rosh Hashana II': 'roshHashana',
+  'Tzom Gedaliah': 'tzomGedaliah', 'Shabbat Shuva': 'shabbatShuva',
+  'Erev Yom Kippur': 'erevYomKippur', 'Yom Kippur': 'yomKippur',
+  'Erev Sukkot': 'erevSukkot', 'Sukkot I': 'sukkot', 'Sukkot II': 'sukkot',
+  'Sukkot VII (Hoshana Raba)': 'hoshanaRaba',
+  'Shmini Atzeret': 'shminiAtzeret', 'Simchat Torah': 'simchatTorah',
+  'Chag HaBanot': 'chagHaBanot', "Asara B'Tevet": 'asaraBTevet',
+  'Hebrew Language Day': 'hebrewLanguageDay', 'Tu BiShvat': 'tuBiShvat', 'Family Day': 'familyDay',
+  'Shabbat Shirah': 'shabbatShirah', 'Shabbat Shekalim': 'shabbatShekalim',
+  'Shabbat Zachor': 'shabbatZachor', "Ta'anit Esther": 'taanitEsther',
+  'Erev Purim': 'erevPurim', 'Purim': 'purim', 'Shushan Purim': 'shushanPurim',
+  'Purim Meshulash': 'purimMeshulash', 'Purim Katan': 'purimKatan', 'Shushan Purim Katan': 'purimKatan',
+  'Shabbat Parah': 'shabbatParah', 'Shabbat HaChodesh': 'shabbatHaChodesh',
+  'Yom HaAliyah': 'yomHaAliyah', 'Yom HaAliyah School Observance': 'yomHaAliyah',
+  'Shabbat HaGadol': 'shabbatHaGadol', "Ta'anit Bechorot": 'taanitBechorot',
+  'Erev Pesach': 'erevPesach', 'Pesach I': 'pesach', 'Pesach II': 'pesach',
+  'Pesach VII': 'shviiShelPesach', 'Pesach VIII': 'shviiShelPesach',
+  'Yom HaShoah': 'yomHaShoah', 'Yom HaZikaron': 'yomHaZikaron', "Yom HaAtzma'ut": 'yomHaAtzmaut',
+  'Herzl Day': 'herzlDay', 'Pesach Sheni': 'pesachSheni', 'Lag BaOmer': 'lagBaOmer',
+  'Yom Yerushalayim': 'yomYerushalayim', 'Erev Shavuot': 'erevShavuot',
+  'Shavuot': 'shavuot', 'Shavuot I': 'shavuot', 'Shavuot II': 'shavuot',
+  'Tzom Tammuz': 'tzomTammuz', 'Jabotinsky Day': 'jabotinskyDay', 'Shabbat Chazon': 'shabbatChazon',
+  "Erev Tish'a B'Av": 'erevTishaBav', "Tish'a B'Av": 'tishaBav', "Tish'a B'Av (observed)": 'tishaBav',
+  'Shabbat Nachamu': 'shabbatNachamu', "Tu B'Av": 'tuBav',
+  'Rosh Hashana LaBehemot': 'roshHashanaLaBehemot', 'Leil Selichot': 'leilSelichot',
+  'Birkat Hachamah': 'birkatHachamah', 'Sigd': 'sigd',
+  'Yitzhak Rabin Memorial Day': 'rabinMemorial', 'Ben-Gurion Day': 'benGurionDay'
+};
+const HEBCAL_INFO_FAMILIES = [
+  [/^Rosh Hashana \d+$/, 'roshHashana'],
+  [/^Sukkot [IVX]+ \(CH''M\)$/, 'cholHamoedSukkot'],
+  [/^Pesach [IVX]+ \(CH''M\)$/, 'cholHamoedPesach'],
+  [/^Chanukah/, 'chanukah'],
+  [/^Rosh Chodesh /, 'roshChodesh']
+];
+function hebcalInfoKey(ev) {
+  let d;
+  try { d = ev.getDesc(); } catch (e) { return null; }
+  if (HEBCAL_INFO_EXACT[d]) return HEBCAL_INFO_EXACT[d];
+  for (const [re, key] of HEBCAL_INFO_FAMILIES) if (re.test(d)) return key;
+  return null;
+}
+
+// The ⓘ button: everything the window needs rides on it, so one listener
+// serves the month, the large day on a phone and the day's card.
+function holInfoBtn(key, name, iso, group) {
+  if (!key || !HOLIDAY_INFO[key]) return '';
+  const t = i18n[state.lang];
+  return `<button type="button" class="hol-info" data-info="${escapeHtml(key)}" data-name="${escapeHtml(name)}"` +
+    ` data-date="${escapeHtml(iso)}"${group ? ` data-group="${escapeHtml(group)}"` : ''}` +
+    ` aria-label="${escapeHtml(t.holInfo + ': ' + name)}" title="${escapeHtml(t.holInfo)}">i</button>`;
+}
+
+function openHolidayInfo(btn) {
+  const info = HOLIDAY_INFO[btn.dataset.info];
+  if (!info) return;
+  const he = state.lang === 'he';
+  const t = i18n[state.lang];
+  const date = new Date(btn.dataset.date + 'T12:00:00');
+  const group = otherGroupOf(btn.dataset.group);
+  const term = info.w[he ? 0 : 1];
+  const url = `https://${he ? 'he' : 'en'}.wikipedia.org/w/index.php?search=${encodeURIComponent(term)}`;
+  openModal(btn.dataset.name,
+    `<div class="hol-modal">` +
+      `<div class="hm-date">${escapeHtml(t.daysShort[date.getDay()] + ' · ' + fullDateLabel(date))}</div>` +
+      (group ? `<div class="hm-group g-${group.id}"><span class="oh-dot g-${group.id}" aria-hidden="true"></span>${escapeHtml(he ? group.tagHe : group.tagEn)}</div>` : '') +
+      `<p>${escapeHtml(he ? info.he : info.en)}</p>` +
+      `<p class="hm-more"><a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(t.holMore)} ↗</a></p>` +
+    `</div>`);
+}
+
+// Capture phase, so the ⓘ inside a day cell opens its window without also
+// selecting the day (or opening the large day on a phone).
+function setupHolidayInfo() {
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('.hol-info');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openHolidayInfo(btn);
+  }, true);
 }
 
 // ---------- Hebrew letter numerals via gematriya ----------
@@ -4651,6 +5558,8 @@ function modalAction(action) {
   if (action === 'googleCal')        return openGoogleCal();
   if (action === 'toggleTzaddikim')  return toggleTzaddikim();
   if (action === 'toggleDayIcons')   return toggleDayIcons();
+  if (action === 'toggleSunTimes')   return toggleSunTimes();
+  if (action === 'otherHolidays')    return openOtherHolidays();
   if (action === 'sageSearch')       return openSageSearch();
 }
 
@@ -4665,6 +5574,9 @@ function openHelp() {
        <li>${escapeHtml(t.helpFeat2)}</li>
        <li>${escapeHtml(t.helpFeat3)}</li>
        <li>${escapeHtml(t.helpFeat4)}</li>
+       <li>${escapeHtml(t.helpFeat5)}</li>
+       <li>${escapeHtml(t.helpFeat6)}</li>
+       <li>${escapeHtml(t.helpFeat7)}</li>
      </ul>
      <h3>${escapeHtml(t.helpKeys)}</h3>
      <div class="help-grid">
@@ -5877,6 +6789,7 @@ function renderToolbar() {
   );
   applyTzaddikimState();
   applyDayIconsState();
+  applySunTimesState();
   applySidebarState(); // re-applies sidebar-toggle title in current lang
 }
 
@@ -5911,6 +6824,8 @@ function renderGrid() {
   // Anchor "today" at local midnight so all of today is considered current,
   // and any cell strictly before this point counts as a past day.
   const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const otherGroups = enabledOtherGroups();
+  const sunOn = isSunTimesEnabled();
   view.cells.forEach(c => {
     const cls = ['day-cell'];
     if (c.isShabbat) cls.push('shabbat');
@@ -5924,8 +6839,23 @@ function renderGrid() {
     cell.className = cls.join(' ');
     cell.dataset.date = isoDate(c.date);
 
-    const eventHtml = c.eventText
-      ? `<div class="day-event">${escapeHtml(c.eventText)}</div>` : '';
+    // The parasha, then each holiday with its ⓘ (the same order and cap as eventText).
+    const iso = isoDate(c.date);
+    const segs = [];
+    if (c.info.parasha) {
+      const p = eventDescIn(c.info.parasha, state.lang);
+      if (p) segs.push(escapeHtml(p));
+    }
+    (c.info.holidays || []).forEach(ev => {
+      const name = eventDescIn(ev, state.lang);
+      if (name) segs.push(`<span class="hol">${escapeHtml(name)}${holInfoBtn(hebcalInfoKey(ev), name, iso)}</span>`);
+    });
+    const eventHtml = segs.length
+      ? `<div class="day-event">${segs.slice(0, DAY_CELL_MAX_SEGMENTS).join(' · ')}</div>` : '';
+    const otherHtml = otherHolidaysOn(c.date, otherGroups).map(o =>
+      `<div class="day-event other g-${o.group}"><span class="hol">${escapeHtml(o.name)}` +
+      `${holInfoBtn(o.id, o.name, iso, o.group)}</span></div>`).join('');
+    const sunHtml = sunOn ? daySunHtml(c.date) : '';
     const candleHtml = c.candleText
       ? `<div class="day-candle">${candleCellHtml(c.candleText)}</div>` : '';
     const timeHtml = (c.timeTexts || [])
@@ -5966,8 +6896,11 @@ function renderGrid() {
         (isDayIconsEnabled() ? dayIconHtml(c.icon) : '') +
         `<span class="day-num-secondary">${escapeHtml(c.secondary)}</span>` +
       `</div>` +
-      eventHtml + candleHtml + timeHtml + omerHtml + userHtml + gcalHtml +
-      tzaddikimLine + tzaddikimMark;
+      `<div class="day-body">` +
+        eventHtml + otherHtml + candleHtml + timeHtml + omerHtml + userHtml + gcalHtml +
+        tzaddikimLine +
+      `</div>` +
+      sunHtml + tzaddikimMark;
 
     cell.addEventListener('click', () => {
       state.selectedDate = new Date(c.date);
@@ -6025,9 +6958,17 @@ function renderSidebar() {
 
   // List every observance on the day, not just the first — a day can be
   // Shabbat Shekalim *and* Rosh Chodesh, or a fast *and* an erev.
-  (dd.holidays || []).forEach(ev => items.push([t.holidayLabel, eventDescIn(ev, state.lang)]));
+  const iso = isoDate(date);
+  (dd.holidays || []).forEach(ev => {
+    const name = eventDescIn(ev, state.lang);
+    items.push([t.holidayLabel, name, holInfoBtn(hebcalInfoKey(ev), name, iso)]);
+  });
   (dd.timed || []).forEach(ev => items.push([t.holidayLabel, eventDescIn(ev, state.lang)]));
   if (dd.fastStart) items.push([t.holidayLabel, fastStartLabel(state.lang) + dd.fastStart]);
+  otherHolidaysOn(date).forEach(o => {
+    const g = otherGroupOf(o.group);
+    items.push([state.lang === 'he' ? g.he : g.en, o.name, holInfoBtn(o.id, o.name, iso, o.group)]);
+  });
   if (dd.daf) items.push([t.dafYomiLabel, eventDescIn(dd.daf, state.lang)]);
   if (dd.yerushalmi) items.push([t.yerushalmiLabel, eventDescIn(dd.yerushalmi, state.lang)]);
   if (dd.mishna) items.push([t.mishnaLabel, eventDescIn(dd.mishna, state.lang)]);
@@ -6047,7 +6988,7 @@ function renderSidebar() {
     .forEach(ev => items.push([t.events, ev.title]));
 
   document.getElementById('dayDetails').innerHTML = items
-    .map(([l, v]) => `<div class="item"><span class="label">${escapeHtml(l)}:</span> ${escapeHtml(v)}</div>`).join('');
+    .map(([l, v, extra]) => `<div class="item"><span class="label">${escapeHtml(l)}:</span> ${escapeHtml(v)}${extra || ''}</div>`).join('');
 
   // Tzaddikim yahrzeits for the selected day (renders into the cardDay sub-section)
   renderHilulaToday();
@@ -6518,7 +7459,9 @@ function openDayZoom(cell) {
     .filter(c => c !== 'day-cell' && c !== 'selected' && c !== 'outside').join(' ');
   big.innerHTML = cell.innerHTML;
   // The cell names one saint; here every name, each opening its story.
-  big.querySelectorAll('.day-tzaddik, .day-tzaddikim-mark').forEach(el => el.remove());
+  big.querySelectorAll('.day-tzaddik, .day-tzaddikim-mark, .day-sun').forEach(el => el.remove());
+  // Sunrise, sunset and nightfall, with their names — always, here.
+  big.insertAdjacentHTML('beforeend', dayZoomSunHtml(date));
   const entries = isTzaddikimEnabled() ? getTzaddikimForDay(date) : [];
   if (entries.length) {
     big.insertAdjacentHTML('beforeend',
@@ -6680,6 +7623,7 @@ function init() {
   applyStoredLocation();
   setLang(state.lang);
   wireEvents();
+  setupHolidayInfo();
   applyStoredCardAndSidebarState();
   applyTzaddikimState();
   renderAll();
