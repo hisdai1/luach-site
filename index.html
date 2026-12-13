@@ -1931,6 +1931,13 @@
     background: currentColor; margin-inline-end: 4px; vertical-align: 1px;
   }
   .oh-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--g-color); }
+  /* "day off" beside an American holiday that is one */
+  .off-tag {
+    display: inline-block; margin-inline-start: 4px; padding: 0 5px;
+    border: 1px solid currentColor; border-radius: 999px; color: var(--g-color);
+    font-size: 10px; font-weight: 700; line-height: 1.45; vertical-align: 1px;
+  }
+  .day-zoom .off-tag { font-size: 13px; padding: 0 7px; margin-inline-start: 6px; }
   .modal-body .oh-list { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 12px; }
   .modal-body label.oh-row {
     display: flex; align-items: center; gap: 10px; margin: 0;
@@ -1966,11 +1973,15 @@
   .day-zoom .hol-info::after { inset: -10px; }
   .day-zoom .day-event.other { font-size: 15px; }
   .hol-modal .hm-date { font-size: 13px; color: var(--ink-light); margin-bottom: 8px; }
-  .hol-modal .hm-group {
-    display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px;
+  .hol-modal .hm-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .hol-modal .hm-group, .hol-modal .hm-off {
+    display: inline-flex; align-items: center; gap: 6px;
     padding: 2px 10px; border: 1px solid var(--g-color); border-radius: 999px;
     font-size: 12.5px; font-weight: 600; color: var(--g-color);
   }
+  .hol-modal .hm-off { font-weight: 700; background: color-mix(in srgb, var(--g-color) 14%, transparent); }
+  .hol-modal .hm-off.no { font-weight: 600; background: transparent; border-style: dashed; }
+  .modal-body .hol-modal p.hm-offnote { font-size: 13.5px; color: var(--ink-light); margin-top: 0; }
   .modal-body .hol-modal p { font-size: 15px; line-height: 1.65; }
   .hol-modal .hm-more a { color: var(--ink-red); font-size: 13.5px; }
   @media print { .hol-info { display: none; } }
@@ -1982,6 +1993,8 @@
     .day-cell:not(.day-zoom) .day-sun { display: none; }
     .day-cell:not(.day-zoom) .day-event.other { font-size: 9px; margin-top: 1px; }
     .day-cell:not(.day-zoom) .day-event.other .hol::before { width: 4px; height: 4px; margin-inline-end: 2px; }
+    .day-cell:not(.day-zoom) .off-tag { display: none; }
+    .day-cell:not(.day-zoom) .day-event.other.off { font-weight: 700; }
     .options-menu .om-item.om-desktop { display: none; }
   }
 </style>
@@ -2278,6 +2291,13 @@ var hebcal__learning=function(e,a,t,n,r,i){"use strict";function o(e){const t="n
 // =============================================================
 // I18N — labels only (data is computed live)
 // =============================================================
+// A weekday and a Gregorian date inside a sentence ("ביום שישי, 3 ביולי 2026").
+const heWeekday = d => d.getDay() === 6 ? 'שבת'
+  : 'יום ' + ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי'][d.getDay()];
+const heGregDate = d => `${d.getDate()} ב${i18n.he.gregMonths[d.getMonth()]} ${d.getFullYear()}`;
+const enWeekday = d => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()];
+const enGregDate = d => `${d.getDate()} ${i18n.en.gregMonths[d.getMonth()]} ${d.getFullYear()}`;
+
 const i18n = {
   he: {
     file:'קובץ', print:'הדפס', today:'היום', details:'פרטים',
@@ -2434,8 +2454,14 @@ const i18n = {
     sunTimesToggle:'זריחה ושקיעה בכל יום', sunrise:'זריחה', sunset:'שקיעה', tzais:'צאת הכוכבים',
     otherHolidays:'מועדים נוספים', otherHolidaysTitle:'מועדים נוספים בלוח',
     otherHolidaysIntro:'סמן אילו מועדים יוצגו בלוח, בנוסף למועדי ישראל. השינוי חל מיד.',
-    otherHolidaysNote:'ליד כל מועד בלוח יש ⓘ, ולחיצה עליו מסבירה מהו. מועדי האסלאם נקבעים בראיית הירח, ולכן עשויים לזוז ביום.',
+    otherHolidaysNote:'ליד כל מועד בלוח יש ⓘ, ולחיצה עליו מסבירה מהו. בחגי ארצות הברית, "חופש" מסמן יום חופש רשמי; כשחג חל בסוף השבוע, מופיע גם היום שאליו עבר החופש. מועדי האסלאם נקבעים בראיית הירח, ולכן עשויים לזוז ביום.',
     holInfo:'מה זה', holMore:'לקריאה נוספת בוויקיפדיה', holHistory:'איך נוצר המועד',
+    offTag:'חופש', offAll:'יום חופש רשמי', offDc:'יום חופש רק באזור וושינגטון', offNo:'לא יום חופש',
+    offEarlier:' (מוקדם)', offLater:' (נדחה)',
+    offWho:'משרדי הממשל והדואר סגורים. מעסיקים פרטיים מחליטים בעצמם אם לתת חופש.',
+    offDcWho:'רק עובדי הממשל בוושינגטון ובמחוזות הסמוכים לה במרילנד ובווירג׳יניה יוצאים לחופש.',
+    offMovedNote:(d, to) => `השנה הוא חל ב${heWeekday(d)}, ולכן יום החופש ${to < d ? 'הוקדם' : 'נדחה'} ל${heWeekday(to)}, ${heGregDate(to)}.`,
+    offFromNote:(name, from, d) => `${name} חל ב${heWeekday(from)}, ${heGregDate(from)}, ולכן יום החופש ${d < from ? 'הוקדם' : 'נדחה'} ליום הזה.`,
     helpFeat5:'לחיצה על ⓘ ליד מועד מסבירה מהו',
     helpFeat6:'מועדים של נוצרים, מוסלמים, ארצות הברית וימים בינלאומיים — באפשרויות, "מועדים נוספים"',
     helpFeat7:'זריחה, שקיעה וצאת הכוכבים: בטלפון בלחיצה על יום, במחשב בכל יום — באפשרויות',
@@ -2620,8 +2646,14 @@ const i18n = {
     sunTimesToggle:'Sunrise & sunset in each day', sunrise:'Sunrise', sunset:'Sunset', tzais:'Tzeit Hakochavim',
     otherHolidays:'More holidays', otherHolidaysTitle:'More holidays in the calendar',
     otherHolidaysIntro:'Choose which holidays to show besides the Jewish and Israeli ones. Changes apply at once.',
-    otherHolidaysNote:'Every holiday in the calendar has an ⓘ: tap it to learn what the day is. Islamic dates follow moon sighting and may shift by a day.',
+    otherHolidaysNote:'Every holiday in the calendar has an ⓘ: tap it to learn what the day is. Among the US holidays, "day off" marks a federal day off; when one falls on a weekend, the day the day off moves to is shown too. Islamic dates follow moon sighting and may shift by a day.',
     holInfo:'About this day', holMore:'Read more on Wikipedia', holHistory:'How it began',
+    offTag:'day off', offAll:'Federal day off', offDc:'Day off around Washington only', offNo:'Not a day off',
+    offEarlier:' (observed)', offLater:' (observed)',
+    offWho:'Government offices and the post office are closed. Private employers decide for themselves.',
+    offDcWho:'Only federal employees in Washington and the nearby counties of Maryland and Virginia have the day off.',
+    offMovedNote:(d, to) => `This year it falls on a ${enWeekday(d)}, so the day off is ${enWeekday(to)}, ${enGregDate(to)}.`,
+    offFromNote:(name, from, d) => `${name} falls on ${enWeekday(from)}, ${enGregDate(from)}, so the day off is kept on this day.`,
     helpFeat5:'Tap the ⓘ beside a holiday to learn what it is',
     helpFeat6:'Christian, Muslim, US and international holidays: Options, "More holidays"',
     helpFeat7:'Sunrise, sunset and nightfall: tap a day on a phone; on a computer, in every day from Options',
@@ -3280,7 +3312,9 @@ function toggleSunTimes() {
 // ---------- Holidays of other calendars ----------
 // Shown only for the groups switched on in "מועדים נוספים" (none by default).
 // A day that belongs to two groups (Christmas: Christian and American) is
-// shown once, under the first group that is on.
+// shown once, under the first group that is on. off: the American day off —
+// 'all' for the federal holidays (5 U.S.C. 6103), 'dc' for Inauguration Day,
+// a day off only around Washington.
 const OTHER_GROUPS_KEY = 'luach.otherHolidays';
 const OTHER_GROUPS = [
   { id: 'christian', he: 'נוצרים', en: 'Christian',
@@ -3308,7 +3342,7 @@ const OTHER_HOLIDAYS = {
   ascension:         { g: ['christian'], he: 'חג העלייה', en: 'Ascension Day' },
   pentecost:         { g: ['christian'], he: 'פנטקוסט', en: 'Pentecost' },
   christmasEve:      { g: ['christian'], he: 'ערב חג המולד', en: 'Christmas Eve' },
-  christmas:         { g: ['christian', 'usa'], he: 'חג המולד', en: 'Christmas' },
+  christmas:         { g: ['christian', 'usa'], off: 'all', he: 'חג המולד', en: 'Christmas' },
   orthodoxChristmas: { g: ['christian'], he: 'חג המולד האורתודוקסי', en: 'Orthodox Christmas' },
   // Muslim
   islamicNewYear:    { g: ['muslim'], he: 'ראש השנה ההיג׳רי', en: 'Islamic New Year' },
@@ -3321,19 +3355,20 @@ const OTHER_HOLIDAYS = {
   arafah:            { g: ['muslim'], he: 'יום ערפה', en: 'Day of Arafah' },
   eidAlAdha:         { g: ['muslim'], he: 'עיד אל־אדחא', en: 'Eid al-Adha' },
   // United States
-  newYear:           { g: ['usa', 'intl'], he: 'ראש השנה האזרחי', en: "New Year's Day" },
-  mlkDay:            { g: ['usa'], he: 'יום מרטין לותר קינג', en: 'Martin Luther King Jr. Day' },
-  presidentsDay:     { g: ['usa'], he: 'יום הנשיאים', en: "Presidents' Day" },
+  newYear:           { g: ['usa', 'intl'], off: 'all', he: 'ראש השנה האזרחי', en: "New Year's Day" },
+  mlkDay:            { g: ['usa'], off: 'all', he: 'יום מרטין לותר קינג', en: 'Martin Luther King Jr. Day' },
+  presidentsDay:     { g: ['usa'], off: 'all', he: 'יום הנשיאים', en: "Presidents' Day" },
   mothersDay:        { g: ['usa'], he: 'יום האם', en: "Mother's Day" },
-  memorialDay:       { g: ['usa'], he: 'יום הזיכרון האמריקאי', en: 'Memorial Day' },
+  memorialDay:       { g: ['usa'], off: 'all', he: 'יום הזיכרון האמריקאי', en: 'Memorial Day' },
   fathersDay:        { g: ['usa'], he: 'יום האב', en: "Father's Day" },
-  juneteenth:        { g: ['usa'], he: 'ג׳ונטינת׳', en: 'Juneteenth' },
-  independenceDayUS: { g: ['usa'], he: 'יום העצמאות האמריקאי', en: 'Independence Day' },
-  laborDay:          { g: ['usa'], he: 'יום העבודה האמריקאי', en: 'Labor Day' },
-  columbusDay:       { g: ['usa'], he: 'יום קולומבוס', en: 'Columbus Day' },
+  juneteenth:        { g: ['usa'], off: 'all', he: 'ג׳ונטינת׳', en: 'Juneteenth' },
+  independenceDayUS: { g: ['usa'], off: 'all', he: 'יום העצמאות האמריקאי', en: 'Independence Day' },
+  laborDay:          { g: ['usa'], off: 'all', he: 'יום העבודה האמריקאי', en: 'Labor Day' },
+  columbusDay:       { g: ['usa'], off: 'all', he: 'יום קולומבוס', en: 'Columbus Day' },
   halloween:         { g: ['usa'], he: 'האלווין', en: 'Halloween' },
-  veteransDay:       { g: ['usa'], he: 'יום הוותיקים', en: 'Veterans Day' },
-  thanksgiving:      { g: ['usa'], he: 'חג ההודיה', en: 'Thanksgiving' },
+  veteransDay:       { g: ['usa'], off: 'all', he: 'יום הוותיקים', en: 'Veterans Day' },
+  thanksgiving:      { g: ['usa'], off: 'all', he: 'חג ההודיה', en: 'Thanksgiving' },
+  inaugurationDay:   { g: ['usa'], off: 'dc', he: 'יום השבעת הנשיא', en: 'Inauguration Day' },
   // International
   holocaustIntl:     { g: ['intl'], he: 'יום הזיכרון הבינלאומי לשואה', en: 'International Holocaust Remembrance Day' },
   valentines:        { g: ['intl'], he: 'יום האהבה (ולנטיין)', en: "Valentine's Day" },
@@ -3385,6 +3420,20 @@ function nthWeekday(y, m, weekday, n) {
   return new Date(y, m, last.getDate() - ((last.getDay() - weekday + 7) % 7));
 }
 function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+
+// The federal holidays on a fixed date: [month (0-based), day, first year].
+const US_FIXED_DAYS_OFF = {
+  newYear: [0, 1, 0], juneteenth: [5, 19, 2021], independenceDayUS: [6, 4, 0],
+  veteransDay: [10, 11, 0], christmas: [11, 25, 0]
+};
+// Where the day off of a fixed-date federal holiday is kept when not on the
+// date itself: Shabbat moves it to the Friday before, Sunday to the Monday
+// after (5 U.S.C. 6103(b)). null when the day off is the date.
+function usDayOffMovedTo(id, date) {
+  if (!US_FIXED_DAYS_OFF[id]) return null;
+  const wd = date.getDay();
+  return wd === 6 ? addDays(date, -1) : wd === 0 ? addDays(date, 1) : null;
+}
 
 // Islamic date (Umm al-Qura, the calendar of Saudi Arabia) of a day, from the
 // browser's own calendars; the arithmetic (civil) calendar when it has none.
@@ -3494,6 +3543,19 @@ function otherHolidaysOfYear(y) {
   fixed(9, 31, 'halloween');
   fixed(10, 11, 'veteransDay');
   put(nthWeekday(y, 10, 4, 4), 'thanksgiving');
+  // Inauguration Day, 20 January every fourth year; when that is a Sunday the
+  // public ceremony and the day off are on Monday the 21st (5 U.S.C. 6103(c)).
+  if (y >= 1965 && y % 4 === 1) {
+    const inaug = new Date(y, 0, 20);
+    put(inaug.getDay() === 0 ? addDays(inaug, 1) : inaug, 'inaugurationDay');
+  }
+  // The moved days off, each on its own day ("id:obs"). Next year's New
+  // Year's Day on Shabbat is kept on 31 December of this one.
+  [y, y + 1].forEach(yy => Object.entries(US_FIXED_DAYS_OFF).forEach(([id, [m, day, from]]) => {
+    if (yy < from) return;
+    const to = usDayOffMovedTo(id, new Date(yy, m, day));
+    if (to && to.getFullYear() === y) put(to, id + ':obs');
+  }));
 
   // International
   fixed(0, 27, 'holocaustIntl');
@@ -3510,18 +3572,50 @@ function otherHolidaysOfYear(y) {
   return byDay;
 }
 
-// The holidays of the groups that are on, for one day: [{id, group, name}].
+// The holidays of the groups that are on, for one day: [{id, group, name, …}].
+// While the American group is on, its holidays also carry the day off:
+// usa (it has one to tell), off ('all', 'dc' or null), movedTo (the date
+// the day off moved to, from Shabbat or Sunday) and, on that moved day,
+// observedFrom (the holiday's own date).
 function otherHolidaysOn(date, groups) {
   const on = groups || enabledOtherGroups();
   if (!on.size) return [];
-  const ids = otherHolidaysOfYear(date.getFullYear())[dateKey(date)] || [];
+  const t = i18n[state.lang];
+  const he = state.lang === 'he';
+  const entries = otherHolidaysOfYear(date.getFullYear())[dateKey(date)] || [];
   const out = [];
-  ids.forEach(id => {
+  entries.forEach(entry => {
+    const [id, kind] = entry.split(':');
     const h = OTHER_HOLIDAYS[id];
-    const group = h && OTHER_GROUPS.map(g => g.id).find(g => h.g.includes(g) && on.has(g));
-    if (group) out.push({ id, group, name: state.lang === 'he' ? h.he : h.en });
+    if (!h) return;
+    if (kind === 'obs') {
+      if (!on.has('usa')) return;
+      const earlier = date.getDay() === 5;
+      out.push({ id, group: 'usa', usa: true, off: 'all',
+        observedFrom: addDays(date, earlier ? 1 : -1),
+        name: (he ? h.he : h.en) + (earlier ? t.offEarlier : t.offLater) });
+      return;
+    }
+    const group = OTHER_GROUPS.map(g => g.id).find(g => h.g.includes(g) && on.has(g));
+    if (!group) return;
+    const usa = on.has('usa') && h.g.includes('usa');
+    out.push({ id, group, name: he ? h.he : h.en, usa,
+      off: usa ? (h.off || null) : null,
+      movedTo: usa && h.off ? usDayOffMovedTo(id, date) : null });
   });
   return out;
+}
+
+// "day off" beside a holiday that is one, where the day off is kept.
+function offTagHtml(o) {
+  return o.off === 'all' && !o.movedTo
+    ? `<span class="off-tag g-usa">${escapeHtml(i18n[state.lang].offTag)}</span>` : '';
+}
+// What the information window needs to tell about the day off.
+function offInfoData(o) {
+  if (!o.usa) return null;
+  return { off: o.off || 'no', moved: o.movedTo ? isoDate(o.movedTo) : '',
+    from: o.observedFrom ? isoDate(o.observedFrom) : '' };
 }
 
 function otherGroupOf(id) { return OTHER_GROUPS.find(g => g.id === id) || null; }
@@ -3842,6 +3936,9 @@ const HOLIDAY_INFO = {
   thanksgiving: { w: ['חג ההודיה', 'Thanksgiving (United States)'],
     he: 'יום חמישי הרביעי בנובמבר, לזכר ארוחת הקציר של המתיישבים הראשונים בפלימות׳ בשנת 1621. משפחות מתכנסות לארוחה גדולה עם הודו צלוי ופאי דלעת. חג רשמי של הממשל; למחרת — "יום שישי השחור" של המבצעים.',
     en: 'The fourth Thursday of November, recalling the Plymouth harvest feast of 1621: families gather for turkey and pumpkin pie. A federal holiday, followed by Black Friday.' },
+  inaugurationDay: { w: ['השבעת נשיא ארצות הברית', 'United States presidential inauguration'],
+    he: '20 בינואר, אחת לארבע שנים: הנשיא הנבחר נשבע אמונים בטקס מול בניין הקונגרס בוושינגטון ונכנס לתפקידו. כשהתאריך חל ביום ראשון, הטקס הציבורי עובר ליום שני.',
+    en: 'January 20, every four years: the president-elect takes the oath of office at the Capitol in Washington. When the date is a Sunday, the public ceremony moves to Monday.' },
 
   // ----- International -----
   holocaustIntl: { w: ['יום הזיכרון הבינלאומי לשואה', 'International Holocaust Remembrance Day'],
@@ -4182,6 +4279,9 @@ const HOLIDAY_HISTORY = {
   thanksgiving: {
     he: 'בסתיו 1621 ערכו מתיישבי פלימות׳ — "הצליינים" שהגיעו באוניית מייפלאואר — סעודת קציר של שלושה ימים עם בני שבט הוומפנואג, שעזרו להם לשרוד את החורף הראשון. ב־1863, באמצע מלחמת האזרחים, הכריז אברהם לינקולן על יום הודיה לאומי, וב־1941 נקבע בחוק ליום חמישי הרביעי של נובמבר.',
     en: 'In autumn 1621 the Plymouth settlers, the Pilgrims of the Mayflower, held a three-day harvest feast with the Wampanoag, who had helped them survive their first winter. Lincoln proclaimed a national Thanksgiving in 1863, mid-Civil War, and a 1941 law fixed it on the fourth Thursday of November.' },
+  inaugurationDay: {
+    he: 'ג׳ורג׳ וושינגטון, הנשיא הראשון, נשבע ב־30 באפריל 1789 בניו יורק, שהייתה אז הבירה. מ־1793 נערך הטקס ב־4 במרץ, ובין הבחירות לכניסת הנשיא החדש עברו ארבעה חודשים. התיקון העשרים לחוקה, משנת 1933, הקדים את המועד ל־20 בינואר, והטקס נערך בו לראשונה ב־1937, בתחילת הקדנציה השנייה של פרנקלין רוזוולט.',
+    en: 'George Washington, the first president, took the oath on 30 April 1789 in New York, then the capital. From 1793 the ceremony was held on 4 March, four months after the election. The Twentieth Amendment of 1933 moved it to 20 January, first used in 1937 for Franklin Roosevelt\'s second term.' },
 
   // ----- International -----
   holocaustIntl: {
@@ -4219,11 +4319,13 @@ function holidayHistory(key) {
 
 // The ⓘ button: everything the window needs rides on it, so one listener
 // serves the month, the large day on a phone and the day's card.
-function holInfoBtn(key, name, iso, group) {
+function holInfoBtn(key, name, iso, group, extra) {
   if (!key || !HOLIDAY_INFO[key]) return '';
   const t = i18n[state.lang];
+  const more = Object.entries(extra || {}).filter(([, v]) => v)
+    .map(([k, v]) => ` data-${k}="${escapeHtml(v)}"`).join('');
   return `<button type="button" class="hol-info" data-info="${escapeHtml(key)}" data-name="${escapeHtml(name)}"` +
-    ` data-date="${escapeHtml(iso)}"${group ? ` data-group="${escapeHtml(group)}"` : ''}` +
+    ` data-date="${escapeHtml(iso)}"${group ? ` data-group="${escapeHtml(group)}"` : ''}${more}` +
     ` aria-label="${escapeHtml(t.holInfo + ': ' + name)}" title="${escapeHtml(t.holInfo)}">i</button>`;
 }
 
@@ -4237,14 +4339,36 @@ function openHolidayInfo(btn) {
   const term = info.w[he ? 0 : 1];
   const url = `https://${he ? 'he' : 'en'}.wikipedia.org/w/index.php?search=${encodeURIComponent(term)}`;
   const story = holidayHistory(btn.dataset.info);
+  const off = holidayOffHtml(btn, date);
   openModal(btn.dataset.name,
     `<div class="hol-modal">` +
       `<div class="hm-date">${escapeHtml(t.daysShort[date.getDay()] + ' · ' + fullDateLabel(date))}</div>` +
-      (group ? `<div class="hm-group g-${group.id}"><span class="oh-dot g-${group.id}" aria-hidden="true"></span>${escapeHtml(he ? group.tagHe : group.tagEn)}</div>` : '') +
+      ((group || off.tag) ? `<div class="hm-tags">` +
+        (group ? `<span class="hm-group g-${group.id}"><span class="oh-dot g-${group.id}" aria-hidden="true"></span>${escapeHtml(he ? group.tagHe : group.tagEn)}</span>` : '') +
+        off.tag + `</div>` : '') +
+      off.note +
       `<p>${escapeHtml(he ? info.he : info.en)}</p>` +
       (story ? `<h3>${escapeHtml(t.holHistory)}</h3><p>${escapeHtml(he ? story.he : story.en)}</p>` : '') +
       `<p class="hm-more"><a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(t.holMore)} ↗</a></p>` +
     `</div>`);
+}
+
+// The American day off in the information window: a tag, and a line on who
+// is off and on the day off moved from Shabbat or Sunday.
+function holidayOffHtml(btn, date) {
+  const off = btn.dataset.off;
+  if (!off) return { tag: '', note: '' };
+  const t = i18n[state.lang];
+  const tag = `<span class="hm-off g-usa${off === 'no' ? ' no' : ''}">` +
+    escapeHtml(off === 'all' ? t.offAll : off === 'dc' ? t.offDc : t.offNo) + `</span>`;
+  const day = iso => new Date(iso + 'T12:00:00');
+  const h = OTHER_HOLIDAYS[btn.dataset.info];
+  const lines = [];
+  if (btn.dataset.moved) lines.push(t.offMovedNote(date, day(btn.dataset.moved)));
+  if (btn.dataset.from) lines.push(t.offFromNote(h ? (state.lang === 'he' ? h.he : h.en) : '', day(btn.dataset.from), date));
+  if (off === 'all') lines.push(t.offWho);
+  if (off === 'dc') lines.push(t.offDcWho);
+  return { tag, note: lines.length ? `<p class="hm-offnote">${escapeHtml(lines.join(' '))}</p>` : '' };
 }
 
 // Capture phase, so the ⓘ inside a day cell opens its window without also
@@ -7156,8 +7280,8 @@ function renderGrid() {
     const eventHtml = segs.length
       ? `<div class="day-event">${segs.slice(0, DAY_CELL_MAX_SEGMENTS).join(' · ')}</div>` : '';
     const otherHtml = otherHolidaysOn(c.date, otherGroups).map(o =>
-      `<div class="day-event other g-${o.group}"><span class="hol">${escapeHtml(o.name)}` +
-      `${holInfoBtn(o.id, o.name, iso, o.group)}</span></div>`).join('');
+      `<div class="day-event other g-${o.group}${offTagHtml(o) ? ' off' : ''}"><span class="hol">${escapeHtml(o.name)}` +
+      `${offTagHtml(o)}${holInfoBtn(o.id, o.name, iso, o.group, offInfoData(o))}</span></div>`).join('');
     const sunHtml = sunOn ? daySunHtml(c.date) : '';
     const candleHtml = c.candleText
       ? `<div class="day-candle">${candleCellHtml(c.candleText)}</div>` : '';
@@ -7270,7 +7394,8 @@ function renderSidebar() {
   if (dd.fastStart) items.push([t.holidayLabel, fastStartLabel(state.lang) + dd.fastStart]);
   otherHolidaysOn(date).forEach(o => {
     const g = otherGroupOf(o.group);
-    items.push([state.lang === 'he' ? g.he : g.en, o.name, holInfoBtn(o.id, o.name, iso, o.group)]);
+    items.push([state.lang === 'he' ? g.he : g.en, o.name,
+      offTagHtml(o) + holInfoBtn(o.id, o.name, iso, o.group, offInfoData(o))]);
   });
   if (dd.daf) items.push([t.dafYomiLabel, eventDescIn(dd.daf, state.lang)]);
   if (dd.yerushalmi) items.push([t.yerushalmiLabel, eventDescIn(dd.yerushalmi, state.lang)]);
