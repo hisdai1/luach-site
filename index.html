@@ -2435,7 +2435,7 @@ const i18n = {
     otherHolidays:'מועדים נוספים', otherHolidaysTitle:'מועדים נוספים בלוח',
     otherHolidaysIntro:'סמן אילו מועדים יוצגו בלוח, בנוסף למועדי ישראל. השינוי חל מיד.',
     otherHolidaysNote:'ליד כל מועד בלוח יש ⓘ, ולחיצה עליו מסבירה מהו. מועדי האסלאם נקבעים בראיית הירח, ולכן עשויים לזוז ביום.',
-    holInfo:'מה זה', holMore:'לקריאה נוספת בוויקיפדיה',
+    holInfo:'מה זה', holMore:'לקריאה נוספת בוויקיפדיה', holHistory:'איך נוצר המועד',
     helpFeat5:'לחיצה על ⓘ ליד מועד מסבירה מהו',
     helpFeat6:'מועדים של נוצרים, מוסלמים, ארצות הברית וימים בינלאומיים — באפשרויות, "מועדים נוספים"',
     helpFeat7:'זריחה, שקיעה וצאת הכוכבים: בטלפון בלחיצה על יום, במחשב בכל יום — באפשרויות',
@@ -2621,7 +2621,7 @@ const i18n = {
     otherHolidays:'More holidays', otherHolidaysTitle:'More holidays in the calendar',
     otherHolidaysIntro:'Choose which holidays to show besides the Jewish and Israeli ones. Changes apply at once.',
     otherHolidaysNote:'Every holiday in the calendar has an ⓘ: tap it to learn what the day is. Islamic dates follow moon sighting and may shift by a day.',
-    holInfo:'About this day', holMore:'Read more on Wikipedia',
+    holInfo:'About this day', holMore:'Read more on Wikipedia', holHistory:'How it began',
     helpFeat5:'Tap the ⓘ beside a holiday to learn what it is',
     helpFeat6:'Christian, Muslim, US and international holidays: Options, "More holidays"',
     helpFeat7:'Sunrise, sunset and nightfall: tap a day on a phone; on a computer, in every day from Options',
@@ -3916,6 +3916,307 @@ function hebcalInfoKey(ev) {
   return null;
 }
 
+// How each holiday began: the events behind it and who set it, shown under
+// its own heading in the ⓘ window. An eve or the intermediate days carry the
+// story of their festival ({ of: key }).
+const HOLIDAY_HISTORY = {
+  erevRoshHashana: { of: 'roshHashana' },
+  roshHashana: {
+    he: 'בתורה החג נקרא "יום תרועה" ו"זיכרון תרועה" (ויקרא כ״ג; במדבר כ״ט): יום של תקיעה בשופר באחד בחודש השביעי, בלי שנאמר שהוא ראש השנה. את השם ואת התפיסה שבו נידון העולם הביאה המשנה (מסכת ראש השנה), שמנתה ארבעה ראשי שנים, ולפי מסורת חז״ל בתשרי נברא העולם. היום השני נוסף בימים שבהם קידשו את החודש על פי עדים: לא ידעו מראש באיזה יום יוכרז החודש, ולכן נהגו בשני הימים כחג — וכך נשאר גם בארץ ישראל.',
+    en: 'The Torah calls it a day of the shofar blast on the first of the seventh month, without naming it a new year. The name and the idea of a day of judgment come from the Mishnah. The second day goes back to the time when the month was declared by witnesses and no one knew in advance which day it would be.' },
+  tzomGedaliah: {
+    he: 'אחרי חורבן הבית הראשון (586 לפני הספירה) מינה נבוכדנצר מלך בבל את גדליה בן אחיקם למושל על היהודים שנשארו ביהודה. ישמעאל בן נתניה, מזרע המלוכה, רצח אותו במצפה (מלכים ב׳ כ״ה; ירמיהו מ״א), והנשארים ברחו למצרים מפחד הבבלים — וכך תם היישוב היהודי בארץ באותם ימים. לפי המסורת הרצח היה בראש השנה, והצום נקבע למחרתו. זכריה הנביא מזכיר "צום השביעי" (זכריה ח׳), וחז״ל זיהו אותו עם הצום הזה.',
+    en: 'After the First Temple fell (586 BCE), Nebuchadnezzar appointed Gedaliah governor of the Jews left in Judea. He was murdered by Ishmael son of Nethaniah (2 Kings 25; Jeremiah 41), and the survivors fled to Egypt, ending Jewish life in the land for that time. The prophet Zechariah mentions the "fast of the seventh month".' },
+  shabbatShuva: {
+    he: 'ההפטרה "שׁוּבָה יִשְׂרָאֵל" (הושע י״ד) נקבעה לשבת הזו מפני שנושאה הוא התשובה, לב עשרת ימי התשובה — ומן ההפטרה בא השם. מנהג הדרשה הגדולה של הרב בשבת הזו, כמו בשבת הגדול, נפוץ בקהילות כבר בימי הביניים.',
+    en: 'The haftarah "Return, O Israel" was set for this Shabbat because its theme is repentance, the heart of the Ten Days; the name comes from it. The rabbi\'s great sermon on this Shabbat is a custom from the Middle Ages.' },
+  erevYomKippur: { of: 'yomKippur' },
+  yomKippur: {
+    he: 'התורה קובעת את י׳ בתשרי ליום הכיפורים ומצווה "וְעִנִּיתֶם אֶת נַפְשֹׁתֵיכֶם" (ויקרא ט״ז, כ״ג). בימי המקדש עמדה במרכזו עבודת הכהן הגדול: פעם בשנה נכנס לקודש הקודשים להקטיר קטורת ולכפר על העם, ושלח את "השעיר לעזאזל" אל המדבר. אחרי החורבן באו התפילות, ובהן "סדר העבודה" שבמוסף, במקום הטקס. לפי המסורת, ביום הזה ירד משה מהר סיני עם הלוחות השניים — אות למחילה על חטא העגל.',
+    en: 'The Torah sets 10 Tishrei as the Day of Atonement and commands self-denial (Leviticus 16, 23). In Temple times the High Priest entered the Holy of Holies once a year to atone for the people and sent the scapegoat into the desert; after the destruction, prayer took its place. By tradition, Moses came down from Sinai with the second tablets on this day.' },
+  erevSukkot: { of: 'sukkot' },
+  sukkot: {
+    he: 'התורה מצווה לשבת בסוכות שבעה ימים "כִּי בַסֻּכּוֹת הוֹשַׁבְתִּי אֶת בְּנֵי יִשְׂרָאֵל בְּהוֹצִיאִי אוֹתָם מֵאֶרֶץ מִצְרָיִם" (ויקרא כ״ג), וקוראת לחג גם "חג האסיף" — סוף איסוף היבול מן השדות. בימי המקדש היה אחד משלושת הרגלים שבהם עלו לירושלים, ונהגו בו ניסוך המים ו"שמחת בית השואבה", שהמשנה אומרת עליה: "מי שלא ראה שמחת בית השואבה לא ראה שמחה מימיו".',
+    en: 'The Torah commands seven days in booths "because I made the Israelites live in booths when I brought them out of Egypt" (Leviticus 23), and also calls it the festival of ingathering, at the end of the harvest. In Temple times it was a pilgrimage festival, with the water libation and the great celebration of the water-drawing.' },
+  cholHamoedSukkot: { of: 'sukkot' },
+  hoshanaRaba: {
+    he: 'בימי המקדש הקיפו את המזבח עם ערבות בכל יום של סוכות, וביום השביעי — שבע פעמים (משנה, סוכה ד׳). אחרי החורבן עברו ההקפות לבית הכנסת, וחביטת הערבה נשארה כ"מנהג נביאים". המשנה אומרת שבחג "נידונים על המים" — על הגשמים של השנה; הרעיון שבהושענא רבה נחתם סופית הדין של ראש השנה מופיע בזוהר ובמנהגי ימי הביניים.',
+    en: 'In the Temple the altar was circled with willows every day of Sukkot, and seven times on the seventh (Mishnah Sukkah 4); after the destruction the circuits moved to the synagogue. The Mishnah says the world is judged for rain at Sukkot; the idea of a final sealing of judgment appears in the Zohar and medieval custom.' },
+  shminiAtzeret: {
+    he: 'התורה קובעת "בַּיּוֹם הַשְּׁמִינִי עֲצֶרֶת תִּהְיֶה לָכֶם" (במדבר כ״ט) — חג נפרד מיד אחרי שבעת ימי הסוכות, בלי סוכה ובלי ארבעה מינים. חז״ל הסבירו אותו במשל על מלך שאומר לבניו בסוף המשתה "קשה עליי פרידתכם, עכבו עמי עוד יום אחד". שמחת תורה נוצרה מאוחר יותר: בבבל קראו את התורה במחזור של שנה וסיימו אותה ביום הזה, והמנהגים לחגוג את הסיום בהקפות ובריקודים התגבשו בימי הביניים.',
+    en: 'The Torah sets "an eighth day of assembly" right after the seven days of Sukkot (Numbers 29). The sages compared it to a king who asks his children to stay one more day. Simchat Torah came later: in Babylonia the Torah was read in a yearly cycle that ended on this day, and the dancing grew up in the Middle Ages.' },
+  simchatTorah: {
+    he: 'החג אינו מוזכר בתורה ובתלמוד. בבבל קראו את התורה במחזור של שנה (בארץ ישראל של אותם ימים — במחזור של כשלוש שנים), והשלימו אותה ביום הטוב השני של שמיני עצרת, שנוהג בחוץ לארץ. בימי הביניים נוספו לו המנהגים: התחלת "בראשית" מיד אחרי הסיום, וההקפות והריקודים עם ספרי התורה.',
+    en: 'Not mentioned in the Torah or Talmud. Babylonian Jews finished their yearly Torah cycle on the second day of Shemini Atzeret; starting Genesis again at once, and the dancing with the scrolls, were added in the Middle Ages.' },
+  chanukah: {
+    he: 'בשנת 167 לפני הספירה אסר אנטיוכוס הרביעי, המלך הסלווקי־יווני, על קיום מצוות והעמיד פסל במקדש. מתתיהו הכהן ובניו, ובראשם יהודה המכבי, פתחו במרד. בכ״ה בכסלו 164 לפני הספירה טיהרו המורדים את המקדש וחנכו מחדש את המזבח, וחגגו שמונה ימים (ספרי המקבים) — ומכאן השם "חנוכה". התלמוד (שבת כ״א) מוסיף את נס פך השמן: נמצא פך אחד חתום, שהספיק ליום אחד ודלק שמונה ימים.',
+    en: 'In 167 BCE the Seleucid king Antiochus IV banned Jewish practice and defiled the Temple. Mattathias and his sons, led by Judah the Maccabee, revolted, and on 25 Kislev 164 BCE they purified the Temple and rededicated the altar, celebrating eight days (the Books of Maccabees). The Talmud adds the miracle of the one jar of pure oil that burned eight days.' },
+  chagHaBanot: {
+    he: 'החג נקשר לסיפור יהודית, כמסופר בספר יהודית שבספרים החיצוניים: אלמנה מבית־פלוא שנכנסה למחנה המצביא הולופרנס, שצר על עירה, וכרתה את ראשו — והצילה את העם. בימי הביניים חיברו את הסיפור לימי חנוכה, וקהילות צפון אפריקה עשו מראש חודש טבת, שבתוך החנוכה, חג לבנות ולנשים. בשנים האחרונות חוזרים לחגוג אותו גם בישראל.',
+    en: 'It is tied to the story of Judith, from the Apocrypha: a widow of Bethulia who beheaded the general Holofernes, who was besieging her town, and saved her people. In the Middle Ages the story was linked to Chanukah, and North African communities made Rosh Chodesh Tevet a festival of girls and women.' },
+  asaraBTevet: {
+    he: 'בי׳ בטבת, בשנת 588 לפני הספירה לערך, החל נבוכדנצר מלך בבל במצור על ירושלים (מלכים ב׳ כ״ה; יחזקאל כ״ד). המצור נמשך כשנה וחצי והסתיים בבקיעת החומות ובשריפת בית המקדש הראשון. זכריה הנביא מזכיר את "צום העשירי" (זכריה ח׳). אחרי קום המדינה קבעה הרבנות הראשית את היום גם ל"יום הקדיש הכללי" לנספי השואה.',
+    en: 'On 10 Tevet, around 588 BCE, Nebuchadnezzar began the siege of Jerusalem (2 Kings 25; Ezekiel 24), which ended a year and a half later with the breach of the walls and the burning of the First Temple. Zechariah mentions the "fast of the tenth month". After 1948 the Chief Rabbinate also made it the general Kaddish day for Holocaust victims.' },
+  hebrewLanguageDay: {
+    he: 'אליעזר בן־יהודה (1858–1922) עלה לארץ ב־1881 והחליט לדבר בביתו עברית בלבד; בנו, איתמר בן־אב״י, היה הילד הראשון בדורות האחרונים שגדל בעברית. הוא חיבר את "מילון הלשון העברית" וייסד את ועד הלשון, שממנו נוצרה האקדמיה ללשון העברית. היום נקבע ביום הולדתו כדי לחזק את מקומה של השפה.',
+    en: 'Eliezer Ben-Yehuda (1858–1922) came to the Land in 1881 and spoke only Hebrew at home; his son was the first child in modern times raised in Hebrew. He wrote the great Hebrew dictionary and founded the Hebrew Language Committee, forerunner of the Academy of the Hebrew Language.' },
+  tuBiShvat: {
+    he: 'המשנה (ראש השנה א׳) קובעת את ט״ו בשבט, לפי בית הלל, כראש השנה לאילן: התאריך שקובע לאיזו שנה שייכים הפירות לעניין מעשרות וערלה. בעקבות מקובלי צפת נוצר "סדר ט״ו בשבט" — אכילת פירות בכוונה מיוחדת. בתחילת המאה העשרים הפכה אגודת המורים בארץ את היום לחג נטיעות, וקרן קיימת לישראל אימצה את המנהג.',
+    en: 'The Mishnah (Rosh Hashana 1) sets 15 Shevat, per the school of Hillel, as the new year for trees, which decides the year of fruit for tithes. The Kabbalists after Safed created the Tu BiShvat seder; in the early 20th century Hebrew teachers in the Land made it a tree-planting day, and the Jewish National Fund adopted it.' },
+  familyDay: {
+    he: 'היום נקבע בשנות החמישים כ"יום האם", בל׳ בשבט — יום פטירתה של הנרייטה סאלד (1945). סאלד, יהודייה מבולטימור, ייסדה את ארגון הנשים "הדסה" ועמדה בראש "עליית הנוער", שהצילה אלפי ילדים יהודים מאירופה הנאצית והביאה אותם לארץ; אף שלא היו לה ילדים, כינו אותה "אם". בשנות התשעים הורחב היום ליום המשפחה כולה.',
+    en: "Set in the 1950s as Mother's Day on the day Henrietta Szold died (1945). Szold, born in Baltimore, founded Hadassah and led Youth Aliyah, which rescued thousands of Jewish children from Nazi Europe; childless herself, she was called their mother. In the 1990s it became a day for the whole family." },
+  shabbatShirah: {
+    he: 'בשבת הזו קוראים את שירת הים (שמות ט״ו), שבה שרו משה ובני ישראל אחרי קריעת ים סוף, ובהפטרה את שירת דבורה (שופטים ה׳) — שתי השירות הגדולות של התנ״ך, ומכאן השם. מנהג הציפורים מוסבר במדרש: דתן ואבירם פיזרו מן בשבת כדי להוכיח שמשה טעה כשאמר שלא ירד בה מן, והציפורים אכלו אותו לפני שמישהו ראה.',
+    en: 'The Song of the Sea (Exodus 15) and the Song of Deborah (Judges 5), the two great songs of the Bible, are read on it. The custom of feeding birds comes from a midrash: birds ate the manna that Dathan and Abiram scattered on Shabbat to prove Moses wrong.' },
+  shabbatShekalim: {
+    he: 'בימי המקדש נתן כל איש מחצית השקל לקורבנות הציבור, והמשנה אומרת שבא׳ באדר "משמיעין על השקלים" — מכריזים שהגיע זמן התרומה, כדי שתיאסף עד ניסן, תחילת שנת הקורבנות. הקריאה בשבת שלפני אדר היא זכר לאותה הכרזה, ומכאן גם המנהג לתת "מחצית השקל" לצדקה לפני פורים.',
+    en: 'In Temple times every man gave half a shekel for the public offerings, and the Mishnah says the call went out on 1 Adar so it would be collected by Nisan. The reading recalls that call; so does the half-shekel given to charity before Purim.' },
+  shabbatZachor: {
+    he: 'התורה מצווה "זָכוֹר אֵת אֲשֶׁר עָשָׂה לְךָ עֲמָלֵק... לֹא תִּשְׁכָּח" (דברים כ״ה), על עמלק שתקף את בני ישראל בדרכם ממצרים, בעיקר את החלשים שבסוף המחנה. חז״ל קבעו את הקריאה לשבת שלפני פורים, כי המן היה "האגגי" — מצאצאי אגג מלך עמלק — וכך מתחבר הזיכרון לניצחון על צאצאו.',
+    en: 'The Torah commands remembering Amalek, who attacked the Israelites on their way from Egypt (Deuteronomy 25). The sages set the reading before Purim because Haman was "the Agagite", a descendant of Agag king of Amalek.' },
+  taanitEsther: {
+    he: 'המגילה מספרת שאסתר ביקשה מכל יהודי שושן לצום שלושה ימים לפני שנכנסה אל המלך בלי שהוזמנה, במחיר סכנת מוות (אסתר ד׳), ושהיהודים התאספו להילחם בי״ג באדר. הצום בתאריך הזה אינו מוזכר בתלמוד, והוא מתועד לראשונה בתקופת הגאונים, כזכר לצומות של אותם ימים.',
+    en: 'The Scroll of Esther tells that Esther asked the Jews of Shushan to fast three days before she went to the king unbidden, at risk of her life. A fast on 13 Adar is not in the Talmud; it is first recorded in the time of the Geonim.' },
+  erevPurim: { of: 'purim' },
+  purim: {
+    he: 'לפי מגילת אסתר, בימי אחשוורוש מלך פרס — המזוהה בדרך כלל עם חשיארש הראשון, במאה החמישית לפני הספירה — קיבל המן, השר הבכיר, היתר להשמיד את היהודים ביום שהפיל עליו "פור", כלומר גורל. אסתר המלכה ודודה מרדכי הצליחו להפוך את הגזירה, וביום שנועד לחורבן, י״ג באדר, ניצחו היהודים את אויביהם. מרדכי ואסתר קבעו את הימים שאחריו ל"ימי משתה ושמחה, ומשלוח מנות איש לרעהו, ומתנות לאביונים" (אסתר ט׳).',
+    en: 'According to the Scroll of Esther, under the Persian king Ahasuerus (usually identified with Xerxes I, 5th century BCE), Haman won leave to destroy the Jews on a day chosen by lot ("pur"). Queen Esther and Mordecai turned the decree around, the Jews prevailed on 13 Adar, and Mordecai and Esther fixed the following days for feasting, gifts of food and gifts to the poor.' },
+  shushanPurim: {
+    he: 'לפי המגילה, בשושן הבירה נמשכה המלחמה גם בי״ד באדר, ויהודי שושן נחו וחגגו בט״ו (אסתר ט׳). חז״ל קבעו שכל עיר שהייתה מוקפת חומה בימי יהושע בן נון תחגוג כמו שושן; הם בחרו בימי יהושע ולא בימי אחשוורוש כדי לחלוק כבוד לארץ ישראל, שהייתה חרבה בזמן הנס.',
+    en: 'In Shushan the fighting went on through 14 Adar, so its Jews celebrated on the 15th (Esther 9). The sages gave the later date to every city walled since the days of Joshua, choosing Joshua\'s time rather than Ahasuerus\' to honour the Land of Israel.' },
+  purimMeshulash: {
+    he: 'חז״ל קבעו שלא קוראים את המגילה בשבת, שמא יישא אדם את המגילה ברשות הרבים כדי ללמוד לקרוא אצל מי שבקי (תלמוד בבלי, מגילה ד׳). לכן, כשט״ו באדר חל בשבת, הקדימו את הקריאה ואת המתנות לאביונים ליום שישי, ואת הסעודה ומשלוח המנות דחו ליום ראשון — ומכאן פורים של שלושה ימים.',
+    en: 'The sages ruled out reading the Scroll on Shabbat, lest someone carry it in public to learn from an expert (Talmud, Megillah 4). So when 15 Adar falls on Shabbat, the reading moves to Friday and the meal to Sunday: a three-day Purim.' },
+  purimKatan: {
+    he: 'בשנה מעוברת יש שני חודשי אדר. המשנה (מגילה א׳) קובעת שמצוות פורים נעשות באדר השני, והתלמוד מסביר: כדי לסמוך את גאולת פורים לגאולת פסח. כדי שהתאריך באדר הראשון לא יעבור בלי כלום, נשאר בו זכר קטן של שמחה.',
+    en: 'A leap year has two months of Adar. The Mishnah puts Purim in the second, so that one redemption (Purim) adjoins the next (Pesach); a little joy is kept on the date in the first Adar.' },
+  shabbatParah: {
+    he: 'התורה (במדבר י״ט) מתארת את הפרה האדומה, שאפרה, מעורב במים, טיהר את מי שנטמא במגע עם מת. בימי המקדש היה צריך להיטהר לפני העלייה לרגל ואכילת קורבן הפסח, ולכן קבעו חז״ל לקרוא את הפרשה בשבתות שלפני ניסן.',
+    en: 'The Torah (Numbers 19) describes the red heifer, whose ashes in water purified those who had touched the dead. Purity was needed before the Pesach pilgrimage and offering, so the sages set the reading in the weeks before Nisan.' },
+  shabbatHaChodesh: {
+    he: 'בחודש ניסן יצאו בני ישראל ממצרים, ולכן קבעה התורה שהוא "ראש חודשים" — הראשון בחודשי השנה (שמות י״ב). זו המצווה הראשונה שניתנה לעם כולו. חז״ל קבעו לקרוא את הפרשה בשבת שלפני ניסן, להכרזה על החודש החדש ולהכנה לקורבן הפסח.',
+    en: 'Israel left Egypt in Nisan, so the Torah made it the first of the months (Exodus 12), the first commandment given to the whole people. The reading announces the new month and the coming Pesach offering.' },
+  yomHaAliyah: {
+    he: 'התאריך נבחר לפי ספר יהושע (פרק ד׳): בי׳ בניסן חצו בני ישראל את הירדן ונכנסו לארץ. ארגוני עולים ביקשו יום ממלכתי שמכיר בתרומת העלייה לבניין המדינה, והכנסת קבעה אותו בחוק ב־2016. מפני שהתאריך חל בחופשת פסח, בתי הספר מציינים אותו בחשוון, סמוך לפרשת "לך לך" — הציווי לאברהם ללכת אל הארץ.',
+    en: 'The date follows Joshua 4: on 10 Nisan the Israelites crossed the Jordan into the Land. Immigrant groups asked for a state day recognising immigration, and the Knesset set it by law in 2016; schools mark it in Cheshvan, near the reading of "Lech Lecha".' },
+  shabbatHaGadol: {
+    he: 'השם נקשר לנס שהמסורת מספרת: יציאת מצרים חלה ביום חמישי, ולכן י׳ בניסן — היום שבו לקח כל בית שה לקורבן הפסח (שמות י״ב) — חל בשבת. המצרים, שהשה היה בעיניהם קדוש, ראו זאת ולא פגעו בבני ישראל. יש המסבירים את השם בהפטרה, "לִפְנֵי בּוֹא יוֹם ה׳ הַגָּדוֹל וְהַנּוֹרָא" (מלאכי ג׳).',
+    en: 'By tradition the Exodus fell on a Thursday, so 10 Nisan, when each household took a lamb for the Pesach offering, was a Shabbat, and the Egyptians, to whom the lamb was sacred, did not harm them. Others derive the name from the haftarah, "the great and awesome day" (Malachi 3).' },
+  taanitBechorot: {
+    he: 'במכת בכורות מתו בכורי מצרים, ובכורי ישראל ניצלו (שמות י״ב–י״ג). התענית נזכרת לראשונה במסכת סופרים, מתקופת הגאונים, כזכר לאותה הצלה. מנהג ה"סיום" — שמחה על סיום לימוד מסכת, שמתירה לאכול — התפשט בדורות האחרונים.',
+    en: 'In the plague of the firstborn, Egypt\'s firstborn died and Israel\'s were spared (Exodus 12–13). The fast is first mentioned in Tractate Soferim, from the time of the Geonim.' },
+  erevPesach: {
+    he: 'בימי המקדש שחטו בערב פסח, אחר הצהריים, את קורבן הפסח, ואכלו אותו בלילה עם מצה ומרור (שמות י״ב). איסור החמץ חל מחצות היום של ערב פסח, ומכאן בדיקת החמץ בלילה שלפניו ושריפתו בבוקר.',
+    en: 'In Temple times the Pesach lamb was slaughtered on the afternoon of 14 Nisan and eaten that night with matzah and bitter herbs (Exodus 12). Chametz is forbidden from midday, hence the search the night before and the burning in the morning.' },
+  pesach: {
+    he: 'החג זוכר את יציאת מצרים: יציאת בני ישראל מעבדות לחירות אחרי עשר המכות, כמסופר בספר שמות. המצה נאכלת כי יצאו בחיפזון, ובצקם לא הספיק להחמיץ (שמות י״ב). בימי המקדש היה אחד משלושת הרגלים, ועלו לירושלים להקריב את קורבן הפסח. אחרי החורבן עבר מרכז החג לבית — לליל הסדר — וההגדה התגבשה מימי המשנה ועד תקופת הגאונים.',
+    en: 'Pesach recalls the Exodus, the Israelites\' passage from slavery to freedom after the ten plagues. Matzah is eaten because they left in haste, before their dough could rise (Exodus 12). It was a pilgrimage festival with the Pesach offering; after the Temple fell the Seder at home became its centre, and the Haggadah took shape from the Mishnah to the Geonim.' },
+  cholHamoedPesach: { of: 'pesach' },
+  shviiShelPesach: {
+    he: 'לפי המסורת, בכ״א בניסן — שבעה ימים אחרי היציאה — נבקע ים סוף לפני בני ישראל, והמצרים שרדפו אחריהם טבעו בו; משה ובני ישראל שרו אז את שירת הים (שמות י״ד–ט״ו). התורה קובעת את היום השביעי של החג כ"מקרא קודש". המימונה, שבמוצאי החג, היא מנהג של יהודי מרוקו; יש הקושרים את שמה לרבי מימון, אביו של הרמב״ם.',
+    en: 'By tradition the Red Sea split on 21 Nisan, seven days after the Exodus, and the pursuing Egyptians drowned; Moses and Israel sang the Song of the Sea (Exodus 14–15). The Mimouna that follows is a Moroccan Jewish custom, by one account named for Maimonides\' father, Maimon.' },
+  yomHaShoah: {
+    he: 'ב־1951 קבעה הכנסת יום זיכרון לשואה ולמרד הגטאות. היו שהציעו את י״ד בניסן, יום פרוץ מרד גטו ורשה (19 באפריל 1943), אבל זהו ערב פסח, ולכן נבחר כ״ז בניסן — בתוך ימי המרד, ובין פסח ליום העצמאות. ב־1959 עוגן היום בחוק.',
+    en: 'In 1951 the Knesset set a day for the Holocaust and the ghetto revolts. The Warsaw Ghetto uprising began on 14 Nisan (19 April 1943), the eve of Pesach, so 27 Nisan was chosen, within the days of the revolt and between Pesach and Independence Day. It was set in law in 1959.' },
+  yomHaZikaron: {
+    he: 'בשנים הראשונות של המדינה ציינו את זכר הנופלים ביום העצמאות עצמו. ב־1951 הוחלט להקדיש להם את היום שלפניו, כדי שהזיכרון יקדם לשמחה ושיהיה ברור במחיר של מה נקנתה העצמאות, וב־1963 עוגן הדבר בחוק. לימים נוספו ליום הזה גם נפגעי פעולות האיבה.',
+    en: 'At first the fallen were remembered on Independence Day itself. In 1951 the day before was set aside for them, so that remembrance would come before celebration; it became law in 1963, and victims of terror were later added.' },
+  yomHaAtzmaut: {
+    he: 'ב־14 במאי 1948, ה׳ באייר תש״ח, ביום שבו הסתיים המנדט הבריטי, הכריז דוד בן־גוריון במוזיאון תל אביב על הקמת מדינת ישראל, בעקבות החלטת האומות המאוחדות מ־29 בנובמבר 1947. למחרת פלשו צבאות מדינות ערב, ומלחמת העצמאות נמשכה עד 1949. באותה שנה קבעה הכנסת בחוק את ה׳ באייר ליום חג.',
+    en: 'On 14 May 1948 (5 Iyar 5708), as the British Mandate ended, David Ben-Gurion declared the State of Israel in the Tel Aviv Museum, following the UN resolution of 29 November 1947. Arab armies invaded the next day, and the War of Independence lasted into 1949, when the Knesset made 5 Iyar a holiday by law.' },
+  herzlDay: {
+    he: 'בנימין זאב (תאודור) הרצל, עיתונאי מווינה, כתב את "מדינת היהודים" (1896) וכינס את הקונגרס הציוני הראשון בבזל (1897), שעליו כתב ביומנו: "בבזל ייסדתי את מדינת היהודים". הוא נפטר ב־1904, בן 44, ועצמותיו הועלו להר הרצל בירושלים ב־1949. החוק קבע לציין את יום הולדתו.',
+    en: 'Theodor Herzl, a Viennese journalist, wrote "The Jewish State" (1896) and convened the First Zionist Congress in Basel (1897), of which he wrote "At Basel I founded the Jewish State". He died in 1904, aged 44; his remains were brought to Mount Herzl in 1949.' },
+  pesachSheni: {
+    he: 'התורה מספרת (במדבר ט׳) שאנשים שנטמאו במגע עם מת ולא יכלו להקריב את קורבן הפסח באו אל משה ושאלו "לָמָּה נִגָּרַע". בתשובה נקבע מועד שני, י״ד באייר, לכל מי שהיה טמא או בדרך רחוקה בזמן הראשון.',
+    en: 'The Torah tells (Numbers 9) of men who were impure and could not bring the Pesach offering, and asked Moses "why should we be left out?". In answer a second date, 14 Iyar, was set for all who missed the first.' },
+  lagBaOmer: {
+    he: 'התלמוד מספר שעשרים וארבעה אלף מתלמידי רבי עקיבא מתו בין פסח לשבועות "מפני שלא נהגו כבוד זה בזה" (יבמות ס״ב), ומכאן מנהגי האבלות של ימי הספירה; לפי מסורת מאוחרת המוות פסק בל״ג בעומר. מסורת אחרת, שהתפשטה בצפת במאה השש־עשרה, קושרת את היום לרבי שמעון בר יוחאי, שלפי המסורת חיבר את הזוהר — ומכאן ההילולה במירון. יש חוקרים הקושרים את היום גם למרד בר כוכבא.',
+    en: "The Talmud tells that 24,000 of Rabbi Akiva's students died between Pesach and Shavuot; later tradition says the dying stopped on Lag BaOmer. A tradition that spread in 16th-century Safed ties the day to Rabbi Shimon bar Yochai, held to be the author of the Zohar, hence the celebration at Meron." },
+  yomYerushalayim: {
+    he: 'במלחמת ששת הימים, ב־7 ביוני 1967 (כ״ח באייר תשכ״ז), כבשו כוחות צה״ל את העיר העתיקה ואת הר הבית, ובפעם הראשונה מאז 1948 יכלו יהודים להגיע לכותל המערבי. ב־1968 קבעה הממשלה את היום ליום ירושלים, וב־1998 עוגן בחוק.',
+    en: 'In the Six-Day War, on 7 June 1967 (28 Iyar 5727), Israeli forces took the Old City and the Temple Mount, and Jews could reach the Western Wall for the first time since 1948. The government declared Jerusalem Day in 1968; it became law in 1998.' },
+  erevShavuot: { of: 'shavuot' },
+  shavuot: {
+    he: 'התורה אינה נותנת לחג תאריך, אלא סופרת אליו חמישים יום מהבאת העומר בפסח (ויקרא כ״ג) — ומכאן שמו, חג השבועות. בתורה הוא חג חקלאי: "חג הקציר" ו"יום הביכורים", שבו הביאו את הביכורים למקדש. חז״ל חישבו שמתן תורה בהר סיני היה ביום הזה, ובתפילה הוא נקרא "זמן מתן תורתנו". מגילת רות נקראת בו כי סיפורה מתרחש בימי הקציר.',
+    en: 'The Torah gives no date, but counts fifty days from the Omer offering at Pesach (Leviticus 23), hence "Weeks". In the Torah it is a harvest festival, the day of first fruits; the sages reckoned that the Torah was given at Sinai on this day. Ruth is read because its story is set at harvest time.' },
+  tzomTammuz: {
+    he: 'המשנה (תענית ד׳) מונה חמישה אסונות שאירעו בי״ז בתמוז, ובהם שבירת הלוחות בידי משה והפסקת קורבן התמיד; ובשנת 70 לספירה נבקעה בו חומת ירושלים במצור הרומאי, שלושה שבועות לפני שריפת הבית השני. בימי הבית הראשון נבקעה החומה בט׳ בתמוז (ירמיהו ל״ט), וחכמים קבעו צום אחד לשני החורבנות. זכריה מזכיר את "צום הרביעי".',
+    en: "The Mishnah lists five calamities on 17 Tammuz, among them Moses breaking the tablets; in 70 CE the Romans breached Jerusalem's wall on it, three weeks before the Second Temple burned. Zechariah mentions the \"fast of the fourth month\"." },
+  jabotinskyDay: {
+    he: 'זאב ז׳בוטינסקי (1880–1940), יליד אודסה, היה סופר, עיתונאי ונואם. במלחמת העולם הראשונה היה ממייסדי הגדודים העבריים, וב־1920 ארגן את ההגנה על יהודי ירושלים. הוא ייסד את התנועה הרוויזיוניסטית ואת בית״ר, שמהן צמחו האצ״ל ותנועת חרות. הוא נפטר בניו יורק, ועצמותיו הועלו להר הרצל ב־1964.',
+    en: 'Ze\'ev Jabotinsky (1880–1940), born in Odessa, writer and orator, co-founded the Jewish Legion in World War I and organised the defence of Jerusalem\'s Jews in 1920. He founded Revisionist Zionism and Betar, from which the Irgun and the Herut party grew. He died in New York; his remains were brought to Mount Herzl in 1964.' },
+  shabbatChazon: {
+    he: 'בשלושת השבועות שבין י״ז בתמוז לתשעה באב קוראים שלוש "הפטרות פורענות", שבהן הנביאים מזהירים מפני החורבן; האחרונה שבהן היא "חזון ישעיהו". הסדר — שלוש של פורענות ואחריהן שבע של נחמה — נקבע כבר בתקופת חז״ל.',
+    en: 'In the three weeks before Tisha B\'Av, three haftarot of rebuke are read; the last is the Vision of Isaiah. The order, three of rebuke and then seven of comfort, goes back to the sages.' },
+  erevTishaBav: { of: 'tishaBav' },
+  tishaBav: {
+    he: 'המשנה (תענית ד׳) מונה חמישה אסונות בתשעה באב: נגזר על דור המדבר שלא ייכנס לארץ אחרי חטא המרגלים; נחרב הבית הראשון (586 לפני הספירה) והבית השני (70 לספירה); נכבשה ביתר, מעוז מרד בר כוכבא (135); ונחרשה ירושלים. מאוחר יותר נקשרו ליום גם גירוש ספרד (1492) ואסונות אחרים. זכריה מזכיר את "צום החמישי".',
+    en: 'The Mishnah lists five calamities on 9 Av: the decree that the desert generation would not enter the Land, the destruction of the First Temple (586 BCE) and the Second (70 CE), the fall of Betar in the Bar Kokhba revolt (135), and the ploughing of Jerusalem. The expulsion from Spain (1492) was later tied to it as well.' },
+  shabbatNachamu: {
+    he: 'אחרי שלוש הפטרות הפורענות שלפני תשעה באב קוראים שבע "הפטרות נחמה" מספר ישעיהו, עד ראש השנה — סדר שנקבע כבר בתקופת חז״ל. הראשונה פותחת במילים "נַחֲמוּ נַחֲמוּ עַמִּי", ומכאן השם.',
+    en: 'After the three haftarot of rebuke come seven of consolation from Isaiah, up to Rosh Hashana, an order set in the time of the sages. The first opens "Comfort, comfort My people".' },
+  tuBav: {
+    he: 'המשנה (תענית ד׳) אומרת: "לא היו ימים טובים לישראל כחמישה עשר באב וכיום הכיפורים". התלמוד מונה כמה סיבות לשמחה: ביום הזה הותר לבני השבטים להתחתן זה בזה, פסקו המתים בדור המדבר, הובאו לקבורה הרוגי ביתר, והסתיימה כריתת העצים למזבח. בישראל של ימינו חודש היום כחג אהבה.',
+    en: 'The Mishnah says there were no happier days than 15 Av and Yom Kippur. The Talmud gives reasons: the tribes were allowed to intermarry, the dying in the desert ended, the dead of Betar were buried, and the cutting of wood for the altar ended. Modern Israel revived it as a day of love.' },
+  roshHashanaLaBehemot: {
+    he: 'המשנה (ראש השנה א׳) מונה ארבעה ראשי שנים, ואחד מהם, לפי רבי מאיר, הוא א׳ באלול — ראש השנה למעשר בהמה. מעשר בהמה אינו נוהג בלי מקדש, ולכן היום נשאר בלוח רק כזכר.',
+    en: 'The Mishnah lists four new years; by Rabbi Meir one is 1 Elul, for the tithe of animals. The tithe lapsed with the Temple, and the day remains only as a memory.' },
+  leilSelichot: {
+    he: 'אמירת סליחות בימי התשובה מתועדת כבר בתקופת הגאונים. יוצאי ספרד מתחילים בא׳ באלול, כנגד ארבעים הימים שבהם היה משה על הר סיני לקבל את הלוחות השניים, עד יום הכיפורים. יוצאי אשכנז קבעו להתחיל בשבוע שלפני ראש השנה, כדי שיהיו לפחות ארבעה ימי סליחות — כנגד ארבעת הימים שבהם בדקו את קורבן התמיד לפני הקרבתו.',
+    en: 'Penitential prayers in this season are recorded from the time of the Geonim. Sephardim begin on 1 Elul, for Moses\' forty days on Sinai before the second tablets; Ashkenazim begin the week before Rosh Hashana, to have at least four days.' },
+  roshChodesh: {
+    he: 'בימי המקדש היה ראש חודש מועד של ממש: הקריבו בו קורבנות מיוחדים ותקעו בחצוצרות (במדבר י׳, כ״ח). הסנהדרין קידשה את החודש על פי עדים שראו את הירח החדש, והודיעה לעם במשואות ובשליחים. במאה הרביעית לספירה נקבע הלוח המחושב, שלפיו נקבעים ראשי החודשים עד היום. מנהג הנשים מוסבר במדרש: הנשים סירבו לתת את תכשיטיהן לעגל הזהב, ובשכר זה קיבלו את ראש החודש כחג.',
+    en: 'In Temple times the new moon had its own offerings and trumpet blasts (Numbers 10, 28). The Sanhedrin declared each month on the testimony of witnesses and announced it by beacons and messengers; the fixed, calculated calendar used today was set in the 4th century. By midrash, women received the day as a holiday for refusing to give their jewellery to the golden calf.' },
+  birkatHachamah: {
+    he: 'התלמוד (ברכות נ״ט) קובע שמי שרואה "חמה בתקופתה" — כשהשמש חוזרת לנקודה שבה עמדה ביום הרביעי לבריאה, שבו נבראו המאורות — מברך "עושה מעשה בראשית". לפי החשבון של שמואל, השנה בת 365 ימים ורבע, ולכן השמש חוזרת לאותה שעה ולאותו יום בשבוע אחת ל־28 שנה.',
+    en: 'The Talmud (Berachot 59) says that whoever sees the sun "at its turning", back where it stood on the fourth day of creation, blesses the Maker of creation. By Shmuel\'s year of 365¼ days, that recurs on the same hour and weekday once in 28 years.' },
+  sigd: {
+    he: 'המילה "סיגד" פירושה בשפת געז השתחוות. יהודי אתיופיה (ביתא ישראל) קשרו את החג לכינוס שבו עזרא ונחמיה חידשו את הברית עם העם (נחמיה ט׳), ובמשך דורות עלו ביום הזה להר, צמו, קראו מן האורית — ספרי התורה שלהם — והתפללו לשיבה לירושלים. אחרי העלייה לישראל עבר מרכז החג לירושלים עצמה, לטיילת ארמון הנציב.',
+    en: 'Sigd means prostration in Ge\'ez. Ethiopian Jews linked it to the covenant renewed by Ezra and Nehemiah (Nehemiah 9) and for generations climbed a mountain on this day to fast, read the scriptures and pray for Jerusalem. Since their immigration the celebration is held in Jerusalem itself.' },
+  rabinMemorial: {
+    he: 'יצחק רבין היה הרמטכ״ל במלחמת ששת הימים ופעמיים ראש הממשלה. הוא חתם על הסכמי אוסלו (1993) ועל הסכם השלום עם ירדן (1994), וזכה בפרס נובל לשלום. ב־4 בנובמבר 1995, בסוף עצרת שלום בכיכר מלכי ישראל בתל אביב, נרצח בידי מתנקש יהודי שהתנגד לתהליך המדיני. ב־1997 קבעה הכנסת בחוק יום זיכרון לו.',
+    en: 'Yitzhak Rabin, Chief of Staff in the Six-Day War and twice prime minister, signed the Oslo Accords (1993) and peace with Jordan (1994) and won the Nobel Peace Prize. He was assassinated by a Jewish opponent of the peace process at a rally in Tel Aviv on 4 November 1995; the memorial day was set by law in 1997.' },
+  benGurionDay: {
+    he: 'דוד בן־גוריון (1886–1973) עלה לארץ ב־1906, עמד בראש ההסתדרות ובראש הסוכנות היהודית, הכריז על הקמת המדינה ב־1948, והיה ראש הממשלה ושר הביטחון הראשון. בשנותיו האחרונות חי בקיבוץ שדה בוקר בנגב, ושם נקבר. הכנסת קבעה את יום הזיכרון בחוק ב־1976.',
+    en: 'David Ben-Gurion (1886–1973) came to the Land in 1906, led the Histadrut and the Jewish Agency, declared the state in 1948 and was its first prime minister and defence minister. He spent his last years at Kibbutz Sde Boker in the Negev and is buried there.' },
+
+  // ----- Christian -----
+  ashWednesday: {
+    he: 'צום ארבעים הימים שלפני פסחא נקבע כנגד ארבעים הימים שבהם צם ישו במדבר, לפי הבשורות. האפר בא ממנהגי האבל והתשובה שבמקרא — "בשק ואפר". בימי הביניים התקבע יום רביעי הזה בכנסייה המערבית כתחילת הצום.',
+    en: 'The forty-day fast before Easter mirrors the forty days Jesus fasted in the desert, per the Gospels. Ashes come from the biblical signs of mourning and repentance, "sackcloth and ashes"; in the Middle Ages this Wednesday became the start of Lent in the West.' },
+  palmSunday: {
+    he: 'לפי הבשורות, ימים ספורים לפני הצליבה נכנס ישו לירושלים רכוב על חמור, והמון שבא לחג הפסח קיבל אותו בענפי דקלים ובקריאות "הושענא". הכנסייה בירושלים ערכה תהלוכה לזכר המאורע כבר במאה הרביעית, כפי שתיארה עולת הרגל אגריה.',
+    en: 'According to the Gospels, days before the crucifixion Jesus rode into Jerusalem on a donkey and was greeted with palm branches and cries of "Hosanna". The Jerusalem church held a procession for it already in the 4th century, as the pilgrim Egeria described.' },
+  goodFriday: {
+    he: 'לפי הבשורות, ישו נעצר בירושלים בימי פסח, נשפט לפני הנציב הרומי פונטיוס פילטוס ונצלב מחוץ לחומת העיר, ביום שישי, בסביבות שנת 30 לספירה. הכינוי "הטוב" מבטא את האמונה הנוצרית שבמותו כיפר על חטאי האדם. מסלול הוויה דולורוזה התקבע בעיר העתיקה בימי הביניים.',
+    en: 'According to the Gospels, Jesus was arrested in Jerusalem at Passover, tried before the Roman governor Pontius Pilate and crucified outside the walls on a Friday, around 30 CE. "Good" expresses the Christian belief that his death atoned for sin.' },
+  easter: {
+    he: 'לפי הבשורות, ביום ראשון שאחרי הצליבה מצאו תלמידיו של ישו את קברו ריק, והאמינו שקם לתחייה — אמונה שעומדת ביסוד הנצרות. בראשית הנצרות חגגו את פסחא סמוך לפסח היהודי, ומכאן שמו, מן הארמית. ועידת ניקאה (325) קבעה לחגוג אותו ביום ראשון, בחשבון שאינו תלוי בלוח היהודי.',
+    en: 'According to the Gospels, on the Sunday after the crucifixion the disciples found the tomb empty and believed Jesus had risen, the founding belief of Christianity. Early Christians kept it near the Jewish Passover, hence its name in many languages (Pascha); the Council of Nicaea (325) fixed it on a Sunday, independent of the Jewish calendar.' },
+  easterTogether: { of: 'easter' },
+  orthodoxEaster: {
+    he: 'הכנסיות המזרחיות לא אימצו את הלוח הגרגוריאני, שהנהיג האפיפיור גרגוריוס השלושה־עשר ב־1582, וממשיכות לחשב את פסחא לפי הלוח היוליאני — ולכן המועדים נפרדים לרוב. טקס האש הקדושה בכנסיית הקבר, שבו לפי האמונה נדלקת אש מעצמה מן הקבר, מתועד כבר במאה התשיעית.',
+    en: 'The Eastern churches did not adopt the Gregorian calendar of Pope Gregory XIII (1582) and still reckon Easter by the Julian one, so the dates usually differ. The Holy Fire ceremony in the Church of the Holy Sepulchre is recorded from the 9th century.' },
+  ascension: {
+    he: 'לפי ספר מעשי השליחים (פרק א׳), ישו נראה לתלמידיו ארבעים יום אחרי תחייתו, ואז עלה השמיימה לנגד עיניהם. במקום שבו לפי המסורת התרחש הדבר, על הר הזיתים, עומדת קפלת העלייה.',
+    en: 'According to Acts 1, Jesus appeared to his disciples for forty days after the resurrection and then rose to heaven before their eyes. The Chapel of the Ascension on the Mount of Olives marks the traditional spot.' },
+  pentecost: {
+    he: '"פנטקוסט" פירושו ביוונית "החמישים" — כך קראו יהודים דוברי יוונית לחג השבועות. לפי ספר מעשי השליחים (פרק ב׳), בחג השבועות שאחרי הצליבה, כשהתלמידים התכנסו בירושלים, ירדה עליהם רוח הקודש והם החלו לדבר בלשונות רבות ולהטיף — ולכן הוא נחשב ליום הולדת הכנסייה.',
+    en: 'Pentecost is Greek for "fiftieth", the name Greek-speaking Jews gave Shavuot. According to Acts 2, on the Shavuot after the crucifixion the Holy Spirit came upon the disciples in Jerusalem and they began to preach in many tongues: the birthday of the Church.' },
+  christmasEve: { of: 'christmas' },
+  christmas: {
+    he: 'הבשורות מספרות על הולדת ישו בבית לחם, אבל אינן נותנות לה תאריך. 25 בדצמבר מתועד ברומא לראשונה ב־336; יש הקושרים אותו לחג היפוך החורף הרומי, "יום הולדת השמש הבלתי מנוצחת", ויש המסבירים אותו בחשבון נוצרי קדום. עץ האשוח ומנהג המתנות התפשטו בעיקר מגרמניה ומאנגליה במאה התשע־עשרה, וסנטה קלאוס צמח מדמותו של ניקולאוס הקדוש.',
+    en: 'The Gospels tell of Jesus\' birth in Bethlehem but give no date. 25 December is first recorded in Rome in 336; some link it to the Roman winter-solstice feast of the Unconquered Sun. The tree and gifts spread from Germany and England in the 19th century, and Santa Claus grew from Saint Nicholas.' },
+  orthodoxChristmas: {
+    he: 'יוליוס קיסר הנהיג ב־45 לפני הספירה את הלוח היוליאני, שבו השנה בת 365 ימים ורבע — ארוכה במעט מן השנה האמיתית. עד המאה השש־עשרה הצטבר פער של עשרה ימים, והאפיפיור גרגוריוס השלושה־עשר תיקן אותו בלוח חדש (1582). הכנסיות האורתודוקסיות של רוסיה, סרביה, גאורגיה וירושלים נשארו בלוח הישן, והפער ביניהם הוא היום שלושה־עשר ימים.',
+    en: 'Julius Caesar\'s calendar (45 BCE) had a year of 365¼ days, slightly too long; by the 16th century it was ten days off, and Pope Gregory XIII corrected it (1582). The Orthodox churches of Russia, Serbia, Georgia and Jerusalem kept the old calendar, now thirteen days behind.' },
+
+  // ----- Muslim -----
+  islamicNewYear: {
+    he: 'ב־622 היגר הנביא מוחמד עם מאמיניו ממכה, שבה נרדפו, לעיר יַתְ׳רִבּ — שנקראה מאז "מדינת הנביא", אל־מדינה — ושם הקים את הקהילה המוסלמית הראשונה. כשבע־עשרה שנה אחר כך קבע הח׳ליף עומר את ההיג׳רה כתחילת מניין השנים, ואת מוחרם כחודש הראשון בשנה.',
+    en: 'In 622 the Prophet Muhammad and his followers migrated from Mecca, where they were persecuted, to Yathrib, renamed Medina, and founded the first Muslim community. Some seventeen years later the caliph Umar made the Hijra the start of the Muslim era, with Muharram as its first month.' },
+  ashura: {
+    he: 'לפי המסורת המוסלמית, כשהגיע מוחמד למדינה ראה את היהודים צמים ביום העשירי — כנראה יום הכיפורים — והורה למאמינים לצום גם הם; אחרי שנקבע צום הרמדאן נעשה הצום ביום הזה רשות. ב־680 נהרג בעאשוראא חוסיין בן עלי, נכד הנביא, בקרב כרבלאא שבעיראק נגד צבא הח׳ליף יזיד, ומאז זהו יום האבל המרכזי של השיעה.',
+    en: 'By Muslim tradition, Muhammad found the Jews of Medina fasting on the tenth day, probably Yom Kippur, and told the believers to fast too; once Ramadan was set, this fast became voluntary. In 680 Husayn, the Prophet\'s grandson, was killed on this day at Karbala, and it became the central Shia day of mourning.' },
+  mawlid: {
+    he: 'מוחמד נולד במכה בערך בשנת 570. חגיגות ליום הולדתו אינן מוזכרות בשנים הראשונות של האסלאם; הן התחילו כנראה במצרים בתקופת השושלת הפאטמית והתפשטו בעולם הסוני בימי הביניים. זרמים שמרניים מתנגדים להן עד היום, כחידוש שאין לו מקור.',
+    en: 'Muhammad was born in Mecca around 570. Celebrating his birthday is not recorded in early Islam; it probably began in Fatimid Egypt and spread in the Sunni world in the Middle Ages. Conservative currents still reject it as an innovation.' },
+  isra: {
+    he: 'הסיפור נשען על הפסוק הפותח את סורה 17 בקוראן: "ישתבח אשר הסיע את עבדו בלילה מן המסגד הקדוש אל המסגד הרחוק ביותר". המסורת זיהתה את "המסגד הרחוק ביותר" — אל־אקצא — עם הר הבית, ומכאן מקומה של ירושלים באסלאם; כיפת הסלע נבנתה שם בסוף המאה השביעית.',
+    en: 'The story rests on the opening verse of Sura 17: "Glory be to Him who took His servant by night from the Sacred Mosque to the Farthest Mosque". Tradition identified the Farthest Mosque, al-Aqsa, with the Temple Mount, hence Jerusalem\'s place in Islam; the Dome of the Rock was built there in the late 7th century.' },
+  ramadanStart: {
+    he: 'הצום ברמדאן הוא אחד מחמשת עמודי האסלאם. הוא נקבע בקוראן (סורה 2) בשנה השנייה להיג׳רה, 624: "חודש רמדאן, אשר בו הורד הקוראן". לפי המסורת, בחודש הזה החל המלאך גבריאל לגלות את הקוראן למוחמד, במערת חִרָאא שליד מכה.',
+    en: 'The Ramadan fast is one of the five pillars of Islam, set in the Quran (Sura 2) in 624: "the month of Ramadan, in which the Quran was sent down". By tradition the angel Gabriel began revealing the Quran to Muhammad in this month, in the cave of Hira near Mecca.' },
+  laylatAlQadr: {
+    he: 'סורה 97 בקוראן, "אל־קדר", נקראת על שם הלילה הזה ואומרת עליו: "ליל הגורל טוב מאלף חודש". הקוראן אינו מציין תאריך; המסורת מורה לחפש את הלילה באחד מעשרת הלילות האחרונים של רמדאן, ורבים קובעים אותו בליל ה־27.',
+    en: 'Sura 97 of the Quran is named for this night: "The Night of Power is better than a thousand months". The Quran gives no date; tradition places it among the last ten nights of Ramadan, most often the 27th.' },
+  eidAlFitr: {
+    he: 'הנביא מוחמד קבע את החג ב־624, עם סיום צום הרמדאן הראשון אחרי ההגירה למדינה. מתנת הצדקה של החג, "זכאת אל־פיטר", ניתנת לפני תפילת החג כדי שגם העניים יוכלו לחגוג.',
+    en: 'The Prophet set the festival in 624, at the end of the first Ramadan fast after the migration to Medina. The festival charity is given before the holiday prayer so that the poor can celebrate too.' },
+  arafah: {
+    he: 'על הר ערפאת, ליד מכה, נשא מוחמד את "דרשת הפרידה" בעלייה לרגל האחרונה שלו, ב־632, חודשים ספורים לפני מותו. העמידה בערפאת היא החלק העיקרי של החאג׳: מי שלא עמד שם, לא קיים את העלייה לרגל.',
+    en: 'On Mount Arafat near Mecca, Muhammad gave his Farewell Sermon on his last pilgrimage in 632, months before his death. Standing at Arafat is the essential rite of the Hajj.' },
+  eidAlAdha: {
+    he: 'לפי הקוראן (סורה 37), אברהם ראה בחלום שעליו להקריב את בנו, והבן הסכים; ברגע האחרון הוחלף הבן באיל. הקוראן אינו נוקב בשם הבן, ורוב המסורת המוסלמית מזהה אותו עם ישמעאל. החג חל בשיא החאג׳, שלפי המסורת הנהיג אברהם עצמו, כשבנה עם ישמעאל את הכעבה במכה.',
+    en: 'According to the Quran (Sura 37), Abraham dreamt he must sacrifice his son, who consented, and a ram was put in his place. The Quran does not name the son; most Muslim tradition holds it was Ishmael. It falls at the height of the Hajj, which tradition traces to Abraham and Ishmael building the Kaaba.' },
+
+  // ----- United States -----
+  newYear: {
+    he: 'ב־153 לפני הספירה החלו הקונסולים ברומא לכהן מ־1 בינואר, והיום הפך לתחילת השנה הרומית; יוליוס קיסר שמר עליו בלוח היוליאני. באירופה הנוצרית התחילה השנה במשך דורות בתאריכים אחרים — 25 במרץ או חג המולד — והחזרה ל־1 בינואר התקבעה בהדרגה בין המאה השש־עשרה למאה השמונה־עשרה.',
+    en: 'From 153 BCE Roman consuls took office on 1 January, which became the Roman new year, kept in Caesar\'s calendar. Medieval Europe began the year on other dates, such as 25 March or Christmas; 1 January returned between the 16th and 18th centuries.' },
+  mlkDay: {
+    he: 'מרטין לותר קינג, כומר בפטיסטי, הנהיג את המאבק הבלתי אלים לזכויות האזרח של השחורים בארצות הברית: החרם על האוטובוסים במונטגומרי (1955), המצעד לוושינגטון ונאום "יש לי חלום" (1963). הוא זכה בפרס נובל לשלום ב־1964 ונרצח בממפיס ב־1968. החג נחקק ב־1983, אחרי מאבק ציבורי ארוך, ונחגג לראשונה ב־1986.',
+    en: 'Martin Luther King Jr., a Baptist minister, led the nonviolent civil rights movement: the Montgomery bus boycott (1955), the March on Washington and "I Have a Dream" (1963). He won the Nobel Peace Prize in 1964 and was assassinated in Memphis in 1968. The holiday was signed into law in 1983 and first observed in 1986.' },
+  presidentsDay: {
+    he: 'יום הולדתו של ג׳ורג׳ וושינגטון, 22 בפברואר, היה חג רשמי מ־1879. ב־1971 הועבר החג ליום שני, כדי ליצור סוף שבוע ארוך, ומאז הוא חל בין 15 ל־21 בפברואר — ולעולם לא ביום ההולדת עצמו. בגלל קרבתו ליום הולדתו של אברהם לינקולן, 12 בפברואר, התקבע בפי העם השם "יום הנשיאים".',
+    en: "George Washington's birthday, 22 February, became a federal holiday in 1879. In 1971 it moved to a Monday to make a long weekend, so it now falls between 15 and 21 February, never on the birthday itself; its nearness to Lincoln's birthday made \"Presidents' Day\" the popular name." },
+  mothersDay: {
+    he: 'אנה ג׳רוויס ממערב וירג׳יניה ערכה ב־1908 טקס לזכר אמה, פעילה חברתית, ופתחה במסע ליום לאומי לכבוד האמהות. ב־1914 הכריז הנשיא וודרו וילסון על יום ראשון השני של מאי כ"יום האם". בהמשך יצאה ג׳רוויס עצמה נגד המסחור של היום.',
+    en: "Anna Jarvis of West Virginia held a memorial for her mother, a social activist, in 1908 and campaigned for a national day; President Woodrow Wilson proclaimed the second Sunday of May Mother's Day in 1914. Jarvis later fought its commercialisation." },
+  memorialDay: {
+    he: 'אחרי מלחמת האזרחים, שבה נהרגו מאות אלפי חיילים, נהגו לקשט את קברי הנופלים בפרחים — "יום הקישוט". ב־1868 נקבע 30 במאי ליום זיכרון ארצי; אחרי מלחמת העולם הראשונה הורחב לנופלי כל המלחמות, ומ־1971 הוא חל ביום שני האחרון של מאי.',
+    en: 'After the Civil War, with hundreds of thousands dead, people decorated soldiers\' graves with flowers ("Decoration Day"). In 1868, 30 May was set as a national day; after World War I it came to honour the fallen of all wars, and since 1971 it falls on the last Monday of May.' },
+  fathersDay: {
+    he: 'סונורה סמארט דוד גדלה אצל אביה, ותיק מלחמת האזרחים שגידל לבדו שישה ילדים. ב־1910, בהשראת יום האם, יזמה בעיר ספוקיין יום לכבוד האבות. ההכרה הפדרלית הקבועה ביום באה רק ב־1972.',
+    en: "Sonora Smart Dodd, raised with five siblings by her widowed father, a Civil War veteran, started a day for fathers in Spokane in 1910, inspired by Mother's Day. It became a permanent national day only in 1972." },
+  juneteenth: {
+    he: 'הכרזת השחרור של אברהם לינקולן נכנסה לתוקף ב־1 בינואר 1863, אבל בטקסס, הרחוקה מן הקרבות, לא נאכפה. ב־19 ביוני 1865, אחרי סוף המלחמה, הגיע לגלווסטון הגנרל גורדון גריינג׳ר והודיע לכרבע מיליון העבדים במדינה שהם בני חורין. השחורים בטקסס חגגו את היום מאז; השם מצרף את המילים "יוני" ו"תשע־עשרה" באנגלית.',
+    en: 'Lincoln\'s Emancipation Proclamation took effect on 1 January 1863 but was not enforced in remote Texas. On 19 June 1865 General Gordon Granger arrived in Galveston and announced freedom to some 250,000 enslaved people. Black Texans have celebrated it ever since; the name joins "June" and "nineteenth".' },
+  independenceDayUS: {
+    he: 'שלוש־עשרה המושבות הבריטיות בצפון אמריקה מרדו בבריטניה בגלל מסים וחוקים שנקבעו בלי ייצוג שלהן ("אין מיסוי בלי ייצוג"). ב־4 ביולי 1776 אישר הקונגרס הקונטיננטלי בפילדלפיה את הכרזת העצמאות, שכתב בעיקר תומאס ג׳פרסון: "כל בני האדם נבראו שווים". מלחמת העצמאות נמשכה עד 1783.',
+    en: 'The thirteen British colonies rebelled over taxes and laws imposed without their representation. On 4 July 1776 the Continental Congress in Philadelphia adopted the Declaration of Independence, written mainly by Thomas Jefferson: "all men are created equal". The war lasted until 1783.' },
+  laborDay: {
+    he: 'בשיא המהפכה התעשייתית עבדו פועלים רבים שתים־עשרה שעות ביום, שבעה ימים בשבוע. איגודי העובדים ערכו את המצעד הראשון בניו יורק ב־1882, וב־1894, אחרי שביתת פולמן האלימה, הפך היום לחג פדרלי. ארצות הברית בחרה בספטמבר ולא ב־1 במאי, שנקשר לתנועות הסוציאליסטיות.',
+    en: 'At the height of the industrial revolution many worked twelve-hour days, seven days a week. Unions held the first parade in New York in 1882, and after the violent Pullman strike of 1894 it became a federal holiday, in September rather than on May Day, which was tied to the socialist movement.' },
+  columbusDay: {
+    he: 'ב־12 באוקטובר 1492 הגיע כריסטופר קולומבוס, בשליחות מלכי ספרד, לאיי הבהאמה. מהגרים איטלקים בארצות הברית הפכו את היום ליום גאווה, והוא נעשה חג פדרלי ב־1937. בעשורים האחרונים מתחזקת הביקורת על הסבל שהביא הכיבוש האירופי לעמים הילידים, ומכאן "יום העמים הילידים".',
+    en: 'On 12 October 1492 Columbus, sailing for the Spanish crown, reached the Bahamas. Italian Americans made it a day of pride, and it became a federal holiday in 1937; growing criticism of the conquest\'s toll on native peoples led to Indigenous Peoples\' Day.' },
+  halloween: {
+    he: 'שורשי החג בחג הקלטי סָאוּוִין, שציין את סוף הקציר ואת תחילת החורף, ובו האמינו שהגבול בין עולם החיים לעולם המתים מיטשטש. הכנסייה קבעה את 1 בנובמבר ל"יום כל הקדושים", והערב שלפניו נקרא באנגלית עתיקה All Hallows\' Eve — ומכאן "האלווין". מהגרים אירים וסקוטים הביאו את מנהגיו לארצות הברית במאה התשע־עשרה.',
+    en: "It grew from the Celtic Samhain, marking summer's end, when the boundary with the dead was thought to thin. The church set 1 November as All Saints' Day, and its eve, All Hallows' Eve, gave the name. Irish and Scottish immigrants brought the customs to America in the 19th century." },
+  veteransDay: {
+    he: 'שביתת הנשק שסיימה את הקרבות במלחמת העולם הראשונה נכנסה לתוקף "בשעה האחת־עשרה של היום האחד־עשר של החודש האחד־עשר" — 11 בנובמבר 1918. היום נקרא תחילה "יום שביתת הנשק", וב־1954, אחרי מלחמת העולם השנייה ומלחמת קוריאה, שונה שמו כדי לכבד את כל הוותיקים.',
+    en: 'The armistice ending World War I took effect "at the eleventh hour of the eleventh day of the eleventh month", 11 November 1918. Called Armistice Day, it was renamed in 1954, after World War II and Korea, to honour all veterans.' },
+  thanksgiving: {
+    he: 'בסתיו 1621 ערכו מתיישבי פלימות׳ — "הצליינים" שהגיעו באוניית מייפלאואר — סעודת קציר של שלושה ימים עם בני שבט הוומפנואג, שעזרו להם לשרוד את החורף הראשון. ב־1863, באמצע מלחמת האזרחים, הכריז אברהם לינקולן על יום הודיה לאומי, וב־1941 נקבע בחוק ליום חמישי הרביעי של נובמבר.',
+    en: 'In autumn 1621 the Plymouth settlers, the Pilgrims of the Mayflower, held a three-day harvest feast with the Wampanoag, who had helped them survive their first winter. Lincoln proclaimed a national Thanksgiving in 1863, mid-Civil War, and a 1941 law fixed it on the fourth Thursday of November.' },
+
+  // ----- International -----
+  holocaustIntl: {
+    he: 'ב־27 בינואר 1945 הגיע הצבא האדום למחנה ההשמדה אושוויץ־בירקנאו ושחרר כשבעת אלפים אסירים שנותרו בו. במחנה נרצחו כמיליון ומאה אלף בני אדם, רובם הגדול יהודים. ב־2005, שישים שנה אחרי השחרור, קבעה העצרת הכללית של האומות המאוחדות את היום ליום זיכרון בינלאומי לקורבנות השואה.',
+    en: 'On 27 January 1945 the Red Army reached Auschwitz-Birkenau and freed some 7,000 remaining prisoners; about 1.1 million people, most of them Jews, were murdered there. In 2005, sixty years on, the UN General Assembly made it the international day of Holocaust remembrance.' },
+  valentines: {
+    he: 'ולנטינוס היה כנראה כומר נוצרי שהוצא להורג ברומא במאה השלישית; האגדה מספרת שחיתן בסתר חיילים שהקיסר אסר עליהם להתחתן. הקשר בין היום לאהבה רומנטית מופיע לראשונה בשיר של המשורר האנגלי ג׳פרי צ׳וסר במאה הארבע־עשרה, וכרטיסי הברכה התפשטו במאה התשע־עשרה.',
+    en: 'Valentine was probably a Christian priest martyred in Rome in the 3rd century; legend says he secretly married soldiers forbidden to wed. The link to romantic love first appears in a poem by Geoffrey Chaucer in the 14th century, and the cards spread in the 19th.' },
+  chineseNewYear: {
+    he: 'החג מלווה את הלוח הסיני כבר אלפי שנים, ומועדו נקבע לפי הירח החדש שאחרי היפוך החורף — בדרך כלל השני. לפי האגדה, המפלצת נְיֵאן הייתה תוקפת כפרים בתחילת השנה, ונבהלה מן הצבע האדום ומן הרעש — ומכאן הקישוטים האדומים והזיקוקים. אחרי שסין עברה ללוח הגרגוריאני ב־1912, נקרא החג רשמית "חג האביב".',
+    en: 'The festival has marked the Chinese calendar for thousands of years, on the new moon after the winter solstice (usually the second). Legend says the monster Nian attacked villages at the new year and fled from red and noise, hence the red decorations and fireworks. After China adopted the Gregorian calendar in 1912 it was officially renamed the Spring Festival.' },
+  womensDay: {
+    he: 'ב־1909 ציינה המפלגה הסוציאליסטית בארצות הברית "יום אישה לאומי"; ב־1910 הציעה הפעילה הגרמנייה קלרה צטקין יום בינלאומי, וב־1911 צוין לראשונה במדינות אירופה. התאריך 8 במרץ התקבע אחרי שב־1917 יצאו נשים בפטרוגרד להפגנת "לחם ושלום", שהציתה את המהפכה ברוסיה.',
+    en: "The Socialist Party of America held a National Woman's Day in 1909; Clara Zetkin proposed an international day in 1910, first held in Europe in 1911. 8 March stuck after women in Petrograd marched for \"bread and peace\" in 1917, sparking the Russian Revolution." },
+  earthDay: {
+    he: 'ב־1969 דלפו כמויות עצומות של נפט מול חופי סנטה ברברה בקליפורניה. בעקבות האסון יזם הסנאטור גיילורד נלסון יום של הפגנות ולימוד על הסביבה, וב־22 באפריל 1970 השתתפו בו כעשרים מיליון אמריקאים. היום הוביל להקמת הסוכנות האמריקאית להגנת הסביבה ולחוקים לאוויר ולמים נקיים, וב־1990 הפך לבינלאומי.',
+    en: 'After the 1969 Santa Barbara oil spill, Senator Gaylord Nelson called for a national day of teaching and protest; some 20 million Americans took part on 22 April 1970. It led to the Environmental Protection Agency and clean air and water laws, and went global in 1990.' },
+  workersDay: {
+    he: 'ב־1 במאי 1886 שבתו מאות אלפי פועלים בארצות הברית בדרישה ליום עבודה של שמונה שעות. בשיקגו הסתיימה המחאה, כמה ימים אחר כך, בפיצוץ פצצה ובירי בכיכר היימרקט, ובהוצאה להורג של כמה מראשי הפועלים. ב־1889 קבע הכינוס הסוציאליסטי הבינלאומי בפריז את 1 במאי ליום הפועלים, לזכרם.',
+    en: 'On 1 May 1886 hundreds of thousands of American workers struck for the eight-hour day; in Chicago the protest ended days later in the Haymarket bombing and the execution of labour leaders. In 1889 the socialist congress in Paris made 1 May the workers\' day in their memory.' },
+  victoryDay: {
+    he: 'גרמניה הנאצית חתמה על כניעה ללא תנאים ב־8 במאי 1945, בשעות הלילה; במוסקבה כבר היה 9 במאי, ולכן ברית המועצות ויורשותיה חוגגות ביום הזה. כחצי מיליון יהודים לחמו בצבא האדום, ועולים מברית המועצות לשעבר הביאו לישראל את מסורת היום. ב־2017 נקבע בחוק כיום הניצחון על גרמניה הנאצית.',
+    en: 'Nazi Germany signed its unconditional surrender late on 8 May 1945, already 9 May in Moscow, so the Soviet Union and its successors celebrate on the 9th. Some half a million Jews fought in the Red Army, and immigrants from the former Soviet Union brought the day to Israel; it was set by law in 2017.' },
+  newYearsEve: {
+    he: 'השם הישראלי בא מסילבסטר הראשון, אפיפיור במאה הרביעית שנפטר ב־31 בדצמבר 335, ובחלק מארצות אירופה נקרא הערב על שמו; עולים מאירופה הביאו את השם לארץ. מנהג החגיגה בספירה לאחור עד חצות התפשט בעולם במאה העשרים.',
+    en: 'The Israeli name comes from Pope Sylvester I, who died on 31 December 335 and gave the evening its name in parts of Europe. The midnight countdown spread worldwide in the 20th century.' }
+};
+
+// The story behind a holiday, following { of } to its festival's.
+function holidayHistory(key) {
+  let h = HOLIDAY_HISTORY[key];
+  if (h && h.of) h = HOLIDAY_HISTORY[h.of];
+  return h && h.he ? h : null;
+}
+
 // The ⓘ button: everything the window needs rides on it, so one listener
 // serves the month, the large day on a phone and the day's card.
 function holInfoBtn(key, name, iso, group) {
@@ -3935,11 +4236,13 @@ function openHolidayInfo(btn) {
   const group = otherGroupOf(btn.dataset.group);
   const term = info.w[he ? 0 : 1];
   const url = `https://${he ? 'he' : 'en'}.wikipedia.org/w/index.php?search=${encodeURIComponent(term)}`;
+  const story = holidayHistory(btn.dataset.info);
   openModal(btn.dataset.name,
     `<div class="hol-modal">` +
       `<div class="hm-date">${escapeHtml(t.daysShort[date.getDay()] + ' · ' + fullDateLabel(date))}</div>` +
       (group ? `<div class="hm-group g-${group.id}"><span class="oh-dot g-${group.id}" aria-hidden="true"></span>${escapeHtml(he ? group.tagHe : group.tagEn)}</div>` : '') +
       `<p>${escapeHtml(he ? info.he : info.en)}</p>` +
+      (story ? `<h3>${escapeHtml(t.holHistory)}</h3><p>${escapeHtml(he ? story.he : story.en)}</p>` : '') +
       `<p class="hm-more"><a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(t.holMore)} ↗</a></p>` +
     `</div>`);
 }
