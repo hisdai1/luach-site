@@ -676,18 +676,6 @@
   .glass-card .item { font-size: 12px; line-height: 1.45; }
   .glass-card .item .label { color: var(--ink-light); font-weight: 600; }
 
-  /* Tzaddikim yahrzeit section nested inside the day-details card */
-  .hilula-section {
-    margin-top: 10px;
-    padding-top: 8px;
-    border-top: 1px dashed rgba(101,67,33,0.25);
-    flex: 0 0 auto;
-  }
-  .hilula-section .hilula-head {
-    font-family: 'Suez One', serif;
-    font-size: 12px; color: var(--ink-red);
-    margin-bottom: 5px; letter-spacing: 0.3px;
-  }
   .hilula-list {
     list-style: none; padding: 0; margin: 0;
     font-size: 11.5px; line-height: 1.5; color: var(--ink-dark);
@@ -985,29 +973,6 @@
   .day-cell .day-tzaddikim-mark.size-3 { width: 8px; height: 8px; background: rgba(122, 58, 139, 0.8); }
   .day-cell .day-tzaddikim-mark.size-many { width: 10px; height: 10px; background: rgba(94, 22, 96, 0.9); }
   .day-cell { position: relative; }
-
-  /* Zmanim section nested inside the day-details card */
-  .zm-section {
-    margin-top: 10px;
-    padding-top: 8px;
-    border-top: 1px dashed rgba(101,67,33,0.25);
-    flex: 0 0 auto;
-  }
-  .zm-section .zm-head {
-    font-family: 'Suez One', serif;
-    font-size: 12px; color: var(--ink-red);
-    margin-bottom: 5px; letter-spacing: 0.3px;
-  }
-  .zm-section .zmanim-bar {
-    margin-top: 0;
-    padding: 0;
-    background: transparent;
-    backdrop-filter: none; -webkit-backdrop-filter: none;
-    border: none; border-radius: 0; box-shadow: none;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px 10px;
-    font-size: 11px;
-  }
 
   /* =========================================================
      CALENDAR GRID
@@ -1645,148 +1610,6 @@
   #icsMsg { font-size: 12.5px; margin-top: 8px; min-height: 1.2em; }
   #icsMsg.error { color: var(--ink-red); }
 
-  /* =========================================================
-     RESPONSIVE — tablets & up
-     ========================================================= */
-  @media (max-width: 900px) {
-    html, body { height: auto; overflow: auto; }
-    .sheet-wrap { height: auto; }
-    /* minmax(0, …) and min-width: 0 stop the sheet from growing past the
-       screen to fit its widest child: a phone used to get a 602px-wide
-       page, with Friday, Shabbat and one month arrow off-screen. */
-    .sheet { min-width: 0; }
-    .layout { grid-template-columns: minmax(0, 1fr); }
-    /* The month first, the day details under it: on a phone the details
-       used to fill the whole first screen. */
-    .sidebar { order: 2; }
-    /* The title block keeps its 480px when there is room and shrinks when
-       there is not; the side padding keeps the arrows clear of the
-       sidebar toggle parked in the corner. */
-    .month-header .titles { width: auto; flex: 0 1 480px; min-width: 0; }
-    .month-header { padding-inline: 44px; }
-    .zmanim-bar { grid-template-columns: repeat(2, 1fr); }
-    .month-title { font-size: 22px; }
-    .toolbar { padding: 8px 12px; }
-    /* Sidebar toggle is meaningless when layout is single-column */
-    .layout.no-sidebar { grid-template-columns: minmax(0, 1fr); }
-    .layout.no-sidebar .sidebar { display: none; }
-  }
-  @media (max-height: 720px) {
-    .glass-card .item { font-size: 11.5px; line-height: 1.35; }
-    .day-num { font-size: 17px; }
-    .day-num-secondary { font-size: 12px; }
-    .day-event { font-size: 12.5px; }
-    .day-candle { font-size: 11.5px; }
-    .zmanim-bar { font-size: 11px; }
-  }
-
-  /* =========================================================
-     RESPONSIVE — phones
-     ========================================================= */
-  @media (max-width: 600px) {
-    .toolbar {
-      padding: 6px 8px; gap: 3px; justify-content: space-between;
-      flex-wrap: nowrap; overflow-x: auto; overflow-y: visible;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-    }
-    .toolbar::-webkit-scrollbar { height: 3px; }
-    .toolbar::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 2px; }
-    /* Icons only, so every button fits in one row (with their labels, five
-       of the nine sat off-screen). The label stays for screen readers, and
-       the language switch moves into the options menu. */
-    .toolbar .brand { display: none; }
-    .tb-btn {
-      position: relative;
-      font-size: 13px; padding: 8px;
-      flex: 0 0 auto; white-space: nowrap;
-      min-width: 40px; min-height: 40px; justify-content: center;
-    }
-    /* Positioned inside its button, so it stays inside the toolbar's scroll
-       box and never widens the page. */
-    .tb-btn > span[data-i18n] {
-      position: absolute; width: 1px; height: 1px; overflow: hidden;
-      clip-path: inset(50%); white-space: nowrap;
-    }
-    .tb-btn .tb-ico { width: 18px; height: 18px; margin: 0; }
-    #langBtn { display: none; }
-    .options-menu .om-item.om-lang { display: flex; }
-    .toolbar .group { padding: 2px; gap: 2px; flex: 0 0 auto; }
-    .toolbar .group .tb-btn { padding: 6px 8px; min-width: 38px; min-height: 36px; }
-    .toolbar .spacer { display: none; }
-
-    .sheet-wrap { padding: 8px 8px; }
-    .sheet { padding: 10px 10px 12px; border-radius: 5px; }
-
-    .month-header { padding: 4px 44px 6px; gap: 6px; }
-    .month-title { font-size: 19px; line-height: 1.1; }
-    .month-subtitle { font-size: 11px; }
-    .month-nav .nav-btn { width: 36px; height: 36px; font-size: 18px; }
-
-    .layout { gap: 8px; }
-    .glass-card { padding: 8px 10px; border-radius: 8px; }
-    .glass-card h3 { font-size: 13px; }
-    .glass-card .item { font-size: 11.5px; line-height: 1.35; }
-
-    .day-headers { gap: 3px; margin-bottom: 3px; }
-    .day-header { font-size: 11px; padding: 2px; }
-    .grid-7 { gap: 3px; }
-    .day-cell { padding: 3px 5px; border-radius: 6px; }
-    .day-num { font-size: 13.5px; }
-    .day-num-secondary { font-size: 9.5px; }
-    .day-event {
-      font-size: 9.5px; line-height: 1.2; margin-top: 2px;
-      /* Two lines, not one: a holiday sharing the cell with the parasha used
-         to be pushed past a single-line ellipsis and become invisible. */
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .day-candle { font-size: 9px; margin-top: 1px; }
-    .day-time { font-size: 9px; margin-top: 1px; }
-    .day-ico { flex-basis: 17px; height: 17px; --ico-sw: 2.2; }
-
-    /* A 48px-wide cell cannot hold these as readable text: a saint's name
-       showed as "…אד" and an event time as "…00". The purple dot stays,
-       tapping the day lists every name, and the day details under the
-       month carry the omer count and every event in full. */
-    .day-cell:not(.day-zoom) .day-tzaddik,
-    .day-cell:not(.day-zoom) .day-omer { display: none; }
-    /* Candle lighting and havdalah: the hour alone when the day has an icon
-       to say which one it is. The hour is shown nowhere else, so it stays. */
-    .day-cell:not(.day-zoom):has(.day-ico) .day-candle .dc-label { display: none; }
-    /* Each Google or personal event becomes a thin bar in its colour. */
-    .day-cell:not(.day-zoom) .day-event.google,
-    .day-cell:not(.day-zoom) .day-event.user {
-      display: block; height: 4px; margin-top: 3px; padding: 0;
-      font-size: 0; line-height: 0; overflow: hidden;
-      border: none; border-radius: 2px;
-    }
-    .day-cell:not(.day-zoom) .day-event.google { background: var(--gcal-color, #4285f4); }
-    .day-cell:not(.day-zoom) .day-event.user   { background: var(--gold); }
-
-    .zmanim-bar {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2px 8px; padding: 6px 10px; font-size: 10.5px;
-    }
-    .status-bar { font-size: 10px; padding: 3px 10px; gap: 6px; }
-
-    .theme-picker { padding: 10px 10px 14px; }
-    .tp-swatch { width: 38px; height: 38px; }
-  }
-
-  /* very narrow phones */
-  @media (max-width: 380px) {
-    .month-title { font-size: 17px; }
-    .day-num { font-size: 12px; }
-    .day-event { font-size: 9px; }
-    .day-cell { padding: 2px 4px; }
-    .day-headers { display: grid; grid-template-columns: repeat(7, 1fr); }
-    .day-header { font-size: 10px; }
-    .zmanim-bar { grid-template-columns: 1fr; }
-    .tb-btn, .toolbar .group .tb-btn { min-width: 34px; padding: 6px; }
-  }
-
-  /* on touch devices, kill the lift effect on toolbar buttons so they don't get stuck */
   @media (hover: none) {
     .tb-btn:hover { transform: none; }
     .month-nav .nav-btn:hover { background: transparent; }
@@ -1806,7 +1629,7 @@
   }
 
   /* =========================================================
-     DAY ZOOM — on a phone a tapped day opens large over the month,
+     DAY ZOOM — an optional reading view over the month,
      with everything a desktop cell shows (see openDayZoom). It sits
      above the toolbar and below the menus and the sage modal.
      ========================================================= */
@@ -1839,30 +1662,6 @@
     border: none; background: transparent; border-radius: 50%;
     font-size: 26px; line-height: 1; color: var(--ink-mid); cursor: pointer;
   }
-  .day-cell.day-zoom,
-  .day-cell.day-zoom:hover {
-    margin: 12px; padding: 14px 16px 16px; border-radius: 10px;
-    cursor: default; overflow: visible; transform: none; will-change: auto;
-  }
-  .day-zoom .day-num { font-size: 30px; }
-  .day-zoom .day-num-secondary { font-size: 16px; }
-  .day-zoom .day-ico { flex-basis: 34px; height: 34px; margin: -6px auto; }
-  .day-zoom .day-event {
-    display: block; overflow: visible; -webkit-line-clamp: unset;
-    font-size: 17px; line-height: 1.4; margin-top: 8px;
-  }
-  .day-zoom .day-event.google { font-size: 16px; white-space: normal; }
-  .day-zoom .day-candle,
-  .day-zoom .day-time,
-  .day-zoom .day-omer { font-size: 15px; margin-top: 6px; }
-  .dz-tz {
-    margin-top: 12px; padding-top: 8px;
-    border-top: 1px dashed rgba(101,67,33,0.25);
-    display: flex; flex-direction: column; align-items: flex-start;
-  }
-  .dz-tz-head { font-size: 13px; font-weight: 600; color: var(--ink-red); margin-bottom: 2px; }
-  .dz-tz .sage-name { padding: 8px 0; font-size: 15px; color: rgba(94, 22, 96, 0.9); }
-
   /* =========================================================
      SUNRISE, SUNSET AND NIGHTFALL — in every cell when switched on
      (a computer), and always in the large day on a phone. The cell is a
@@ -1871,7 +1670,7 @@
      ========================================================= */
   .day-cell { display: flex; flex-direction: column; }
   .day-body { flex: 1 1 auto; min-height: 0; overflow: hidden; }
-  .day-zoom .day-body { overflow: visible; }
+
   .day-sun {
     flex: none; display: flex; flex-wrap: wrap; justify-content: space-between;
     gap: 0 2px; margin-top: 2px; padding-top: 2px;
@@ -1971,7 +1770,7 @@
     vertical-align: 2px; opacity: 0.75;
   }
   .day-zoom .hol-info::after { inset: -10px; }
-  .day-zoom .day-event.other { font-size: 15px; }
+
   .hol-modal .hm-date { font-size: 13px; color: var(--ink-light); margin-bottom: 8px; }
   .hol-modal .hm-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .hol-modal .hm-group, .hol-modal .hm-off {
@@ -1986,17 +1785,274 @@
   .hol-modal .hm-more a { color: var(--ink-red); font-size: 13.5px; }
   @media print { .hol-info { display: none; } }
 
-  /* On a phone the cell is 48px wide: no ⓘ and no times there — a tap opens
-     the day large, with both; another calendar's holiday is one short line. */
-  @media (max-width: 600px) {
-    .day-cell:not(.day-zoom) .hol-info,
-    .day-cell:not(.day-zoom) .day-sun { display: none; }
-    .day-cell:not(.day-zoom) .day-event.other { font-size: 9px; margin-top: 1px; }
-    .day-cell:not(.day-zoom) .day-event.other .hol::before { width: 4px; height: 4px; margin-inline-end: 2px; }
-    .day-cell:not(.day-zoom) .off-tag { display: none; }
-    .day-cell:not(.day-zoom) .day-event.other.off { font-weight: 700; }
-    .options-menu .om-item.om-desktop { display: none; }
+  /* Calendar navigation and the shared reading panel */
+  body {
+    --accent: var(--ink-mid);
+    --accent-text: var(--p-bg-1);
+    --sage-dot: #7e3e80;
+    --panel: var(--p-bg-2);
   }
+  body[data-theme="midnight"] { --sage-dot: #e7b7ff; color-scheme: dark; }
+  body[data-theme="parchment"] {
+    --accent: #146054; --accent-text: white;
+    --ink-dark: #193e36; --ink-mid: #174940; --ink-light: #50665f;
+    --ink-red: #923b40; --gold-deep: #885912;
+    --glass-border: #d9e1d9; --panel: #f1f6f0; --p-bg-1: #faf8f1; --p-bg-2: #f4eddd;
+  }
+  button, summary { touch-action: manipulation; }
+  [hidden] { display: none !important; }
+  .compact-only, .options-menu .om-item.compact-only { display:none; }
+  .compact .options-menu .om-item.compact-only, .compact .options-menu .om-item.om-lang { display: flex; }
+  .compact .options-menu .om-desktop { display: none; }
+  .menu-caption {
+    border-top: 1px solid var(--glass-border); color: var(--ink-light);
+    font-size: .8125rem; font-weight: bold; padding: 10px 12px 2px;
+  }
+  .menu-caption:first-child { border: none; padding-top: 3px; }
+  .options-menu, .theme-picker, .date-picker {
+    max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain;
+    max-width: calc(100vw - 16px); background: var(--modal-bg);
+  }
+  .options-menu { width: min(300px, 94vw); }
+  .options-menu .om-item { min-height: 44px; font-size: .9375rem; }
+  .compact .om-item .tb-ico { display: none; }
+  .tp-swatch, .month-nav .nav-btn, .sidebar-header-toggle { width:44px; height:44px; }
+  .month-nav .nav-btn { font-size: 1.5rem; box-shadow:none; }
+  .month-nav .nav-btn::after { display: none; }
+  .toolbar .tb-btn { min-height: 44px; }
+  .toolbar { padding: 5px 12px; gap: 4px; }
+  .toolbar .group { padding: 2px; }
+  .toolbar .tb-btn { padding-inline: 9px; }
+  .toolbar .group .tb-btn.active { background: var(--accent); color: var(--accent-text); box-shadow: none; }
+  :is(button,summary,[tabindex]):focus-visible {
+    outline: 3px solid var(--ink-red); outline-offset: -3px; z-index: 3;
+  }
+  .layout { grid-template-columns: clamp(290px, 23vw, 360px) minmax(0,1fr); }
+  .layout main { grid-area: 1 / 2; min-width: 0; }
+  .layout .sidebar { grid-area: 1 / 1; min-width: 0; }
+  .layout.no-sidebar { grid-template-columns: 0 minmax(0,1fr); }
+  .grid-7 { touch-action: pan-y pinch-zoom; grid-template-columns: repeat(7,minmax(0,1fr)); }
+  .grid-7 .day-cell {
+    font-family: inherit; color: var(--ink-dark); text-align: start; min-width: 0;
+    appearance: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .grid-7 .day-cell.today { box-shadow: inset 0 0 0 2px var(--accent); }
+  .grid-7 .day-cell.selected { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); background: var(--panel); }
+  .grid-7 .day-cell:focus-visible { outline:3px dashed var(--ink-red); outline-offset:-4px; }
+  .weekly:not(.compact) .day-cell { padding-top: 16px; gap: 9px; }
+  .weekly:not(.compact) .day-event { white-space: normal; }
+  .glass-card .card-head { min-height: 38px; }
+  #cardDay .card-body { overflow-y: auto; display:block; }
+  #cardDay.collapsed .card-body { display:none; }
+  #cardDay .card-body, .day-zoom { overflow-wrap:anywhere; }
+  .day-heading { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+  #selectedTitle { font: 1.125rem/1.25 'Suez One',serif; color:var(--ink-mid); }
+  #selectedSubtitle { color:var(--ink-light); font-size:.875rem; margin-top:3px; }
+  #cityBtn, .day-actions button {
+    background: transparent; color: var(--accent); border: none; font: 700 .875rem Heebo,sans-serif;
+    padding: 0 4px; cursor:pointer; min-height:44px;
+  }
+  #cityBtn { max-width: 37%; flex-shrink:0; text-decoration: underline; text-underline-offset: 4px; }
+  .day-actions { display:flex; gap:8px; padding:8px 0; }
+  .day-actions button { flex:1; border:1px solid var(--glass-border); border-radius:10px; background:var(--glass-fill); }
+  #observances, .day-zoom > div:first-child {
+    display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px;
+    margin: 6px 0; color:var(--ink-red); font-weight:bold; font-size:1rem; line-height:1.55;
+  }
+  .occasion { text-wrap:balance; }
+  #observances .day-ico, .day-zoom .day-ico { margin:0; flex:0 0 23px; height:23px; }
+  .occasion .hol-info { width:22px; height:22px; margin:0 10px; font-size:14px; opacity:1; }
+  .occasion .hol-info::after { inset:-11px; }
+  .occasion:has(.hol-info) { line-height: 44px; }
+  .dz-sun { border:none; margin:12px 0; gap:0; padding:0; }
+  .dzs { display:flex; flex-direction:row; flex-wrap:wrap; justify-content:center; gap:2px 4px; }
+  .dzs + .dzs { border-inline-start:1px solid var(--glass-border); }
+  .dzs svg { width:17px; height:17px; color:var(--gold-deep); margin:0; }
+  .dzs-l { font-size:.8125rem; font-weight:400; }
+  .dzs-t { width:100%; font-size:1.25rem; direction:ltr; }
+  #agendaPreview, #dayEvents p, .day-zoom details p { margin:.5rem 0; font-size:.9375rem; }
+  .sidebar details, .day-zoom details { border-top:1px solid var(--glass-border); }
+  .sidebar summary, .day-zoom summary {
+    display:flex; align-items:center; justify-content:space-between; min-height:44px;
+    list-style:none; cursor:pointer; font-weight:700; font-size:.9375rem;
+  }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:'+'; font:1.35rem Arial,sans-serif; }
+  details[open]>summary::after { content:'−'; }
+  .sidebar .item, .day-zoom .item { font-size:.9375rem; line-height:1.65; }
+  .sidebar .hilula-list, .day-zoom .hilula-list { max-height:none; font-size:1rem; }
+  .hilula-list li .sage-name { font-size: inherit; min-height:44px; text-align:start; }
+  .zmanim-bar {
+    background:none; padding:0 0 12px; margin:0; box-shadow:none; border:none;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); font-size:.9375rem;
+  }
+  .zmanim-bar .zm-row { padding-block:4px; flex-wrap:wrap; }
+  .zmanim-bar .label { white-space:normal; }
+  .zmanim-bar .val { font-family:inherit; direction:ltr; font-variant-numeric:tabular-nums; }
+  .day-zoom { padding:0 18px 18px; }
+  .dz-card { width:min(500px,100%); }
+  .dz-head { position:sticky; top:0; background:var(--p-bg-1); z-index:2; }
+  .day-zoom-backdrop { touch-action:pan-y pinch-zoom; }
+  .day-zoom .item, .day-zoom .occasion, .day-zoom .sage-name, .day-zoom .zm-row { font-size:1.125rem; }
+  .modal-close { min-width:44px; min-height:44px; }
+  @media (max-width: 1240px) {
+    .toolbar .tb-ico, .toolbar .brand { display:none; }
+  }
+  /* Compact: five labelled actions, seven aligned date columns, a permanent summary. */
+  html:has(body.compact), body.compact { height:auto; overflow:visible; }
+  body.compact { background:var(--p-bg-1); padding-bottom:env(safe-area-inset-bottom); }
+  body.compact[data-theme="parchment"] { background:#fffefa; --glass-fill:#fffefa; }
+  .compact::before { display:none; }
+  .compact .toolbar {
+    position:sticky; top:0; background:inherit; box-shadow:none; justify-content:space-evenly;
+    flex-wrap:wrap; gap:3px; padding:calc(6px + env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left));
+  }
+  .compact .toolbar > :not(.group,#periodBtn,#optionsBtn,#todayBtn),
+  .compact .toolbar .tb-ico, .compact #sidebarToggle, .compact .status-bar, .compact #cardDay>.card-head { display:none; }
+  .compact .toolbar .group { min-width:0; flex-wrap:wrap; gap:0; border:none; border-radius:10px; background:var(--panel); box-shadow:none; padding:0; }
+  .compact .toolbar .tb-btn {
+    background:none; color:var(--ink-mid); box-shadow:none; border:0; border-radius:10px;
+    padding:0 clamp(4px,1.5vw,13px); font-size:.875rem; font-weight:bold;
+    min-width:44px; justify-content:center; transform:none; transition:none; line-height:1.2;
+  }
+  .compact .toolbar #todayBtn { border:1px solid var(--glass-border); }
+  .compact .toolbar #optionsBtn::before { content:'☰'; margin-inline-end:4px; }
+  .compact .toolbar .group .tb-btn.active { color:var(--accent-text); background:var(--accent); }
+  .compact .sheet-wrap {
+    max-width:960px; padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left)); display:block;
+  }
+  .compact .sheet { padding:0; background:none; border:none; box-shadow:none; }
+  .compact .sheet.flipping { animation:none; }
+  .compact .month-header { border:0; margin:0 auto; width:100%; max-width:600px; padding:10px 0 9px; gap:5px; }
+  .compact .titles { min-width:0; flex:1; }
+  .compact .month-title { display:block; font-size:1.5rem; line-height:1.25; letter-spacing:0; }
+  .compact .month-subtitle { display:block; margin:1px 0 0; font: .8125rem/1.4 Heebo,sans-serif; }
+  .compact .month-nav .nav-btn { border:0; background:var(--panel); }
+  .compact .layout { display:flex; flex-direction:column; gap:0; }
+  .compact .day-headers { gap:0; margin:0; }
+  .compact .day-header { font:700 clamp(13px,.8125rem,4.3vw)/1.35 Heebo,sans-serif; padding:4px 0; border:none; }
+  .compact .grid-7 { gap:0; grid-auto-rows:minmax(60px,auto); }
+  .compact .grid-7 > span { border-top:1px solid var(--glass-border); }
+  .compact .grid-7 .day-cell {
+    border:0; border-top:1px solid var(--glass-border); border-radius:0; padding:3px 0;
+    background:none; box-shadow:none; transform:none; transition:none; opacity:1; will-change:auto;
+    align-items:center; justify-content:center; line-height:1.15; gap:1px; min-height:60px;
+  }
+  .compact .grid-7 .day-cell.shabbat { background:var(--shabbat-bg-2); color:var(--ink-red); }
+  .compact .primary-date { font-weight:700; font-size:clamp(16px,1.0625rem,5.3vw); }
+  .compact .secondary-date { font-size:clamp(13px,.8125rem,4.3vw); color:var(--ink-light); }
+  .compact .cell-note { font-size:clamp(12px,.75rem,3.9vw); font-weight:bold; color:var(--ink-red); min-height:1.2em; line-height:1.2; }
+  .compact .grid-7 .day-cell.today { box-shadow:inset 0 0 0 2px var(--accent); border-radius:12px; }
+  .compact .grid-7 .day-cell.selected { background:var(--accent); color:var(--accent-text); border-radius:12px; }
+  .compact .event-count { font-weight:700; font-size:.75rem; border-radius:9px; padding:1px 7px; background:var(--accent); color:var(--accent-text); }
+  .compact .selected .event-count { background:var(--accent-text); color:var(--accent); }
+  .holiday-mark, .holiday-key::before, .hilula-mark, .hilula-key::before, .today-key::before {
+    content:''; display:inline-block; width:7px; height:7px; background:currentColor;
+    transform:rotate(45deg); color:var(--gold-deep); vertical-align:2px;
+  }
+  .hilula-mark, .hilula-key::before { transform:none; color:var(--sage-dot); border-radius:50%; }
+  .today-key::before { background:transparent; transform:none; width:11px; height:11px; color:var(--accent); border:2px solid; border-radius:4px; vertical-align:0; }
+  .day-cell>.holiday-mark, .day-cell>.hilula-mark { position:absolute; top:6px; width:6px; height:6px; }
+  .day-cell>.holiday-mark { inset-inline-start:4px; }
+  .day-cell>.hilula-mark { inset-inline-end:4px; }
+  .compact #gridKey {
+    display:flex; justify-content:center; gap:4px 15px; flex-wrap:wrap;
+    border-top:1px solid var(--glass-border); padding:7px 0; font-size:.75rem; color:var(--ink-light);
+  }
+  #gridKey span::before { margin-inline-end:5px; }
+  .hours-key { color:var(--ink-red); }
+  .compact .sidebar { display:block; overflow:visible; }
+  .compact .glass-card {
+    display:block; padding:0 10px; overflow:visible; border:none; box-shadow:none;
+    background:none; backdrop-filter:none; -webkit-backdrop-filter:none; border-radius:0;
+  }
+  .compact #cardDay { background:var(--panel); padding:12px 16px 6px; border-radius:14px; }
+  .compact #selectedTitle { font-size:1.3125rem; }
+  .compact .glass-card .card-body { overflow:visible; }
+  .compact .glass-card .card-head { min-height:48px; font:700 .9375rem Heebo,sans-serif; color:var(--ink-mid); }
+  .compact .date-picker .dp-list li, .compact .date-picker button { min-height:44px; }
+  .compact .date-picker .dp-list li { display:grid; place-content:center; font-size:.9375rem; }
+  .compact .date-picker .dp-list { height:clamp(110px,35dvh,240px); }
+  .compact .modal-body :is(input,textarea,select) { font-size:1rem; }
+  .compact .modal-body :is(.btn-primary,.btn-secondary) { min-height:44px; }
+  @media (max-width: 390px) {
+    .compact .toolbar .tb-btn { padding-inline:6px; }
+    .compact .toolbar #optionsBtn::before { display:none; }
+    .compact .sheet-wrap { padding-inline:3px; }
+    .compact #cardDay { padding-inline:12px; }
+    .compact #gridKey { gap:4px 9px; }
+    .compact #selectedTitle { font-size:1.1875rem; }
+  }
+  @media (max-width: 350px) {
+    .compact .toolbar .tb-btn { font-size:.8125rem; padding-inline:4px; }
+    .compact .month-title { font-size:1.3125rem; }
+    .compact .day-cell>.holiday-mark, .compact .day-cell>.hilula-mark { width:5px; height:5px; top:4px; }
+    .compact .dzs svg { display:none; }
+  }
+  @media (min-width: 740px) and (orientation: landscape), (min-width: 950px) {
+    .compact .layout { display:grid; grid-template-columns:minmax(280px,37%) minmax(0,1fr); align-items:start; gap:12px; }
+    .compact main { position:sticky; top:calc(66px + env(safe-area-inset-top)); }
+    .compact .sidebar { min-width:0; }
+    .compact .month-header { width:61%; margin-inline: auto 0; padding-block:6px; }
+    .compact .dzs svg { display:none; }
+  }
+  @media (max-height:520px) {
+    .compact .month-header { padding-block:4px; }
+    .compact .toolbar { padding-block:3px; }
+    .compact .month-title { font-size:1.1875rem; }
+    .compact .grid-7 { grid-auto-rows:minmax(54px,auto); }
+    .compact .grid-7 .day-cell { min-height:54px; padding:1px 0; }
+    .compact:not(.weekly) main { position:static; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .sheet.flipping { animation:none; }
+    .day-cell, .layout { transition:none; }
+  }
+  .compact .day-cell:has(.event-count) .cell-note:empty { display:none; }
+  .compact .grid-7:has(.event-count) .day-cell { justify-content:flex-start; }
+  .compact .event-count { margin-top:auto; }
+
+  .compact .grid-7 .day-cell.selected :is(.hilula-mark,.holiday-mark,.secondary-date,.cell-note) { color:inherit; }
+  .compact .grid-7 .day-cell.selected:focus-visible { outline-color:var(--accent-text); }
+  .compact .toolbar .tb-btn:focus-visible, .compact .grid-7 .day-cell:focus-visible { outline-style:dashed; }
+  .compact .dz-sun { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:end; }
+  .compact .dzs-t { font-size:clamp(18px,1.25rem,6vw); }
+  .compact .dzs-l { overflow-wrap:anywhere; }
+  .compact .hilula-month .sage-name { min-height:44px; font-size:.9375rem; }
+  .compact .modal-overlay { padding: max(10px,env(safe-area-inset-top)) 10px 10px; }
+  .compact .modal { max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .compact .modal-head { padding:6px 12px; }
+  .compact .modal-body { padding:12px; }
+  .compact .date-picker .dp-cols { grid-template-columns:1.45fr 1fr .8fr; gap:4px; }
+  .date-picker .dp-list { position:relative; scroll-behavior:auto; }
+  .date-picker .dp-list li { padding-inline:2px; overflow-wrap:anywhere; }
+  .date-picker .dp-list li.active, .date-picker .dp-kind-toggle button.active, .date-picker .dp-apply {
+    background:var(--accent); color:var(--accent-text); box-shadow:none;
+  }
+  .date-picker .dp-list:focus-visible, .hol-info:focus-visible { outline:2px dashed var(--ink-red); outline-offset:-2px; }
+  .toolbar .active .tb-ico { stroke:currentColor; }
+  .options-menu { max-height:calc(100dvh - 82px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .menu-caption { color:var(--accent); }
+  html:has(.modal-overlay.open), html:has(.day-zoom-backdrop:not([hidden])) { overflow:hidden; }
+  body:not(.compact) .day-cell.selected .day-num {
+    background:var(--accent); color:var(--accent-text); padding:2px 5px; border-radius:6px;
+  }
+  .weekly:not(.compact) .day-body { flex:0 1 auto; }
+  .weekly:not(.compact) .day-cell { line-height:1.5; }
+  .weekly:not(.compact) .day-event, .weekly:not(.compact) .day-tzaddik {
+    white-space:normal; overflow-wrap:anywhere; margin-top:9px; font-size:.9375rem;
+  }
+  .weekly:not(.compact) .day-sun { flex-direction:column; gap:9px; padding-top:14px; }
+  .weekly:not(.compact) .day-sun .ds { font-size:.9375rem; gap:6px; }
+  .weekly:not(.compact) .day-sun svg { width:18px; height:18px; }
+  @media print {
+    .toolbar, .options-menu, .day-actions, .month-nav, #sidebarToggle { display:none !important; }
+    html, body { height:auto; overflow:visible; }
+    .sheet-wrap,.sheet { display:block; padding:0; box-shadow:none; }
+    .grid-7 { grid-auto-rows:minmax(75px,auto); }
+    .day-cell { break-inside:avoid; print-color-adjust:exact; }
+  }
+
 </style>
 <!-- Google Identity Services — for Google Calendar OAuth (browser implicit token flow) -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -2014,7 +2070,7 @@
   </button>
 
   <!-- Hebrew/Gregorian month-view toggle -->
-  <div class="group" role="tablist" aria-label="month view">
+  <div class="group" role="group" id="modeGroup">
     <button class="tb-btn" data-mode="heb" id="modeHeb">
       <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#8b3a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="#f5e6c8"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
       <span data-i18n="hebMonth">חודש עברי</span>
@@ -2024,6 +2080,8 @@
       <span data-i18n="gregMonth">חודש לועזי</span>
     </button>
   </div>
+
+  <button class="tb-btn" id="periodBtn" aria-controls="grid"></button>
 
   <button class="tb-btn" id="tzaddikimBtn" data-action="toggleTzaddikim" aria-pressed="true">
     <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#7a3a8b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2 4.5.4-3.4 3 .9 4.4L12 12.8l-3.8 2.2.9-4.4-3.4-3 4.5-.4z" fill="#e9d5ec"/><path d="M5 21h14"/></svg>
@@ -2057,18 +2115,7 @@
 
 <!-- =========================== OPTIONS POPOVER =========================== -->
 <div class="options-menu" id="optionsMenu" role="menu" aria-label="Options menu">
-  <button class="om-item" data-action="file" role="menuitem">
-    <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#a07434" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#f0d8a0"/></svg>
-    <span data-i18n="file">קובץ</span>
-  </button>
-  <button class="om-item" data-action="print" role="menuitem">
-    <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#3a5a8b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="6"/><rect x="4" y="9" width="16" height="9" rx="1" fill="#dde6f2"/><rect x="6" y="15" width="12" height="6"/></svg>
-    <span data-i18n="print">הדפס</span>
-  </button>
-  <button class="om-item" data-action="details" role="menuitem">
-    <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#5a5d2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="#f3eedb"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h6"/></svg>
-    <span data-i18n="details">פרטים</span>
-  </button>
+  <div class="menu-caption" data-i18n="agenda"></div>
   <button class="om-item" data-action="addEvent" role="menuitem">
     <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#2f7a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#dff0e3"/><path d="M12 8v8M8 12h8"/></svg>
     <span data-i18n="addEvent">הוסף אירוע</span>
@@ -2081,6 +2128,22 @@
     <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="#dbe7fd"/><path d="M3 9h18M8 3v4M16 3v4"/><circle cx="12" cy="14" r="2.2" fill="#4285f4" stroke="none"/></svg>
     <span data-i18n="googleCal">יומן גוגל</span>
   </button>
+  <div class="menu-caption" data-i18n="infoGroup"></div>
+  <button class="om-item compact-only" role="menuitem" data-action="sageSearch"><span data-i18n="sageSearch"></span></button>
+  <button class="om-item compact-only" role="menuitem" data-action="yearDetails"><span data-i18n="yearDetails"></span></button>
+  <button class="om-item" data-action="details" role="menuitem">
+    <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#5a5d2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="#f3eedb"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h6"/></svg>
+    <span data-i18n="expandDay">תצוגה מוגדלת</span>
+  </button>
+  <div class="menu-caption" data-i18n="displayGroup"></div>
+  <button class="om-item compact-only" role="menuitem" data-action="location"><span data-i18n="location"></span></button>
+  <button class="om-item compact-only" role="menuitem" data-action="theme"><span data-i18n="theme"></span></button>
+  <button class="om-item om-lang" id="langMenuItem" role="menuitem">
+    <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#5b6470" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
+    <span id="langMenuLabel">English</span>
+  </button>
+  <button class="om-item compact-only" role="menuitemcheckbox" data-action="hilulaMarks"><span data-i18n="hilulaMarks"></span><span class="om-check" aria-hidden="true">✓</span></button>
+  <button class="om-item compact-only" role="menuitemcheckbox" data-action="candleHours"><span data-i18n="candleHours"></span><span class="om-check" aria-hidden="true">✓</span></button>
   <button class="om-item" id="dayIconsItem" data-action="toggleDayIcons" role="menuitemcheckbox" aria-checked="true">
     <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#8b3a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="10" width="6" height="11" rx="1" fill="#f5e1d0"/><path d="M12 2.8c1.7 1.9 1.7 3.8 0 4.9c-1.7-1.1-1.7-3 0-4.9z" fill="#ef9a2b" stroke="none"/></svg>
     <span data-i18n="dayIcons">סמלים לימים</span>
@@ -2095,10 +2158,14 @@
     <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#2f5d9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e3ebf7"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
     <span data-i18n="otherHolidays">מועדים נוספים</span>
   </button>
-  <!-- On a phone the toolbar's language switch moves here -->
-  <button class="om-item om-lang" id="langMenuItem" role="menuitem">
-    <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#5b6470" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
-    <span id="langMenuLabel">English</span>
+  <div class="menu-caption" data-i18n="toolsGroup"></div>
+  <button class="om-item" data-action="file" role="menuitem">
+    <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#a07434" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#f0d8a0"/></svg>
+    <span data-i18n="file">קובץ</span>
+  </button>
+  <button class="om-item" data-action="print" role="menuitem">
+    <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#3a5a8b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="6"/><rect x="4" y="9" width="16" height="9" rx="1" fill="#dde6f2"/><rect x="6" y="15" width="12" height="6"/></svg>
+    <span data-i18n="print">הדפס</span>
   </button>
   <button class="om-item" data-action="help" role="menuitem">
     <svg class="tb-ico" viewBox="0 0 24 24" fill="none" stroke="#8b6c3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fdf6e3"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5"/><circle cx="12" cy="17" r="0.9" fill="#8b6c3a"/></svg>
@@ -2155,8 +2222,8 @@
         <button class="nav-btn" id="prevBtn" title="קודם">‹</button>
       </div>
       <div class="titles">
-        <h1 class="month-title" id="monthTitle">אב התשע״א</h1>
-        <span class="month-subtitle" id="monthSubtitle">August 2011 · Jerusalem</span>
+        <h1 class="month-title" tabindex="0" role="button" aria-haspopup="dialog" id="monthTitle">אב התשע״א</h1>
+        <span class="month-subtitle" tabindex="0" role="button" aria-haspopup="dialog" id="monthSubtitle">August 2011 · Jerusalem</span>
       </div>
       <div class="month-nav">
         <button class="nav-btn" id="nextBtn" title="הבא">›</button>
@@ -2172,6 +2239,11 @@
     </div>
 
     <div class="layout" id="layout">
+      <main>
+        <div class="day-headers" id="dayHeaders"></div>
+        <div class="grid-7" id="grid" role="group"></div>
+        <div class="compact-only" id="gridKey"></div>
+      </main>
       <aside class="sidebar" id="sidebar">
         <div class="glass-card" id="cardDay" data-card="day">
           <h3 class="card-head" tabindex="0" role="button" aria-expanded="true">
@@ -2179,14 +2251,37 @@
             <span class="caret" aria-hidden="true">▾</span>
           </h3>
           <div class="card-body">
-            <div class="items" id="dayDetails"></div>
-            <div class="hilula-section" id="hilulaToday" hidden>
-              <div class="hilula-head" data-i18n="hilulaToday">נפטרו ביום זה</div>
-              <ul class="hilula-list" id="hilulaTodayList"></ul>
+            <div id="dayOverview">
+              <div class="day-heading">
+                <div aria-live="polite" aria-atomic="true">
+                  <div id="selectedTitle"></div>
+                  <div id="selectedSubtitle"></div>
+                </div>
+                <button type="button" id="cityBtn"></button>
+              </div>
+              <div id="observances"></div>
+              <div id="sunSummary"></div>
             </div>
-            <div class="zm-section">
-              <div class="zm-head" data-i18n="zmanimTitle">זמני היום</div>
+            <div id="agendaPreview" hidden></div>
+            <details id="agendaList" hidden>
+              <summary id="agendaLabel"></summary>
+              <div id="dayEvents"></div>
+            </details>
+            <details id="allTimes">
+              <summary data-i18n="allTimes"></summary>
               <div class="zmanim-bar" id="zmanim"></div>
+            </details>
+            <details id="hilulaToday" hidden>
+              <summary id="hilulaCount"></summary>
+              <ul class="hilula-list" id="hilulaTodayList"></ul>
+            </details>
+            <details id="learning">
+              <summary data-i18n="dailyStudy"></summary>
+              <div class="items" id="dayDetails"></div>
+            </details>
+            <div class="day-actions">
+              <button id="expandDay" data-i18n="expandDay"></button>
+              <button id="quickEvent" data-i18n="addEvent"></button>
             </div>
           </div>
         </div>
@@ -2210,10 +2305,7 @@
         </div>
       </aside>
 
-      <main>
-        <div class="day-headers" id="dayHeaders"></div>
-        <div class="grid-7" id="grid"></div>
-      </main>
+
     </div>
 
     <div class="status-bar">
@@ -2226,7 +2318,7 @@
 
 <!-- =========================== HILULA HOVER POPOVER =========================== -->
 <div class="cell-popover" id="cellPopover" hidden role="tooltip" aria-label="הילולות ביום זה"></div>
-<!-- Phones: a tapped day opens here, large (see openDayZoom) -->
+<!-- Full reading view, opened explicitly from the selected day -->
 <div class="day-zoom-backdrop" id="dayZoom" hidden>
   <div class="dz-card" role="dialog" aria-modal="true" aria-labelledby="dzDate">
     <div class="dz-head">
@@ -2382,7 +2474,14 @@ const i18n = {
     helpFeatures:'תכונות', helpFeat1:'מעבר בין מצג עברי ולועזי',
     helpFeat2:'הוספת אירועים אישיים שנשמרים מקומית בדפדפן',
     helpFeat3:'שש ערכות צבעים לבחירה',
-    helpFeat4:'תצוגה מותאמת לטלפון',
+    helpFeat4:'בחירה ביום מעדכנת את התקציר. לחיצה על שבוע או חודש מחליפה תצוגה. החלקה או החצים שליד הכותרת מדפדפים, וחצי המקלדת עוברים בין ימים.',
+    week:'שבוע', month:'חודש', more:'עוד', hebShort:'עברי', gregShort:'לועזי',
+    prevWeek:'השבוע הקודם', nextWeek:'השבוע הבא', prevMonth:'החודש הקודם', nextMonth:'החודש הבא',
+    agenda:'יומן', infoGroup:'מידע וחיפוש', displayGroup:'תצוגה והגדרות', toolsGroup:'כלים ועזרה',
+    candleHours:'זמני נרות וצאת שבת בתאים', hilulaMarks:'סימון הילולות בתאים',
+    allTimes:'כל זמני היום', dailyStudy:'פרשת השבוע ולימוד יומי', expandDay:'תצוגה מוגדלת',
+    festival:'מועד', hoursKey:'נרות וצאת שבת', hilulaKey:'הילולות', localCal:'יומן אישי',
+    nextEvent:'האירוע הקרוב', dayEvents:'אירועי היום', allDay:'כל היום',
     hebMonth:'חודש עברי', gregMonth:'חודש לועזי',
     dayDetails:'פרטי היום', yearDetails:'פרטי השנה',
     zmanimTitle:'זמני היום',
@@ -2574,7 +2673,14 @@ const i18n = {
     helpFeatures:'Features', helpFeat1:'Switch between Hebrew and Civil month view',
     helpFeat2:'Add personal events that persist in the browser',
     helpFeat3:'Six color themes',
-    helpFeat4:'Mobile-optimized layout',
+    helpFeat4:'Select a day to update its summary. Switch between Week and Month. Swipe or use the header arrows to change periods. Keyboard arrows move between dates.',
+    week:'Week', month:'Month', more:'More', hebShort:'Hebrew', gregShort:'Civil',
+    prevWeek:'Previous week', nextWeek:'Next week', prevMonth:'Previous month', nextMonth:'Next month',
+    agenda:'Calendar', infoGroup:'Information & search', displayGroup:'Display & settings', toolsGroup:'Tools & help',
+    candleHours:'Candle lighting and Havdalah in cells', hilulaMarks:'Show yahrzeit markers',
+    allTimes:'All daily times', dailyStudy:'Parasha and daily study', expandDay:'Reading view',
+    festival:'Holiday', hoursKey:'Candles & Havdalah', hilulaKey:'Yahrzeits', localCal:'Personal calendar',
+    nextEvent:'Next event', dayEvents:'Events on this day', allDay:'All day',
     hebMonth:'Hebrew Month', gregMonth:'Civil Month',
     dayDetails:'Day Details', yearDetails:'Year Details',
     zmanimTitle:'Times',
@@ -2785,15 +2891,12 @@ function getMonthBounds() {
   return { firstDate: first, lastDate: last };
 }
 
-// 42-day window (6 rows × 7 cols) anchored on the Sunday on/before the
-// first of the month. Days outside [firstDate, lastDate] are rendered
-// with the `outside` style but still carry full event info.
+// Use local calendar days, including the week that crosses a DST or year boundary.
 function getVisibleRange() {
   const { firstDate, lastDate } = getMonthBounds();
-  const visibleStart = new Date(firstDate);
-  visibleStart.setDate(visibleStart.getDate() - firstDate.getDay());
-  const visibleEnd = new Date(visibleStart);
-  visibleEnd.setDate(visibleEnd.getDate() + 41);
+  const start = state.weekly ? state.selectedDate : firstDate;
+  const visibleStart = addDays(start, -start.getDay());
+  const visibleEnd = state.weekly ? addDays(visibleStart, 6) : addDays(lastDate, 6 - lastDate.getDay());
   return { firstDate, lastDate, visibleStart, visibleEnd };
 }
 
@@ -4446,7 +4549,7 @@ function buildMonthView() {
       isShabbat: dt.getDay() === 6,
       isHoliday: !!(info.isMajorHoliday || info.isFast || info.isRoshChodesh
                     || info.isModernHoliday || info.isCholHamoed),
-      isOutside: dt < firstDate || dt > lastDate
+      isOutside: !state.weekly && (dt < firstDate || dt > lastDate)
     });
     dt.setDate(dt.getDate() + 1);
   }
@@ -5090,6 +5193,7 @@ function getZmanim(date) {
 const state = {
   lang: 'he',
   mode: 'heb',
+  weekly: safeGet('luach.period') === 'week',
   viewDate: new Date(),     // any date in the month being viewed
   selectedDate: new Date()  // the day whose details are shown
 };
@@ -5130,7 +5234,7 @@ function applyTheme(name) {
   });
   // Update <meta name="theme-color"> for the mobile chrome
   const themeColors = {
-    parchment: '#f5e6c8', midnight: '#1a2440', olive:  '#ddd7b6',
+    parchment: '#faf8f1', midnight: '#1a2440', olive:  '#ddd7b6',
     wine:      '#efd1d4', ink:      '#e6e6e6', dawn:   '#fbd7be'
   };
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -5149,7 +5253,7 @@ function applyStoredTheme() {
 
 function positionThemePicker() {
   const el = document.getElementById('themePicker');
-  const btn = document.getElementById('themeBtn');
+  const btn = document.getElementById(compactView.matches ? 'optionsBtn' : 'themeBtn');
   if (!el || !btn) return;
   const rtl = document.documentElement.dir === 'rtl';
   const btnRect = btn.getBoundingClientRect();
@@ -5187,7 +5291,12 @@ function toggleThemePicker(force) {
   el.classList.toggle('open', open);
   btn.setAttribute('aria-expanded', String(open));
   btn.classList.toggle('pressed', open);
-  if (open) positionThemePicker();
+  if (open) {
+    positionThemePicker();
+    el.querySelector('.tp-swatch.active')?.focus();
+  } else if (el.contains(document.activeElement)) {
+    document.getElementById(compactView.matches ? 'optionsBtn' : 'themeBtn').focus();
+  }
 }
 
 function positionAnchored(el, btn) {
@@ -5219,7 +5328,11 @@ function toggleOptionsMenu(force) {
   el.classList.toggle('open', open);
   btn.setAttribute('aria-expanded', String(open));
   btn.classList.toggle('pressed', open);
-  if (open) positionAnchored(el, btn);
+  if (open) {
+    positionAnchored(el, btn);
+    el.scrollTop = 0;
+    el.querySelector('button').focus({preventScroll:true});
+  } else if (el.contains(document.activeElement)) btn.focus({preventScroll:true});
 }
 
 // =============================================================
@@ -5231,15 +5344,20 @@ function toggleDatePicker(force, kind) {
   const el = document.getElementById('datePicker');
   const open = (typeof force === 'boolean') ? force : !el.classList.contains('open');
   if (open) {
+    // Measure the lists only after the picker participates in layout.
+    el.classList.add('open');
+    document.getElementById('dpCancel').textContent = state.lang === 'he' ? 'בטל' : 'Cancel';
+    document.getElementById('dpApply').textContent = state.lang === 'he' ? 'החל' : 'Apply';
     // Choose mode: explicit > current view mode
     dpState.kind = kind || state.mode || 'heb';
     populateDatePicker();
-    const anchor = (dpState.kind === 'heb')
+    const anchor = (dpState.kind === state.mode)
       ? document.getElementById('monthTitle')
       : document.getElementById('monthSubtitle');
-    el.classList.add('open');
     positionAnchored(el, anchor);
+    document.getElementById('dpMonths').focus({preventScroll:true});
   } else {
+    if (el.contains(document.activeElement)) document.getElementById('monthTitle').focus({preventScroll:true});
     el.classList.remove('open');
   }
 }
@@ -5319,6 +5437,7 @@ function renderDpMonths() {
   if (isHeb) {
     const HDate = hebcal.HDate;
     const total = HDate.monthsInYear(dpState.y);
+    if (dpState.m > total) dpState.m = total;
     // hebcal months are 1..total (Nisan=1, Iyar=2, ..., Adar/Adar II = total)
     for (let m = 1; m <= total; m++) {
       const li = document.createElement('li');
@@ -5333,7 +5452,6 @@ function renderDpMonths() {
       });
       ul.appendChild(li);
     }
-    if (dpState.m > total) dpState.m = total;
   } else {
     const monthNames = i18n[state.lang].gregMonths;
     for (let m = 1; m <= 12; m++) {
@@ -5381,7 +5499,18 @@ function renderDpDays() {
   scrollActiveIntoView(ul);
 }
 
+function updateDateOptions(ul) {
+  for (const li of ul.children) {
+    li.id = ul.id + '-' + li.dataset.value;
+    li.setAttribute('role', 'option');
+    const selected = li.classList.contains('active');
+    li.setAttribute('aria-selected', String(selected));
+    if (selected) ul.setAttribute('aria-activedescendant', li.id);
+  }
+}
+
 function scrollActiveIntoView(ul) {
+  updateDateOptions(ul);
   const active = ul.querySelector('li.active');
   if (active) {
     // Center the active row inside the visible list
@@ -5529,7 +5658,8 @@ function externalEventsByDate() {
           summary: ev.summary || '',
           time: ev.time || '',
           color: cal.color || '#4285f4',
-          calId: cal.id
+          calId: cal.id,
+          calendarName: cal.summary || ''
         });
       });
     });
@@ -5965,19 +6095,52 @@ function saveLocation(obj) { safeSet(LOCATION_KEY, JSON.stringify(obj)); }
 // =============================================================
 // MODAL
 // =============================================================
+let modalTrigger;
+function syncDialogState() {
+  const modalOpen = document.getElementById('modalOverlay').classList.contains('open');
+  const zoom = document.getElementById('dayZoom');
+  zoom.inert = modalOpen;
+  for (const panel of document.querySelectorAll('.toolbar,.sheet-wrap,#cellPopover')) {
+    panel.inert = modalOpen || !zoom.hidden;
+  }
+}
+
 function openModal(title, bodyHtml) {
+  if (!document.getElementById('modalOverlay').classList.contains('open')) {
+    modalTrigger = document.activeElement;
+  }
   document.getElementById('modalTitle').textContent = title;
   document.getElementById('modalBody').innerHTML = bodyHtml;
   document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('modalBody').scrollTop = 0;
+  syncDialogState();
+  document.getElementById('modalClose').focus({preventScroll:true});
 }
 function closeModal() {
+  if (!document.getElementById('modalOverlay').classList.contains('open')) return;
   document.getElementById('modalOverlay').classList.remove('open');
+  syncDialogState();
+  modalTrigger?.focus({preventScroll:true});
 }
 function modalAction(action) {
   const t = i18n[state.lang];
+  if (action === 'theme') return toggleThemePicker(true);
+  if (action === 'yearDetails') {
+    safeSet(CARD_KEY('year'), '0');
+    applyCardState('year');
+    document.querySelector('#cardYear .card-head').focus();
+    document.getElementById('cardYear').scrollIntoView({block: 'nearest'});
+    return;
+  }
+  if (action === 'hilulaMarks' || action === 'candleHours') {
+    const item = document.querySelector('[data-action="' + action + '"]');
+    safeSet('luach.' + action, item.getAttribute('aria-checked') === 'true' ? '0' : '1');
+    renderAll();
+    return;
+  }
   if (action === 'help')             return openHelp();
   if (action === 'print')            return openPrint();
-  if (action === 'details')          return openDetails();
+  if (action === 'details')          return openDayZoom();
   if (action === 'addEvent')         return openAddEvent();
   if (action === 'events')           return openEventsList();
   if (action === 'file')             return openFile();
@@ -6084,34 +6247,6 @@ function openPrint() {
     closeModal();
     setTimeout(() => window.print(), 100);
   });
-}
-
-function openDetails() {
-  const t = i18n[state.lang];
-  const date = state.selectedDate;
-  const hd = new hebcal.HDate(date);
-  const hebStr = hebDayLetter(hd.getDate()) + ' ' + hebMonthName(hd.getMonth(), hd.getFullYear(), state.lang) + ' ' + hebYearString(hd.getFullYear(), state.lang);
-  const gregStr = date.getDate() + ' ' + i18n[state.lang].gregMonths[date.getMonth()] + ' ' + date.getFullYear();
-  const dd = getDayDetails(date);
-  const items = [];
-  items.push([t.dateLabel, hebStr + ' · ' + gregStr]);
-  const par = getParashaOfWeek(date);
-  if (par) items.push([t.parashaLabel, eventDescIn(par, state.lang)]);
-  // List every observance on the day, not just the first — a day can be
-  // Shabbat Shekalim *and* Rosh Chodesh, or a fast *and* an erev.
-  (dd.holidays || []).forEach(ev => items.push([t.holidayLabel, eventDescIn(ev, state.lang)]));
-  (dd.timed || []).forEach(ev => items.push([t.holidayLabel, eventDescIn(ev, state.lang)]));
-  if (dd.fastStart) items.push([t.holidayLabel, fastStartLabel(state.lang) + dd.fastStart]);
-  if (dd.daf) items.push([t.dafYomiLabel, eventDescIn(dd.daf, state.lang)]);
-  if (dd.yerushalmi) items.push([t.yerushalmiLabel, eventDescIn(dd.yerushalmi, state.lang)]);
-  if (dd.mishna) items.push([t.mishnaLabel, eventDescIn(dd.mishna, state.lang)]);
-  if (dd.halacha) items.push([t.halachaLabel, eventDescIn(dd.halacha, state.lang)]);
-  if (dd.tanakh) items.push([t.tanakhLabel, eventDescIn(dd.tanakh, state.lang)]);
-  if (dd.nach) items.push([t.nachLabel, eventDescIn(dd.nach, state.lang)]);
-  if (dd.omer) items.push([t.omerLabel, eventDescIn(dd.omer, state.lang)]);
-  const list = items.map(([l, v]) =>
-    `<div class="info-row"><span class="lbl">${escapeHtml(l)}</span><span class="val">${escapeHtml(v)}</span></div>`).join('');
-  openModal(t.detailsTitle, list || `<p>${escapeHtml(t.none)}</p>`);
 }
 
 function openAddEvent() {
@@ -7199,6 +7334,227 @@ function isoDate(d) {
   return y + '-' + m + '-' + dd;
 }
 
+// A compact grid and a full-width reading area share the same selected date.
+const compactView = window.matchMedia('(max-width: 1080px), (max-height: 520px)');
+
+function renderViewControls() {
+  const t = i18n[state.lang];
+  const compact = compactView.matches;
+  const byId = id => document.getElementById(id);
+  document.body.classList.toggle('compact', compact);
+  byId('modalClose').setAttribute('aria-label', state.lang === 'he' ? 'סגור' : 'Close');
+  byId('datePicker').setAttribute('aria-labelledby','dpTitle');
+  byId('themePicker').setAttribute('aria-label', t.theme);
+  document.body.classList.toggle('weekly', state.weekly);
+  applyCardState('day');
+  byId('modeGroup').setAttribute('aria-label', t.month);
+  byId('optionsMenu').setAttribute('aria-label', t.options);
+  byId('modeHeb').setAttribute('aria-pressed', String(state.mode === 'heb'));
+  byId('modeGreg').setAttribute('aria-pressed', String(state.mode === 'greg'));
+  if (compact) {
+    byId('modeHeb').querySelector('span').textContent = t.hebShort;
+    byId('modeGreg').querySelector('span').textContent = t.gregShort;
+    byId('optionsBtn').querySelector('span').textContent = t.more;
+  }
+  byId('periodBtn').textContent = state.weekly ? t.month : t.week;
+  for (const dir of ['prev', 'next']) {
+    const b = byId(dir + 'Btn');
+    b.title = t[dir + (state.weekly ? 'Week' : 'Month')];
+    b.setAttribute('aria-label', b.title);
+  }
+  const marks = safeGet('luach.hilulaMarks') === '1';
+  const hours = safeGet('luach.candleHours') !== '0';
+  document.querySelector('[data-action="hilulaMarks"]').setAttribute('aria-checked', String(marks));
+  document.querySelector('[data-action="candleHours"]').setAttribute('aria-checked', String(hours));
+  byId('gridKey').innerHTML = '<span class="today-key">' + t.today + '</span>' +
+    '<span class="holiday-key">' + t.festival + '</span>' +
+    (hours ? '<span class="hours-key">' + t.hoursKey + '</span>' : '') +
+    (marks ? '<span class="hilula-key">' + t.hilulaKey + '</span>' : '');
+}
+
+function renderCompactCell(cell, c, otherCount, events, showMarks, showHours) {
+  const secondary = state.mode === 'heb' ? c.date.getDate() : hebDayLetter(new hebcal.HDate(c.date).getDate());
+  const hour = showHours && candleTimeStr(c.info.candleLighting || c.info.havdalah);
+  const holiday = c.info.holidays.length || otherCount;
+  const hasNames = showMarks && getTzaddikimForDay(c.date).length;
+  const flag = '<i class="holiday-mark" aria-hidden="true"></i>';
+  // Keep the date baselines aligned even when the day carries multiple markers.
+  cell.innerHTML = '<span class="primary-date">' + escapeHtml(c.primary) + '</span>' +
+    '<span class="secondary-date">' + escapeHtml(secondary) + '</span>' +
+    '<span class="cell-note">' + (hour ? '<bdi>' + escapeHtml(hour) + '</bdi>' : holiday ? flag : '') + '</span>' +
+    (hour && holiday ? flag : '') + (hasNames ? '<i class="hilula-mark"></i>' : '') +
+    (events ? '<span class="event-count">' + events + '</span>' : '');
+}
+
+function setSelectedCell(cell, selected) {
+  cell.classList.toggle('selected', selected);
+  cell.setAttribute('aria-pressed', String(selected));
+  cell.tabIndex = selected ? 0 : -1;
+}
+
+function selectDate(date, cell, keyboard = false) {
+  const old = document.querySelector('#grid .selected');
+  const previous = state.viewDate;
+  state.selectedDate = new Date(date);
+  state.viewDate = new Date(date);
+  // A week spanning a month boundary needs new header labels.
+  if (!cell || cell.classList.contains('outside') ||
+      (state.weekly && (previous.getMonth() !== date.getMonth() ||
+        new hebcal.HDate(previous).getMonth() !== new hebcal.HDate(date).getMonth()))) {
+    renderAll();
+    cell = document.querySelector('#grid .selected');
+  } else {
+    if (old) setSelectedCell(old, false);
+    setSelectedCell(cell, true);
+    renderToolbar();
+    renderSidebar();
+    renderZmanim();
+  }
+  if (keyboard) cell.focus({preventScroll:true});
+  if (compactView.matches) {
+    const target = document.getElementById('dayOverview');
+    const top = cell.getBoundingClientRect().top;
+    const end = target.getBoundingClientRect().bottom;
+    const inset = document.querySelector('.toolbar').offsetHeight + 8;
+    // Reveal the new summary without scrolling the selected cell out of view.
+    if (top < inset) window.scrollBy(0, top - inset);
+    else if (end > innerHeight) window.scrollBy(0, Math.min(top - inset, end - innerHeight + 10));
+  }
+}
+
+function renderOverview(date, hd, dd, t) {
+  const he = state.lang === 'he';
+  const weekDay = t.daysShort[date.getDay()];
+  const title = (sameDay(date, new Date()) ? t.today + ', ' : '') + weekDay;
+  const month = hebMonthName(hd.getMonth(), hd.getFullYear(), state.lang);
+  const heb = (he ? hebDayLetter(hd.getDate()) + ' ב' : hd.getDate() + ' ') + month;
+  const greg = date.getDate() + (he ? ' ב' : ' ') + t.gregMonths[date.getMonth()];
+  const year = hebYearString(hd.getFullYear(), state.lang);
+  const primaryHeb = state.mode === 'heb';
+  document.getElementById('selectedTitle').textContent = title + ' · ' + (primaryHeb ? heb : greg);
+  document.getElementById('selectedSubtitle').textContent = primaryHeb
+    ? greg + ' ' + date.getFullYear() + ' · ' + year
+    : heb + ' ' + year + ' · ' + date.getFullYear();
+  const city = document.getElementById('cityBtn');
+  city.textContent = t.location_name;
+  city.setAttribute('aria-label', t.location + ' · ' + t.location_name);
+  const iso = isoDate(date);
+  const names = dd.holidays.map(ev => {
+    const name = eventDescIn(ev, state.lang);
+    return escapeHtml(name) + holInfoBtn(hebcalInfoKey(ev), name, iso);
+  });
+  for (const o of otherHolidaysOn(date)) {
+    names.push(escapeHtml(o.name) + offTagHtml(o) + holInfoBtn(o.id, o.name, iso, o.group, offInfoData(o)));
+  }
+  const info = categorizeDayEvents(date);
+  const times = [dayCellCandleText(info, state.lang, date), ...dayCellTimeTexts(info, state.lang)];
+  if (dd.omer) times.push(dayCellOmerText(info, state.lang));
+  const lines = names.concat(times.filter(Boolean).map(escapeHtml));
+  if (!lines.length) {
+    const parasha = getParashaOfWeek(date);
+    if (parasha) lines.push(escapeHtml(eventDescIn(parasha, state.lang)));
+  }
+  const icon = isDayIconsEnabled() ? dayIconHtml(dayIconFor(date, info)) : '';
+  document.getElementById('observances').innerHTML = icon +
+    lines.map(line => '<span class="occasion">' + line + '</span>').join('');
+  document.getElementById('sunSummary').innerHTML = dayZoomSunHtml(date);
+}
+
+function renderAgenda(date, t) {
+  const iso = isoDate(date);
+  const events = (externalEventsByDate()[iso] || []).map(ev => ({
+    title: ev.summary, time: ev.time, calendar: ev.calendarName || t.googleCal
+  }));
+  for (const e of loadUserEvents()) {
+    if (e.date === iso) events.push({title:e.title, time:'', calendar:t.localCal, desc:e.desc});
+  }
+  const list = document.getElementById('agendaList');
+  const preview = document.getElementById('agendaPreview');
+  preview.hidden = list.hidden = !events.length;
+  if (!events.length) {
+    preview.textContent = '';
+    document.getElementById('dayEvents').textContent = '';
+    return;
+  }
+  events.sort((a,b) => a.time.localeCompare(b.time));
+  const now = new Date();
+  const clock = now.toTimeString().slice(0,5);
+  const next = iso < isoDate(now) ? null : events.find(ev => ev.time && (iso > isoDate(now) || ev.time >= clock));
+  const row = ev => '<bdi>' + escapeHtml(ev.time || t.allDay) + '</bdi> · <bdi>' +
+    escapeHtml(ev.title) + '</bdi> <small>· <bdi>' + escapeHtml(ev.calendar) + '</bdi></small>';
+  preview.innerHTML = (next ? '<strong>' + t.nextEvent + '</strong> · ' : '') + row(next || events[0]);
+  document.getElementById('agendaLabel').textContent = t.dayEvents + ' (' + events.length + ')';
+  document.getElementById('dayEvents').innerHTML = events.map(ev =>
+    '<p>' + row(ev) + (ev.desc ? '<br>' + escapeHtml(ev.desc) : '') + '</p>').join('');
+}
+
+function setupCalendarControls() {
+  document.getElementById('periodBtn').onclick = () => {
+    state.weekly = !state.weekly;
+    safeSet('luach.period', state.weekly ? 'week' : 'month');
+    if (compactView.matches) window.scrollTo(0,0);
+    state.viewDate = new Date(state.selectedDate);
+    renderAll();
+  };
+  for (const ul of document.querySelectorAll('.dp-list')) {
+    ul.tabIndex = 0;
+    ul.setAttribute('role', 'listbox');
+    ul.setAttribute('aria-labelledby', ul.previousElementSibling.id);
+    ul.addEventListener('click', () => updateDateOptions(ul));
+    ul.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { applyDatePicker(); return; }
+      const current = ul.querySelector('.active');
+      const next = {ArrowUp:current.previousElementSibling, ArrowDown:current.nextElementSibling,
+                    Home:ul.firstElementChild, End:ul.lastElementChild}[e.key];
+      if (!next) return;
+      e.preventDefault();
+      next.click();
+      scrollActiveIntoView(ul);
+    });
+  }
+  document.getElementById('cityBtn').onclick = openLocation;
+  document.getElementById('quickEvent').onclick = openAddEvent;
+  document.getElementById('expandDay').onclick = openDayZoom;
+  document.getElementById('grid').addEventListener('keydown', e => {
+    if (e.altKey || e.metaKey || e.ctrlKey) return;
+    const step = state.lang === 'he' ? -1 : 1;
+    const delta = {ArrowLeft:-step, ArrowRight:step, ArrowUp:-7, ArrowDown:7}[e.key];
+    if (!delta) return;
+    e.preventDefault();
+    const d = addDays(state.selectedDate, delta);
+    const cell = document.querySelector('#grid [data-date="' + isoDate(d) + '"]');
+    selectDate(d, cell, true);
+  });
+  for (const details of document.querySelectorAll('#cardDay details')) {
+    details.addEventListener('toggle', () => {
+      if (!details.open || !compactView.matches) return;
+      const r = details.getBoundingClientRect();
+      const inset = document.querySelector('.toolbar').offsetHeight + 8;
+      if (r.bottom > innerHeight && r.top > inset) {
+        window.scrollBy(0, Math.min(r.top - inset, r.bottom - innerHeight + 8));
+      }
+    });
+  }
+  for (const el of document.querySelectorAll('.titles [role=button]')) {
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    });
+  }
+  compactView.addEventListener('change', () => {
+    toggleThemePicker(false);
+    toggleOptionsMenu(false);
+    toggleDatePicker(false);
+    renderAll();
+  });
+  document.getElementById('optionsMenu').addEventListener('keydown', e => {
+    if (!['ArrowUp','ArrowDown','Home','End'].includes(e.key)) return;
+    e.preventDefault();
+    const items = [...e.currentTarget.querySelectorAll('button')].filter(el => el.offsetWidth);
+    const i = items.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1);
+    items[e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (i + items.length) % items.length].focus();
+  });
+}
+
 function renderToolbar() {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.getAttribute('data-i18n');
@@ -7217,7 +7573,8 @@ function renderToolbar() {
   applyTzaddikimState();
   applyDayIconsState();
   applySunTimesState();
-  applySidebarState(); // re-applies sidebar-toggle title in current lang
+  applySidebarState();
+  renderViewControls();
 }
 
 function renderHeaders() {
@@ -7226,7 +7583,9 @@ function renderHeaders() {
   i18n[state.lang].daysShort.forEach((d, i) => {
     const el = document.createElement('div');
     el.className = 'day-header' + (i === 6 ? ' shabbat' : '');
-    el.textContent = d;
+    el.textContent = compactView.matches
+      ? (state.lang === 'he' ? ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','שבת'][i] : i === 6 ? 'Sat' : d.slice(0, 3))
+      : d;
     wrap.appendChild(el);
   });
 }
@@ -7234,11 +7593,15 @@ function renderHeaders() {
 function renderGrid() {
   const view = buildMonthView();
   document.getElementById('monthTitle').textContent = view.title;
-  document.getElementById('monthSubtitle').textContent = view.subtitle;
+  const subtitle = compactView.matches ? view.subtitle.split(' · ')[0] : view.subtitle;
+  document.getElementById('monthSubtitle').textContent = subtitle.replace(/(\d{4}–\d{4})/, '\u2066$1\u2069');
 
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
-
+  grid.setAttribute('aria-label', view.title);
+  const compact = compactView.matches;
+  const showMarks = compact ? safeGet('luach.hilulaMarks') === '1' : isTzaddikimEnabled();
+  const showHours = safeGet('luach.candleHours') !== '0';
   const today = new Date();
   const userEvents = loadUserEvents();
   const userByDate = {};
@@ -7252,7 +7615,7 @@ function renderGrid() {
   // and any cell strictly before this point counts as a past day.
   const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const otherGroups = enabledOtherGroups();
-  const sunOn = isSunTimesEnabled();
+  const sunOn = state.weekly || isSunTimesEnabled();
   view.cells.forEach(c => {
     const cls = ['day-cell'];
     if (c.isShabbat) cls.push('shabbat');
@@ -7262,26 +7625,37 @@ function renderGrid() {
     if (c.isOutside) cls.push('outside');
     if (c.date < todayMidnight) cls.push('past');
 
-    const cell = document.createElement('div');
+    if (compact && c.isOutside) {
+      const spacer = document.createElement('span');
+      spacer.setAttribute('aria-hidden', 'true');
+      grid.appendChild(spacer);
+      return;
+    }
+    const cell = document.createElement('button');
+    cell.type = 'button';
     cell.className = cls.join(' ');
+    if (sameDay(c.date, today)) cell.setAttribute('aria-current', 'date');
+    setSelectedCell(cell, sameDay(c.date, state.selectedDate));
     cell.dataset.date = isoDate(c.date);
 
-    // The parasha, then each holiday with its ⓘ (the same order and cap as eventText).
     const iso = isoDate(c.date);
-    const segs = [];
-    if (c.info.parasha) {
-      const p = eventDescIn(c.info.parasha, state.lang);
-      if (p) segs.push(escapeHtml(p));
+    const others = otherHolidaysOn(c.date, otherGroups);
+    const events = (userByDate[iso] || []).length + (gcalByDate[iso] || []).length;
+    const t = i18n[state.lang];
+    const label = [t.daysShort[c.date.getDay()], fullDateLabel(c.date), c.eventText,
+      ...others.map(o => o.name), c.candleText, ...c.timeTexts, c.omerText, events ? t.events + ' ' + events : ''];
+    cell.setAttribute('aria-label', label.filter(Boolean).join(', '));
+    cell.addEventListener('click', () => selectDate(c.date, cell));
+    grid.appendChild(cell);
+    if (compact) {
+      renderCompactCell(cell, c, others.length, events, showMarks, showHours);
+      return;
     }
-    (c.info.holidays || []).forEach(ev => {
-      const name = eventDescIn(ev, state.lang);
-      if (name) segs.push(`<span class="hol">${escapeHtml(name)}${holInfoBtn(hebcalInfoKey(ev), name, iso)}</span>`);
-    });
-    const eventHtml = segs.length
-      ? `<div class="day-event">${segs.slice(0, DAY_CELL_MAX_SEGMENTS).join(' · ')}</div>` : '';
-    const otherHtml = otherHolidaysOn(c.date, otherGroups).map(o =>
-      `<div class="day-event other g-${o.group}${offTagHtml(o) ? ' off' : ''}"><span class="hol">${escapeHtml(o.name)}` +
-      `${offTagHtml(o)}${holInfoBtn(o.id, o.name, iso, o.group, offInfoData(o))}</span></div>`).join('');
+    // A cell is one native button. Holiday links belong in the day summary.
+    const eventHtml = c.eventText ? '<div class="day-event">' + escapeHtml(c.eventText) + '</div>' : '';
+    const otherHtml = others.map(o =>
+      '<div class="day-event other g-' + o.group + '"><span class="hol">' +
+      escapeHtml(o.name) + offTagHtml(o) + '</span></div>').join('');
     const sunHtml = sunOn ? daySunHtml(c.date) : '';
     const candleHtml = c.candleText
       ? `<div class="day-candle">${candleCellHtml(c.candleText)}</div>` : '';
@@ -7300,7 +7674,7 @@ function renderGrid() {
 
     let tzaddikimMark = '';
     let tzaddikimLine = '';
-    if (isTzaddikimEnabled()) {
+    if (showMarks) {
       const tzList = getTzaddikimForDay(c.date);
       if (tzList.length) {
         let sizeCls = '';
@@ -7329,19 +7703,6 @@ function renderGrid() {
       `</div>` +
       sunHtml + tzaddikimMark;
 
-    cell.addEventListener('click', () => {
-      state.selectedDate = new Date(c.date);
-      renderToolbar();
-      renderSidebar();
-      renderZmanim();
-      renderStatus();
-      // refresh selection highlight
-      document.querySelectorAll('.day-cell.selected').forEach(el => el.classList.remove('selected'));
-      cell.classList.add('selected');
-      if (PHONE_MQ.matches) openDayZoom(cell);
-    });
-
-    grid.appendChild(cell);
   });
 }
 
@@ -7374,29 +7735,11 @@ function renderSidebar() {
   const dd = getDayDetails(date);
   const t = i18n[state.lang];
 
-  const dateRow = fullDateLabel(date);
-
+  renderOverview(date, hd, dd, t);
+  renderAgenda(date, t);
   const items = [];
-  items.push([t.dateLabel, dateRow]);
-
-  // Parasha (always show — week's parasha)
   const parashaEv = dd.parasha || getParashaOfWeek(date);
   if (parashaEv) items.push([t.parashaLabel, eventDescIn(parashaEv, state.lang)]);
-
-  // List every observance on the day, not just the first — a day can be
-  // Shabbat Shekalim *and* Rosh Chodesh, or a fast *and* an erev.
-  const iso = isoDate(date);
-  (dd.holidays || []).forEach(ev => {
-    const name = eventDescIn(ev, state.lang);
-    items.push([t.holidayLabel, name, holInfoBtn(hebcalInfoKey(ev), name, iso)]);
-  });
-  (dd.timed || []).forEach(ev => items.push([t.holidayLabel, eventDescIn(ev, state.lang)]));
-  if (dd.fastStart) items.push([t.holidayLabel, fastStartLabel(state.lang) + dd.fastStart]);
-  otherHolidaysOn(date).forEach(o => {
-    const g = otherGroupOf(o.group);
-    items.push([state.lang === 'he' ? g.he : g.en, o.name,
-      offTagHtml(o) + holInfoBtn(o.id, o.name, iso, o.group, offInfoData(o))]);
-  });
   if (dd.daf) items.push([t.dafYomiLabel, eventDescIn(dd.daf, state.lang)]);
   if (dd.yerushalmi) items.push([t.yerushalmiLabel, eventDescIn(dd.yerushalmi, state.lang)]);
   if (dd.mishna) items.push([t.mishnaLabel, eventDescIn(dd.mishna, state.lang)]);
@@ -7405,20 +7748,10 @@ function renderSidebar() {
   if (dd.nach) items.push([t.nachLabel, eventDescIn(dd.nach, state.lang)]);
   if (dd.omer) items.push([t.omerLabel, eventDescIn(dd.omer, state.lang)]);
 
-  // External (Google Calendar) events on this day, if the toggle is on
-  const gcalForDay = (externalEventsByDate()[isoDate(date)] || []);
-  gcalForDay.forEach(ev => {
-    const label = ev.time ? (ev.time + ' · ' + (ev.summary || '')) : (ev.summary || '');
-    items.push([t.googleCal, label]);
-  });
-  // The user's own events: a phone shows them in the cell only as a bar.
-  loadUserEvents().filter(ev => ev.date === isoDate(date))
-    .forEach(ev => items.push([t.events, ev.title]));
-
   document.getElementById('dayDetails').innerHTML = items
-    .map(([l, v, extra]) => `<div class="item"><span class="label">${escapeHtml(l)}:</span> ${escapeHtml(v)}${extra || ''}</div>`).join('');
+    .map(([l, v]) => `<div class="item"><span class="label">${escapeHtml(l)}:</span> ${escapeHtml(v)}</div>`).join('');
 
-  // Tzaddikim yahrzeits for the selected day (renders into the cardDay sub-section)
+  // Keep open disclosure sections when changing the selected day.
   renderHilulaToday();
   renderHilulaMonth();
 
@@ -7441,10 +7774,11 @@ function renderHilulaToday() {
   const section = document.getElementById('hilulaToday');
   const list    = document.getElementById('hilulaTodayList');
   if (!section || !list) return;
-  if (!isTzaddikimEnabled()) { section.hidden = true; list.innerHTML = ''; return; }
+  if (!compactView.matches && !isTzaddikimEnabled()) { section.hidden = true; list.innerHTML = ''; return; }
   const entries = getTzaddikimForDay(state.selectedDate);
   if (!entries.length) { section.hidden = true; list.innerHTML = ''; return; }
   section.hidden = false;
+  document.getElementById('hilulaCount').textContent = i18n[state.lang].hilulaKey + ' (' + entries.length + ')';
   // Show every name; .hilula-list scrolls when there are more than fit.
   list.innerHTML = entries.map(e => {
     const n = sageName(e);
@@ -7455,7 +7789,9 @@ function renderHilulaToday() {
 function renderHilulaMonth() {
   const list = document.getElementById('hilulaMonthList');
   if (!list) return;
-  if (!isTzaddikimEnabled()) { list.innerHTML = ''; return; }
+  const enabled = compactView.matches || isTzaddikimEnabled();
+  document.getElementById('cardHilula').hidden = !enabled;
+  if (!enabled) { list.innerHTML = ''; return; }
   const hd = new hebcal.HDate(state.selectedDate);
   const entries = getTzaddikimForMonth(hd.getMonth());
   if (!entries.length) { list.innerHTML = ''; return; }
@@ -7486,7 +7822,7 @@ function renderZmanim() {
 }
 
 function renderStatus() {
-  const date = state.selectedDate;
+  const date = new Date();
   const hd = new hebcal.HDate(date);
   const hebStr = hebDayLetter(hd.getDate()) + ' ' + hebMonthName(hd.getMonth(), hd.getFullYear(), state.lang)
                  + ' ' + hebYearString(hd.getFullYear(), state.lang);
@@ -7494,12 +7830,13 @@ function renderStatus() {
   document.getElementById('todayText').textContent = hebStr + ' · ' + gregStr;
   const locLabel = document.querySelector('.status-bar div:nth-child(2)');
   if (locLabel) {
-    locLabel.innerHTML = `<strong>${escapeHtml(i18n[state.lang].locShort)}</strong> ${escapeHtml(i18n[state.lang].location_name)} · <span>${escapeHtml(i18n[state.lang].dst)}</span>`;
+    locLabel.textContent = i18n[state.lang].locShort + ' ' + i18n[state.lang].location_name;
   }
 }
 
 function renderAll() {
   if (!ensureLibsOrAbort()) return;
+  const gridFocused = document.getElementById('grid').contains(document.activeElement);
   eventCache = { key: null, byDay: null, all: null }; // invalidate
   renderToolbar();
   renderHeaders();
@@ -7507,9 +7844,11 @@ function renderAll() {
   renderSidebar();
   renderZmanim();
   renderStatus();
+  if (gridFocused) document.querySelector('#grid .selected')?.focus({preventScroll:true});
 }
 
 function flipSheet() {
+  if (compactView.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const s = document.getElementById('sheet');
   s.classList.remove('flipping'); void s.offsetWidth; s.classList.add('flipping');
 }
@@ -7517,11 +7856,15 @@ function flipSheet() {
 // =============================================================
 // NAVIGATION
 // =============================================================
-function snapSelectedIntoView() {
-  const { firstDate, lastDate } = getMonthBounds();
-  if (state.selectedDate < firstDate || state.selectedDate > lastDate) {
-    state.selectedDate = new Date(firstDate);
+function movePeriod(delta) {
+  if (compactView.matches) window.scrollTo(0,0);
+  if (state.weekly) {
+    state.selectedDate = addDays(state.selectedDate, delta * 7);
+    state.viewDate = new Date(state.selectedDate);
+    renderAll();
+    return;
   }
+  moveMonth(delta);
 }
 
 function moveMonth(delta) {
@@ -7529,6 +7872,8 @@ function moveMonth(delta) {
     const d = new Date(state.viewDate);
     d.setDate(1);
     d.setMonth(d.getMonth() + delta);
+    const lastDay = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+    d.setDate(Math.min(state.selectedDate.getDate(), lastDay));
     state.viewDate = d;
   } else {
     // Hebrew months: 7=Tishrei (year boundary), 8 Cheshvan, 9 Kislev, 10 Tevet,
@@ -7554,12 +7899,13 @@ function moveMonth(delta) {
     const day = Math.min(hd.getDate(), HDate.daysInMonth(hm, hy));
     state.viewDate = (new HDate(day, hm, hy)).greg();
   }
-  snapSelectedIntoView();
+  state.selectedDate = new Date(state.viewDate);
   flipSheet();
   renderAll();
 }
 
 function goToday() {
+  if (compactView.matches) window.scrollTo(0,0);
   state.selectedDate = new Date();
   state.viewDate = new Date();
   flipSheet();
@@ -7579,6 +7925,7 @@ function isShowingToday() {
 // EVENT WIRING
 // =============================================================
 function wireEvents() {
+  setupCalendarControls();
   document.getElementById('langBtn').addEventListener('click', () => {
     setLang(state.lang === 'he' ? 'en' : 'he');
     renderAll();
@@ -7596,13 +7943,15 @@ function wireEvents() {
       if (m !== 'heb' && m !== 'greg') return;
       if (state.mode === m) return;
       state.mode = m;
+      if (compactView.matches) window.scrollTo(0,0);
+      state.viewDate = new Date(state.selectedDate);
       flipSheet();
       renderAll();
     });
   });
 
-  document.getElementById('prevBtn').addEventListener('click', () => moveMonth(-1));
-  document.getElementById('nextBtn').addEventListener('click', () => moveMonth(+1));
+  document.getElementById('prevBtn').addEventListener('click', () => movePeriod(-1));
+  document.getElementById('nextBtn').addEventListener('click', () => movePeriod(+1));
   document.getElementById('todayBtn').addEventListener('click', goToday);
 
   // The luach lives in a pinned browser tab: whenever the tab comes back
@@ -7617,13 +7966,15 @@ function wireEvents() {
 
   // Toolbar buttons that open modals (top toolbar + options popover)
   document.querySelectorAll('.toolbar [data-action], .options-menu [data-action]').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      if (btn.dataset.action === 'theme') e.stopPropagation();
+      if (btn.closest('.options-menu')) document.getElementById('optionsBtn').focus({preventScroll:true});
       toggleOptionsMenu(false);
       modalAction(btn.getAttribute('data-action'));
     });
   });
 
-  // Options gear popover
+  // Options popover
   document.getElementById('optionsBtn').addEventListener('click', (e) => {
     e.stopPropagation();
     toggleThemePicker(false);
@@ -7673,6 +8024,7 @@ function wireEvents() {
     el.addEventListener('click', (e) => {
       e.stopPropagation();
       setTheme(el.getAttribute('data-theme'));
+      if (compactView.matches) toggleThemePicker(false);
     });
   });
   // Click anywhere outside the picker closes it
@@ -7704,6 +8056,8 @@ function wireEvents() {
       toggleOptionsMenu(false);
       if (typeof toggleDatePicker === 'function') toggleDatePicker(false);
       closeModal();
+    } else if (document.querySelector('.modal-overlay.open, #dayZoom:not([hidden]), .date-picker.open')) {
+      return;
     } else if ((e.key === 't' || e.key === 'T') && !isTypingTarget(e.target)) {
       goToday();
     } else if ((e.key === 'b' || e.key === 'B') && !isTypingTarget(e.target)) {
@@ -7758,7 +8112,7 @@ const SIDEBAR_KEY = 'luach.sidebar.hidden';
 function applyCardState(name) {
   const card = document.querySelector(`.glass-card[data-card="${name}"]`);
   if (!card) return;
-  const collapsed = safeGet(CARD_KEY(name)) === '1';
+  const collapsed = !(compactView.matches && name === 'day') && safeGet(CARD_KEY(name)) === '1';
   card.classList.toggle('collapsed', collapsed);
   const head = card.querySelector('.card-head');
   if (head) head.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
@@ -7776,7 +8130,8 @@ function toggleCard(name) {
 function applySidebarState() {
   const layout = document.getElementById('layout');
   if (!layout) return;
-  const hidden = safeGet(SIDEBAR_KEY) === '1';
+  const hidden = !compactView.matches && safeGet(SIDEBAR_KEY) === '1';
+  document.getElementById('sidebar').inert = hidden;
   layout.classList.toggle('no-sidebar', hidden);
   const btn = document.getElementById('sidebarToggle');
   if (btn) {
@@ -7866,44 +8221,35 @@ function cancelSwitch() {
   if (_popSwitchTimer) { clearTimeout(_popSwitchTimer); _popSwitchTimer = null; }
 }
 
-// The phone layout: cells keep only what fits 48px, and a tapped day opens
-// large over the month with everything a desktop cell shows.
-const PHONE_MQ = window.matchMedia('(max-width: 600px)');
-
-function openDayZoom(cell) {
+// Reading view uses the same details as the summary, including all observances.
+let zoomTrigger;
+function openDayZoom() {
   const wrap = document.getElementById('dayZoom');
   const card = wrap.querySelector('.dz-card');
-  const big  = document.getElementById('dayZoomCell');
+  const big = document.getElementById('dayZoomCell');
+  const cell = document.getElementById('expandDay');
+  const trigger = document.activeElement;
+  zoomTrigger = trigger && trigger !== document.body ? trigger : cell;
+  const date = state.selectedDate;
   const t = i18n[state.lang];
-  const date = new Date(cell.dataset.date + 'T12:00:00');
-
-  document.getElementById('dzDate').textContent =
-    t.daysShort[date.getDay()] + ' · ' + fullDateLabel(date);
+  document.getElementById('dzDate').textContent = t.daysShort[date.getDay()] + ' · ' + fullDateLabel(date);
   document.getElementById('dzClose').setAttribute('aria-label', state.lang === 'he' ? 'סגור' : 'Close');
-
-  // The cell's own content and colours (Shabbat, holiday, today, past);
-  // not the selection frame or the dimming of the neighbouring months.
-  big.className = 'day-cell day-zoom ' + [...cell.classList]
-    .filter(c => c !== 'day-cell' && c !== 'selected' && c !== 'outside').join(' ');
-  big.innerHTML = cell.innerHTML;
-  // The cell names one saint; here every name, each opening its story.
-  big.querySelectorAll('.day-tzaddik, .day-tzaddikim-mark, .day-sun').forEach(el => el.remove());
-  // Sunrise, sunset and nightfall, with their names — always, here.
-  big.insertAdjacentHTML('beforeend', dayZoomSunHtml(date));
-  const entries = isTzaddikimEnabled() ? getTzaddikimForDay(date) : [];
-  if (entries.length) {
-    big.insertAdjacentHTML('beforeend',
-      `<div class="dz-tz"><div class="dz-tz-head">${escapeHtml(t.hilulaToday)} (${entries.length})</div>` +
-      entries.map(e => {
-        const n = sageName(e);
-        return `<button class="sage-name" data-sage="${escapeHtml(n)}">${escapeHtml(n)}</button>`;
-      }).join('') + `</div>`);
+  big.replaceChildren();
+  for (const id of ['observances','sunSummary','agendaList','allTimes','learning','hilulaToday']) {
+    const node = document.getElementById(id);
+    if (node.hidden) continue;
+    const copy = node.cloneNode(true);
+    copy.removeAttribute('id');
+    copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    if (copy.tagName === 'DETAILS') copy.open = true;
+    big.appendChild(copy);
   }
-
   wrap.hidden = false;
+  syncDialogState();
+  document.getElementById('dzClose').focus({preventScroll:true});
   card.scrollTop = 0;
-  // Grow out of the tapped cell.
-  if (card.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Grow from the reading-view button.
+  if (cell.offsetWidth && card.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const c = cell.getBoundingClientRect(), z = card.getBoundingClientRect();
     card.animate([
       { transform: `translate(${c.left - z.left}px, ${c.top - z.top}px) scale(${c.width / z.width}, ${c.height / z.height})` },
@@ -7915,6 +8261,8 @@ function openDayZoom(cell) {
 
 function closeDayZoom() {
   document.getElementById('dayZoom').hidden = true;
+  syncDialogState();
+  zoomTrigger?.focus({preventScroll:true});
 }
 
 function setupDayZoom() {
@@ -7930,7 +8278,7 @@ function setupDayZoom() {
     if (document.getElementById('modalOverlay').classList.contains('open')) return;
     closeDayZoom();
   }, true);
-  PHONE_MQ.addEventListener('change', (e) => { if (!e.matches) closeDayZoom(); });
+
 }
 
 // A clear sideways swipe on the month moves one month. The next month sits
@@ -7955,7 +8303,7 @@ function setupMonthSwipe() {
     if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     const rtl = document.documentElement.dir === 'rtl';
     hideCellPopoverNow();
-    moveMonth((rtl ? dx > 0 : dx < 0) ? +1 : -1);
+    movePeriod((rtl ? dx > 0 : dx < 0) ? +1 : -1);
   }, { passive: true });
 }
 
@@ -7964,7 +8312,7 @@ function setupCellPopover() {
   const pop  = document.getElementById('cellPopover');
   if (!grid || !pop) return;
   grid.addEventListener('mouseover', (e) => {
-    if (PHONE_MQ.matches) return;   // a tap there opens the large day instead
+    if (compactView.matches) return;
     const cell = e.target.closest('.day-cell');
     if (!cell) return;
     cancelHideCellPopover();
@@ -8030,6 +8378,8 @@ function applyStoredCardAndSidebarState() {
   // Default: year-details collapsed if user has no preference yet
   if (safeGet(CARD_KEY('year')) === null) safeSet(CARD_KEY('year'), '1');
   if (safeGet(CARD_KEY('day')) === null)  safeSet(CARD_KEY('day'),  '0');
+  if (safeGet(CARD_KEY('hilula')) === null) safeSet(CARD_KEY('hilula'), '1');
+  applyCardState('hilula');
   applyCardState('day');
   applyCardState('year');
   applySidebarState();
