@@ -7,6 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
+<script>
+// iPads can report MacIntel in desktop browsing mode.
+if (navigator.userAgentData?.platform === 'macOS' ||
+    (!navigator.userAgentData?.platform && navigator.platform.startsWith('Mac') && navigator.maxTouchPoints < 2)) {
+  document.querySelector('link[rel=manifest]').href = 'manifest-mac.webmanifest';
+}
+</script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="לוּחַ">
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=b963b2a1d70c">
