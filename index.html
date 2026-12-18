@@ -1602,6 +1602,7 @@ if (navigator.userAgentData?.platform === 'macOS' ||
   }
   .ics-check input { margin: 3px 0 0; flex: 0 0 auto; accent-color: var(--gold-deep); }
   .ics-hint { display: block; font-size: 11.5px; color: var(--ink-light); line-height: 1.35; }
+  #locCandleHint { margin-top: 4px; }
   .ics-group-title {
     margin: 12px 0 2px; font-size: 12.5px; font-weight: 700; color: var(--ink-mid);
   }
@@ -2477,6 +2478,15 @@ const i18n = {
     locationLat:'קו רוחב', locationLng:'קו אורך', locationTz:'אזור זמן',
     locationApply:'החל',
     locationUnknown:'עיר לא מזוהה — נא לבחור מהרשימה',
+    candleMinsLabel:'זמן הדלקת נרות',
+    candleMinsCity: n => `לפי מנהג העיר (${n} דקות לפני השקיעה)`,
+    candleMinsFixed: n => `${n} דקות לפני השקיעה`,
+    candleMinsHint:'ברוב הארץ מדליקים נרות שבת וחג 18 דקות לפני השקיעה, ויש שנוהגים 20. '
+      + 'בירושלים נוהגים 40 דקות, ובחיפה 30. הבחירה חלה על כל זמני ההדלקה בלוח, '
+      + 'וגם על הקובץ שמייצאים ליומן.',
+    candleTip: (n, byCity) => `הדלקה ${n} דקות לפני השקיעה (${byCity ? 'מנהג העיר' : 'לפי הבחירה שלך'}). `
+      + 'אפשר לשנות בחלון "מיקום".',
+    candleTipTzeit:'הדלקה אחרי צאת השבת או החג, מאש שדולקת מקודם — לא לפני השקיעה.',
     optionsTitle:'אפשרויות', optionsLanguage:'שפה',
     optionsMode:'מצב חודש', optionsTheme:'ערכת צבעים', optionsLocation:'מיקום',
     optionsHebrew:'עברית', optionsEnglish:'English',
@@ -2575,6 +2585,7 @@ const i18n = {
     helpFeat5:'לחיצה על ⓘ ליד מועד מסבירה מהו',
     helpFeat6:'מועדים של נוצרים, מוסלמים, ארצות הברית וימים בינלאומיים — באפשרויות, "מועדים נוספים"',
     helpFeat7:'זריחה, שקיעה וצאת הכוכבים: בטלפון בלחיצה על יום, במחשב בכל יום — באפשרויות',
+    helpFeat8:'זמן הדלקת נרות לפי מנהג העיר (ירושלים 40 דקות לפני השקיעה, חיפה 30, שאר הערים 18), או מספר דקות קבוע לבחירתך — בחלון "מיקום"',
     googleCalTitle:'חיבור ליומן גוגל',
     googleCalIntro:'התחבר עם חשבון הגוגל שלך כדי לשאוב את האירועים מיומני גוגל ולהציגם בלוח. האירועים נשמרים מקומית בדפדפן ונשארים גם ללא חיבור.',
     googleConnect:'התחבר ליומן גוגל',
@@ -2676,6 +2687,15 @@ const i18n = {
     locationLat:'Latitude', locationLng:'Longitude', locationTz:'Time zone',
     locationApply:'Apply',
     locationUnknown:'City not recognized — please pick from the list',
+    candleMinsLabel:'Candle lighting time',
+    candleMinsCity: n => `City custom (${n} minutes before sunset)`,
+    candleMinsFixed: n => `${n} minutes before sunset`,
+    candleMinsHint:'Most of Israel lights Shabbat and holiday candles 18 minutes before sunset, '
+      + 'and some keep 20. Jerusalem keeps 40 minutes and Haifa 30. The choice applies to every '
+      + 'candle lighting time in the calendar and to the calendar file export.',
+    candleTip: (n, byCity) => `Lit ${n} minutes before sunset (${byCity ? 'city custom' : 'your choice'}). `
+      + 'Change it in the Location dialog.',
+    candleTipTzeit:'Lit after Shabbat or the holiday ends, from an existing flame — not before sunset.',
     optionsTitle:'Options', optionsLanguage:'Language',
     optionsMode:'Month mode', optionsTheme:'Theme', optionsLocation:'Location',
     optionsHebrew:'Hebrew', optionsEnglish:'English',
@@ -2774,6 +2794,7 @@ const i18n = {
     helpFeat5:'Tap the ⓘ beside a holiday to learn what it is',
     helpFeat6:'Christian, Muslim, US and international holidays: Options, "More holidays"',
     helpFeat7:'Sunrise, sunset and nightfall: tap a day on a phone; on a computer, in every day from Options',
+    helpFeat8:'Candle lighting by city custom (Jerusalem 40 minutes before sunset, Haifa 30, other cities 18), or a fixed number of minutes of your choice: the Location dialog',
     googleCalTitle:'Connect Google Calendar',
     googleCalIntro:'Sign in with your Google account to import events from your Google calendars. Events are stored locally in this browser and remain available offline.',
     googleConnect:'Connect Google Calendar',
@@ -2938,17 +2959,57 @@ function hebcalLocationFor(name, lat, lon, tz, inIsrael = true) {
   return new Location(lat, lon, inIsrael, tz, name, inIsrael ? 'IL' : '');
 }
 
+// Minutes before sunset for Shabbat and holiday candles. By default each city
+// keeps its own custom, as hebcal knows it: Jerusalem 40, Haifa 30, everywhere
+// else 18. The owner can set one number of their own instead (Location dialog).
+const CANDLE_MINS_KEY = 'luach.candleMins';
+const CANDLE_MINS_CHOICES = [18, 20, 30, 40];
+
+// `name` is the English city name, as in CITY_PRESETS and LOC.name.
+function cityCandleMins(name) {
+  return ({ Jerusalem: 40, Haifa: 30 })[name] || 18;
+}
+// 'city', or one of CANDLE_MINS_CHOICES.
+function candleMinsChoice() {
+  const v = parseInt(safeGet(CANDLE_MINS_KEY), 10);
+  return CANDLE_MINS_CHOICES.includes(v) ? v : 'city';
+}
+function candleMinsFor(name) {
+  const choice = candleMinsChoice();
+  return choice === 'city' ? cityCandleMins(name) : choice;
+}
+
+// hebcal treats 18 as "not set" in Israel and swaps in the city's own custom,
+// so 18 asked for Jerusalem would come back as 40. The same place under
+// another name and without hebcal's city id keeps the number it was given.
+function candleLocation(location, mins) {
+  if (mins !== 18 || !location.getIsrael()) return location;
+  if (cityCandleMins(location.getShortName()) === 18) return location;
+  return new hebcal.Location(location.getLatitude(), location.getLongitude(), true,
+    location.getTzid(), location.getName() + ' (18)', location.getCountryCode(),
+    undefined, location.getElevation());
+}
+
+// The text shown when hovering a candle lighting time.
+function candleTipFor(ev, lang) {
+  const t = i18n[lang];
+  if (ev.getFlags() & hebcal.flags.LIGHT_CANDLES_TZEIS) return t.candleTipTzeit;
+  return t.candleTip(candleMinsFor(LOC.name), candleMinsChoice() === 'city');
+}
+
 function getEventsForMonth() {
   const HDate = hebcal.HDate;
   const HebrewCalendar = hebcal.HebrewCalendar;
 
-  const location = hebcalLocation();
+  const candleMins = candleMinsFor(LOC.name);
+  const location = candleLocation(hebcalLocation(), candleMins);
 
   const { visibleStart, visibleEnd } = getVisibleRange();
   // The location is part of the key: candle lighting and havdalah depend on
   // it, so switching city has to recompute rather than serve stale times.
+  // So is the candle lighting custom.
   const key = state.mode + '|' + dateKey(visibleStart) + '|' + dateKey(visibleEnd)
-            + '|' + LOC.name + '|' + LOC.lat + ',' + LOC.lon;
+            + '|' + LOC.name + '|' + LOC.lat + ',' + LOC.lon + '|' + candleMins;
   if (eventCache.key === key) return eventCache;
 
   const startH = new HDate(visibleStart);
@@ -2959,6 +3020,7 @@ function getEventsForMonth() {
     end: endH,
     isHebrewYear: false,
     candlelighting: true,
+    candleLightingMins: candleMins,
     location: location,
     sedrot: true,
     il: true,
@@ -4554,6 +4616,7 @@ function buildMonthView() {
       info,
       eventText: dayCellEventText(dt, info, state.lang),
       candleText: dayCellCandleText(info, state.lang, dt),
+      candleTip:  info.candleLighting ? candleTipFor(info.candleLighting, state.lang) : '',
       timeTexts: dayCellTimeTexts(info, state.lang),
       omerText:  dayCellOmerText(info, state.lang),
       icon:      dayIconFor(dt, info),
@@ -6178,6 +6241,7 @@ function openHelp() {
        <li>${escapeHtml(t.helpFeat5)}</li>
        <li>${escapeHtml(t.helpFeat6)}</li>
        <li>${escapeHtml(t.helpFeat7)}</li>
+       <li>${escapeHtml(t.helpFeat8)}</li>
      </ul>
      <h3>${escapeHtml(t.helpKeys)}</h3>
      <div class="help-grid">
@@ -6551,11 +6615,10 @@ function icsCurrentCity() {
       || CITY_PRESETS.find(c => c.id === 'jerusalem');
 }
 
-// hebcal's own Israeli customs, which it applies when left at its default of
-// 18: Jerusalem lights 40 minutes before sunset, Haifa 30. Prefilled so the
-// file carries the same times the grid shows.
+// The grid's own rule for that city — its custom, or the owner's fixed
+// number. Prefilled so the file carries the same times the grid shows.
 function icsDefaultCandleMins(city) {
-  return ({ jerusalem: 40, haifa: 30 })[city && city.id] || 18;
+  return candleMinsFor(city && city.en);
 }
 
 function icsDefaultOptions() {
@@ -6662,7 +6725,7 @@ async function buildIcsEntries(o) {
   const add = (date, time, title, desc, key) => entries.push({ date, time, title, desc: desc || '', key });
 
   const byDay = {};
-  hebcal.HebrewCalendar.calendar(icsCalendarOptions(o, location)).forEach(ev => {
+  hebcal.HebrewCalendar.calendar(icsCalendarOptions(o, candleLocation(location, o.candleMins))).forEach(ev => {
     const k = dateKey(ev.getDate().greg());
     (byDay[k] = byDay[k] || []).push(ev);
   });
@@ -7166,6 +7229,12 @@ function openLocation() {
        <span class="combo-toggle" aria-hidden="true">▾</span>
        <ul class="combo-list" id="locCityList" role="listbox"></ul>
      </div>
+     <label for="locCandle">${escapeHtml(t.candleMinsLabel)}</label>
+     <select id="locCandle" aria-describedby="locCandleHint" title="${escapeHtml(t.candleMinsHint)}">
+       <option value="city">${escapeHtml(t.candleMinsCity(cityCandleMins(curCity.en)))}</option>
+       ${CANDLE_MINS_CHOICES.map(n => `<option value="${n}">${escapeHtml(t.candleMinsFixed(n))}</option>`).join('')}
+     </select>
+     <span class="ics-hint" id="locCandleHint">${escapeHtml(t.candleMinsHint)}</span>
      <h3>${escapeHtml(t.locationDetails)}</h3>
      <div class="row">
        <div><label>${escapeHtml(t.locationLat)}</label><input type="text" id="locLat" value="${escapeHtml(String(curCity.lat))}" readonly></div>
@@ -7186,11 +7255,15 @@ function openLocation() {
   const lngEl = document.getElementById('locLng');
   const tzEl  = document.getElementById('locTz');
   const msgEl = document.getElementById('locMsg');
+  const candleEl = document.getElementById('locCandle');
+  candleEl.value = String(candleMinsChoice());
   let selectedCity = curCity;
   let activeIdx = -1;
 
   function syncReadonlyFrom(c) {
     if (!c) return;
+    // "City custom" names the number the picked city keeps.
+    candleEl.options[0].textContent = t.candleMinsCity(cityCandleMins(c.en));
     latEl.value = String(c.lat);
     lngEl.value = String(c.lng);
     tzEl.value  = c.tz;
@@ -7332,6 +7405,7 @@ function openLocation() {
       return;
     }
     saveLocation({ id: c.id, he: c.he, en: c.en, lat: c.lat, lng: c.lng, tz: c.tz });
+    safeSet(CANDLE_MINS_KEY, candleEl.value);
     applyStoredLocation();
     closeModal();
     renderAll();
@@ -7460,7 +7534,11 @@ function renderOverview(date, hd, dd, t) {
   const info = categorizeDayEvents(date);
   const times = [dayCellCandleText(info, state.lang, date), ...dayCellTimeTexts(info, state.lang)];
   if (dd.omer) times.push(dayCellOmerText(info, state.lang));
-  const lines = names.concat(times.filter(Boolean).map(escapeHtml));
+  const candleTip = info.candleLighting ? candleTipFor(info.candleLighting, state.lang) : '';
+  const lines = names.concat(times.filter(Boolean).map((text, i) =>
+    i === 0 && candleTip
+      ? `<span title="${escapeHtml(candleTip)}">${escapeHtml(text)}</span>`
+      : escapeHtml(text)));
   if (!lines.length) {
     const parasha = getParashaOfWeek(date);
     if (parasha) lines.push(escapeHtml(eventDescIn(parasha, state.lang)));
@@ -7669,7 +7747,8 @@ function renderGrid() {
       escapeHtml(o.name) + offTagHtml(o) + '</span></div>').join('');
     const sunHtml = sunOn ? daySunHtml(c.date) : '';
     const candleHtml = c.candleText
-      ? `<div class="day-candle">${candleCellHtml(c.candleText)}</div>` : '';
+      ? `<div class="day-candle"${c.candleTip ? ` title="${escapeHtml(c.candleTip)}"` : ''}>`
+        + `${candleCellHtml(c.candleText)}</div>` : '';
     const timeHtml = (c.timeTexts || [])
       .map(t => `<div class="day-time">${escapeHtml(t)}</div>`).join('');
     // Avoid duplicating a holiday line that already mentions Lag Ba'Omer etc.
