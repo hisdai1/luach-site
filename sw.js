@@ -1,5 +1,5 @@
-const VERSION = "f17e233632b72416";
-const FILES = ["icons/apple-touch-icon.png", "icons/icon-16.png", "icons/icon-192.png", "icons/icon-24.png", "icons/icon-256.png", "icons/icon-32.png", "icons/icon-48.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "index.html", "manifest.webmanifest"];
+const VERSION = "977255a461767ae3";
+const FILES = ["favicon.ico", "icons/apple-touch-icon.png", "icons/icon-128.png", "icons/icon-16.png", "icons/icon-192.png", "icons/icon-24.png", "icons/icon-256.png", "icons/icon-32.png", "icons/icon-40.png", "icons/icon-48.png", "icons/icon-512.png", "icons/icon-64.png", "icons/icon-96.png", "icons/icon-maskable-512.png", "index.html", "manifest.webmanifest"];
 
 // The service worker of the calendar's site (build_site.py).
 //
